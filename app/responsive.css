@@ -29,6 +29,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 1279px) {
   :root { --gx: 32px; --sec-y: 80px; }
 
+  /* arrows and icons in buttons and links keep their size when space is tight */
+  :is(a, button) > svg, .prod-link > svg { flex-shrink: 0; }
+
   #ih-page .px-12, .domains { padding-inline: var(--gx); }
   .nl, .pr-hero-in, .pr-plans, .pr-billing, .pr-refund, .ns-track-sec { padding-left: var(--gx); padding-right: var(--gx); }
 
@@ -282,8 +285,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     background: radial-gradient(520px 300px at 100% 0%, rgba(240, 136, 74, .42), transparent 70%), radial-gradient(460px 340px at 0% 100%, rgba(124, 58, 237, .5), transparent 70%), var(--dark);
   }
 
-  /* the demo above its list, so a tap on the list shows its result right away */
-  .pr-stage, .cp-screen { order: -1; }
+  /* tabs always on top, then the active tab's sentence, then the demo; the sentences share one cell,
+     so nothing below moves when the tab changes (public/menu.js adds them) */
+  .pr-wrap, .cp-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .tab-notes { display: grid; margin: 18px 0 22px; }
+  .tab-notes > p { grid-area: 1 / 1; margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted); text-align: center; text-wrap: balance; visibility: hidden; opacity: 0; transition: opacity .3s; }
+  .tab-notes > p.is-on { visibility: visible; opacity: 1; }
+  .pr-item small, .cp-more { display: none; }
+  .pr-bar { left: 0; right: 0; bottom: 0; border-radius: 0; }
 }
 @media (min-width: 768px) and (max-width: 879px) {
   .hero-title { font-size: 64px; }
@@ -295,6 +304,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .hero-grid > .dx-stage { zoom: 1.3; }
   .ab-hero-in > :last-child { zoom: 1.2; }
   .hero-copy .hp-opt { flex-grow: 1; }
+
+  /* tabs above their demo: equal boxes in one row */
+  .pr-list, .cp-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+  .pr-item, .cp-tab { display: flex; align-items: center; gap: 12px; padding: 14px 12px; border: 1.5px solid #F0E2DD; border-radius: 16px; background: #fff; }
+  .cp-tab, .cp-tab-h { flex-direction: column; justify-content: center; gap: 8px; text-align: center; }
+  .pr-item b, .cp-tab b { margin: 0; font-size: 16px; line-height: 1.25; }
+  .pr-ico, .cp-ico { width: 38px; height: 38px; }
 
   /* plans: price, button and numbers on the left, everything included on the right */
   .plan-cards .pc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; padding: 32px; }
@@ -323,7 +339,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .logo-mark { width: 40px; height: 40px; }
   .logo-text { font-size: 20px; }
   .logo { gap: 10px; }
-  .cur-btn { width: 92px; height: 44px; }
+  .cur-btn { width: 92px; height: 44px; padding-inline: 9px; gap: 5px; }
   .cur-menu { right: -52px; }
 
   /* type */
@@ -598,7 +614,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 
 /* ------------------------------------------------ phones: buttons never break, cards you swipe, compact rows */
-.sw-dots, .sw-bar, .hb-copy, .tab-notes { display: none; }
+.sw-dots, .sw-bar, .hb-copy { display: none; }
+@media (min-width: 880px) {
+  .tab-notes { display: none; }   /* beside their demo, the tabs show their own sentence */
+}
 @media (max-width: 767px) {
   .btn-grad, .btn-line, .btn-dark, .dmc-btn, .portal, .dm-cart, .cmp-btns a, .fc, .sy-tag, .sy-tab, .tr-tags > span, .bk-state { white-space: nowrap; }
 
@@ -737,8 +756,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .cmp-chip { flex: none; padding: 12px 18px; border-radius: 16px; white-space: nowrap; }
   .cmp-chip b { font-size: 16px; }
   .cmp-chip small { font-size: 13px; }
-  .pr-wrap, .cp-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .pr-stage, .cp-screen { order: 0; }
   /* all promise demos share one cell, so the box fits the tallest one */
   .pr-stage { display: grid; height: auto; min-height: 0; }
   .pr-stage > .scene { position: relative; inset: auto; grid-area: 1 / 1; min-width: 0; }
@@ -746,15 +763,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .cmp-hl > em { padding-inline: 9px; font-size: 10.5px; }
   .pr-item, .cp-tab { display: flex; flex: none; width: auto; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border: 1.5px solid #F0E2DD; border-radius: 14px; background: #fff; }
   .pr-item b, .cp-tab b { margin: 0; font-size: 15px; white-space: nowrap; }
-  .pr-item small, .cp-more { display: none; }
   .cp-tab-h { gap: 10px; }
   .pr-ico, .cp-ico { width: 34px; height: 34px; border-radius: 10px; }
   .pr-ico svg, .cp-ico svg { width: 18px; height: 18px; }
-  .pr-bar { left: 0; right: 0; bottom: 0; border-radius: 0; }
-  /* the active tab's sentence; all of them share one cell, so nothing below moves when the tab changes */
-  .tab-notes { display: grid; margin: -6px 0 18px; }
-  .tab-notes > p { grid-area: 1 / 1; margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); text-align: center; text-wrap: balance; visibility: hidden; opacity: 0; transition: opacity .3s; }
-  .tab-notes > p.is-on { visibility: visible; opacity: 1; }
+  .tab-notes { margin: -6px 0 18px; }
+  .tab-notes > p { font-size: 15px; }
 
   /* the numbers under the hero glide past in a loop (public/menu.js adds the copies) */
   .hero-band { display: flex; padding-inline: 0; overflow: hidden; }
@@ -901,5 +914,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .dm-count { padding: 5px 8px; font-size: 12px; }
   .logo-mark { width: 36px; height: 36px; }
   .logo-text { font-size: 16.5px; }
-  .cur-btn { width: 84px; }
+  .cur-btn { width: 84px; padding-inline: 6px; gap: 4px; }
+  .od-code { padding-left: 10px; font-size: 14px; gap: 6px; }
+  .pc-specs { padding-inline: 12px; column-gap: 8px; }
+  .pc-specs dt { font-size: 10px; letter-spacing: .02em; }
+  .pc-price { font-size: 42px; }
+  .pc-price > .pc-was { margin-right: 2px; font-size: 19px; }
+  .ns-opt { padding-inline: 6px; gap: 6px; }
 }

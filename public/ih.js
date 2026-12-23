@@ -168,6 +168,26 @@ IH_RUN.home = (document) => {
     if (focus) (mode === 'hosting' ? $('.hp-opt.is-on input') : $('#nameInput')).focus({ preventScroll: true });
   }
   $$('.mode-btn').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+  // beside the demo, the text column always has the height of its tallest tab: the tabs keep their place when you switch
+  const heroCopy = $('.hero-copy'), sideBySide = matchMedia('(min-width: 880px)');
+  function holdTabs() {
+    heroCopy.style.minHeight = '';
+    if (!sideBySide.matches) return;
+    const box = $('.search-wrap'), was = [heroCopy.dataset.mode, box.dataset.mode, tldRow.style.cssText];
+    let tallest = 0;
+    ['hosting', 'register', 'transfer'].forEach((m) => {
+      heroCopy.dataset.mode = box.dataset.mode = m;
+      tldRow.style.cssText = m === 'register' ? 'height:auto;margin-top:14px' : 'height:0;margin-top:0';
+      tallest = Math.max(tallest, heroCopy.offsetHeight);
+    });
+    [heroCopy.dataset.mode, box.dataset.mode, tldRow.style.cssText] = was;
+    heroCopy.style.minHeight = tallest + 'px';
+  }
+  holdTabs();
+  addEventListener('resize', holdTabs);
+  if (document.fonts) document.fonts.ready.then(holdTabs);
+
   // "Search Domains →" under the plan picker opens the Domain tab instead of leaving the hero
   $('[data-go-domain]').addEventListener('click', (e) => { e.preventDefault(); setMode('register'); });
 
