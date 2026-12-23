@@ -24,3 +24,10 @@ node_modules/
 previews/
 backup-separate-css-js/
 saved-sections/
+
+# old static website, replaced by the Next.js app in web/: kept on this computer only
+/*.html
+/site.css
+/site.js
+/assets/
+/content/
