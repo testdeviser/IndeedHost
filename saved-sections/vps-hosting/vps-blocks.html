@@ -1,0 +1,119 @@
+<!-- VPS Hosting: removed from the site on 2026-12-22 until there is a VPS source (VPS reseller or cloud provider).
+     To restore: put each block back where its label says and undo the wording changes (see patch_hide_vps.py, or the
+     pre-launch checklist). The :has() grid rules in site.css only apply while a card is missing, so they can stay. -->
+
+<!-- ===== index.html · Products grid · Cloud VPS card (5th place, after WordPress Hosting) ===== -->
+<a class="prod" href="#compare">
+      <span class="prod-ico ico-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+      <h3>Cloud VPS</h3><p>Dedicated resources, full root access and KVM virtualisation.</p>
+      <div class="prod-foot"><span><small>Starting at</small><b><span data-from="499">₹499</span><em>/mo</em></b></span><span class="prod-link">View Plans <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+
+<!-- ===== hosting.html · Other Hosting · VPS Hosting card (between the 1st card and Reseller Hosting) ===== -->
+<article class="ho-card">
+      <span class="ho-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
+      <h3>VPS Hosting</h3>
+      <p>Your own private server with guaranteed CPU and RAM, and full root access.</p>
+      <ul class="ho-list"><li>Dedicated Resources</li><li>Root &amp; SSH Access</li><li>Scale Up Any Time</li></ul>
+      <div class="ho-foot"><span><small>From</small><b><span data-price="499">₹499</span></b>/mo</span><a href="#" class="btn-line">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </article>
+
+<!-- ===== wordpress-hosting.html · Other Hosting · VPS Hosting card (between the 1st card and Reseller Hosting) ===== -->
+<article class="ho-card">
+      <span class="ho-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
+      <h3>VPS Hosting</h3>
+      <p>Your own private server with guaranteed CPU and RAM, and full root access.</p>
+      <ul class="ho-list"><li>Dedicated Resources</li><li>Root &amp; SSH Access</li><li>Scale Up Any Time</li></ul>
+      <div class="ho-foot"><span><small>From</small><b><span data-price="499">₹499</span></b>/mo</span><a href="#" class="btn-line">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </article>
+
+<!-- ===== hosting.html · Plans footnote, after "Help Me Choose →" ===== -->
+ · Need more power? <a href="#options">See VPS Hosting →</a>
+
+<!-- ===== wordpress-hosting.html · Plans footnote, after "Help Me Choose →" ===== -->
+ · Need more power? <a href="#options">See VPS Hosting →</a>
+
+<!-- ===== pricing.html · Product tabs · VPS tab (3rd, after WordPress) ===== -->
+<button type="button" class="pr-tab" role="tab" aria-selected="false" data-prod="vps"><span class="pr-tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span><span class="pr-tab-t"><b>VPS</b><small>From <span data-price="499">₹499</span>/mo</small></span></button>
+
+<!-- ===== pricing.html · Plans · VPS panel (after the WordPress panel) ===== -->
+<div class="pr-panel" data-panel="vps" role="tabpanel" aria-label="VPS plans" hidden>
+    <div class="plan-cards">
+      <article class="pc" data-plan="0">
+        
+        <h3>VPS 1</h3><p class="pc-tag">For Developers &amp; Small Apps</p>
+        <p class="pc-price"><s class="pc-was" data-price="629">₹629</s><span class="pc-amt" data-yr="499" data-mo="629">₹499</span><small>/mo</small></p>
+        <p class="pc-today" data-today>Today you pay <b>₹5,988</b> for 12 months + GST · Renews at ₹499/mo</p>
+        <a href="#" class="btn-dark pc-btn">Get VPS 1 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <dl class="pc-specs"><div><dt>vCPU Cores</dt><dd>1</dd></div><div><dt>RAM</dt><dd>2 GB</dd></div><div><dt>NVMe Storage</dt><dd>40 GB</dd></div><div><dt>Bandwidth</dt><dd>1 TB</dd></div><div><dt>Dedicated IP</dt><dd>1</dd></div><div><dt>Network</dt><dd>1 Gbps</dd></div></dl>
+        <ul class="pc-feats"><li>Full Root &amp; SSH Access</li><li>Choice of Linux OS</li><li>DDoS Protection &amp; Firewall</li><li>Weekly Snapshots</li><li class="no">Daily Backups</li><li class="no">Managed Setup by Our Team</li><li>24/7 Human Support</li></ul>
+      </article>
+      <article class="pc pc-hot" data-plan="1">
+        <span class="pc-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2 6.5L20.5 11 14 13l-2 6.5-2-6.5L3.5 11 10 8.5zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg>Most Popular</span>
+        <h3>VPS 2</h3><p class="pc-tag">For Busy Sites &amp; Several Projects</p>
+        <p class="pc-price"><s class="pc-was" data-price="1249">₹1,249</s><span class="pc-amt" data-yr="999" data-mo="1249">₹999</span><small>/mo</small></p>
+        <p class="pc-today" data-today>Today you pay <b>₹11,988</b> for 12 months + GST · Renews at ₹999/mo</p>
+        <a href="#" class="btn-grad full pc-btn">Get VPS 2 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <dl class="pc-specs"><div><dt>vCPU Cores</dt><dd>2</dd></div><div><dt>RAM</dt><dd>4 GB</dd></div><div><dt>NVMe Storage</dt><dd>80 GB</dd></div><div><dt>Bandwidth</dt><dd>2 TB</dd></div><div><dt>Dedicated IP</dt><dd>1</dd></div><div><dt>Network</dt><dd>1 Gbps</dd></div></dl>
+        <ul class="pc-feats"><li>Full Root &amp; SSH Access</li><li>Choice of Linux OS</li><li>DDoS Protection &amp; Firewall</li><li>Weekly Snapshots</li><li>Daily Backups</li><li class="no">Managed Setup by Our Team</li><li>24/7 Human Support</li></ul>
+      </article>
+      <article class="pc" data-plan="2">
+        
+        <h3>VPS 4</h3><p class="pc-tag">For High-Traffic Stores &amp; SaaS</p>
+        <p class="pc-price"><s class="pc-was" data-price="2379">₹2,379</s><span class="pc-amt" data-yr="1899" data-mo="2379">₹1,899</span><small>/mo</small></p>
+        <p class="pc-today" data-today>Today you pay <b>₹22,788</b> for 12 months + GST · Renews at ₹1,899/mo</p>
+        <a href="#" class="btn-dark pc-btn">Get VPS 4 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <dl class="pc-specs"><div><dt>vCPU Cores</dt><dd>4</dd></div><div><dt>RAM</dt><dd>8 GB</dd></div><div><dt>NVMe Storage</dt><dd>160 GB</dd></div><div><dt>Bandwidth</dt><dd>4 TB</dd></div><div><dt>Dedicated IP</dt><dd>1</dd></div><div><dt>Network</dt><dd>1 Gbps</dd></div></dl>
+        <ul class="pc-feats"><li>Full Root &amp; SSH Access</li><li>Choice of Linux OS</li><li>DDoS Protection &amp; Firewall</li><li>Weekly Snapshots</li><li>Daily Backups</li><li>Managed Setup by Our Team</li><li>Priority 24/7 Support</li></ul>
+      </article>
+    </div>
+    <p class="pr-note">Need cPanel on your server? Add a cPanel licence at checkout — see <a href="#addons">Add-Ons</a>.</p>
+  </div>
+
+<!-- ===== pricing.html · Compare · VPS mini tab (3rd) ===== -->
+<button type="button" class="pr-mini" role="tab" aria-selected="false" data-prod="vps"><span class="pr-mini-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span><span class="pr-mini-t"><b>VPS</b></span></button>
+
+<!-- ===== pricing.html · Compare · VPS compare table (after the WordPress table) ===== -->
+<div class="pr-cmpwrap" data-panel="vps" hidden>
+    <div class="cmp">
+      <span class="cmp-hl" aria-hidden="true"><em>Most Popular</em></span>
+      <div class="cmp-row cmp-top"><span></span><span class="cmp-col"><b>VPS 1</b><em><span data-yr="499" data-mo="629">₹499</span>/mo</em></span><span class="cmp-col"><b>VPS 2</b><em><span data-yr="999" data-mo="1249">₹999</span>/mo</em></span><span class="cmp-col"><b>VPS 4</b><em><span data-yr="1899" data-mo="2379">₹1,899</span>/mo</em></span></div>
+      <div class="cmp-row cmp-grp"><span><button type="button" class="cmp-gt" aria-expanded="true">Resources<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span><span></span><span></span><span></span></div>
+      <div class="cmp-row" data-g="0"><span>vCPU Cores</span><span>1</span><span>2</span><span>4</span></div>
+      <div class="cmp-row" data-g="0"><span>RAM</span><span>2 GB</span><span>4 GB</span><span>8 GB</span></div>
+      <div class="cmp-row" data-g="0"><span>NVMe Storage</span><span>40 GB</span><span>80 GB</span><span>160 GB</span></div>
+      <div class="cmp-row" data-g="0"><span>Bandwidth</span><span>1 TB</span><span>2 TB</span><span>4 TB</span></div>
+      <div class="cmp-row" data-g="0" data-same><span>Network Speed</span><span>1 Gbps</span><span>1 Gbps</span><span>1 Gbps</span></div>
+      <div class="cmp-row" data-g="0" data-same><span>Dedicated IP</span><span>1</span><span>1</span><span>1</span></div>
+      <div class="cmp-row cmp-grp"><span><button type="button" class="cmp-gt" aria-expanded="true">Control<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span><span></span><span></span><span></span></div>
+      <div class="cmp-row" data-g="1" data-same><span>Full Root &amp; SSH Access</span><span><i class="y"></i></span><span><i class="y"></i></span><span><i class="y"></i></span></div>
+      <div class="cmp-row" data-g="1" data-same><span>Choice of Linux OS</span><span><i class="y"></i></span><span><i class="y"></i></span><span><i class="y"></i></span></div>
+      <div class="cmp-row" data-g="1" data-same><span>Reinstall OS in One Click</span><span><i class="y"></i></span><span><i class="y"></i></span><span><i class="y"></i></span></div>
+      <div class="cmp-row" data-g="1" data-same><span>cPanel Licence</span><span>Add-On</span><span>Add-On</span><span>Add-On</span></div>
+      <div class="cmp-row" data-g="1"><span>Managed Setup by Our Team</span><span><i class="n"></i></span><span><i class="n"></i></span><span><i class="y"></i></span></div>
+      <div class="cmp-row cmp-grp"><span><button type="button" class="cmp-gt" aria-expanded="true">Security &amp; Backups<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span><span></span><span></span><span></span></div>
+      <div class="cmp-row" data-g="2" data-same><span>DDoS Protection &amp; Firewall</span><span><i class="y"></i></span><span><i class="y"></i></span><span><i class="y"></i></span></div>
+      <div class="cmp-row" data-g="2" data-same><span>Weekly Snapshots</span><span><i class="y"></i></span><span><i class="y"></i></span><span><i class="y"></i></span></div>
+      <div class="cmp-row" data-g="2"><span>Daily Backups</span><span><i class="n"></i></span><span><i class="y"></i></span><span><i class="y"></i></span></div>
+      <div class="cmp-row cmp-grp"><span><button type="button" class="cmp-gt" aria-expanded="true">Support<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span><span></span><span></span><span></span></div>
+      <div class="cmp-row" data-g="3" data-same><span>24/7 Human Support</span><span><i class="y"></i></span><span><i class="y"></i></span><span><i class="y"></i></span></div>
+      <div class="cmp-row" data-g="3"><span>Priority Support</span><span><i class="n"></i></span><span><i class="n"></i></span><span><i class="y"></i></span></div>
+      <div class="cmp-row" data-g="3" data-same><span>30-Day Money-Back</span><span><i class="y"></i></span><span><i class="y"></i></span><span><i class="y"></i></span></div>
+      <div class="cmp-row cmp-btns"><span></span><span><a href="#plans" class="btn-line" data-plan-go="0">Get VPS 1</a></span><span><a href="#plans" class="btn-grad" data-plan-go="1">Get VPS 2</a></span><span><a href="#plans" class="btn-line" data-plan-go="2">Get VPS 4</a></span></div>
+    </div>
+    <div class="cmp-float" aria-hidden="true"><span>VPS</span><span><b>VPS 1</b><em><span data-yr="499" data-mo="629">₹499</span>/mo</em></span><span><b>VPS 2</b><em><span data-yr="999" data-mo="1249">₹999</span>/mo</em></span><span><b>VPS 4</b><em><span data-yr="1899" data-mo="2379">₹1,899</span>/mo</em></span></div>
+  </div>
+
+<!-- ===== pricing.html · Add-Ons · cPanel Licence for VPS (after Priority Support) ===== -->
+<label class="pr-ab-row" data-name="cPanel Licence for VPS" data-v="1499" data-per="mo">
+      <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+      <span class="pr-ab-t"><b>cPanel Licence for VPS</b><small>The familiar cPanel on your own server</small><em>VPS Only</em></span>
+      <span class="pr-ab-p"><b data-price="1499">₹1,499</b><small>/mo</small></span>
+      <input type="checkbox" class="sw" aria-label="Add cPanel Licence for VPS"><i class="sw-ui"></i>
+    </label>
+
+<!-- ===== pricing.html · Plan Finder · An App or Custom Project card (4th) ===== -->
+<button type="button" class="pr-fcard" data-go-prod="vps" data-go-plan="1"><span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b class="pr-f-t">An App or Custom Project</b><small>Full control for developers and SaaS</small><span class="pr-frec"><em>VPS · VPS 2</em><b><span data-price="999">₹999</span><small>/mo</small></b></span><span class="pr-fgo">Show Me This Plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+
+<!-- ===== refund-policy.html · Refund table row (after WordPress Hosting) ===== -->
+<tr><td>VPS</td><td><span class="lg-yes">Yes, in Full</span></td><td>30 days from purchase</td></tr>

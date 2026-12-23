@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280">
+  <title>Help Center &amp; 24/7 Support — Guides, Live Chat, WhatsApp &amp; Phone | IndeedHost</title>
+  <meta name="description" content="Find step-by-step guides for hosting, domains, email and WordPress, or talk to a real person 24/7 on chat, WhatsApp or phone. Live server status and quick fixes in one place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=7">
+</head>
+<body class="page-hosting page-support">
+
+<!-- ============ 1 · HERO + SEARCH ============ -->
+<section class="hero sp-hero" id="top">
+  <header class="nav">
+    <a href="index.html" class="logo" aria-label="IndeedHost home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/></svg>
+      </span>
+      <span class="logo-text">Indeed<span class="grad">Host</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="hosting.html">Hosting</a>
+      <a href="domains.html">Domains</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="support.html" aria-current="page">Support</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- region / currency dropdown -->
+      <div class="cur" data-cur>
+        <button class="cur-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Region and currency: India, INR">
+          <span class="flag" data-cur-flag><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".9"/></svg></span><b data-cur-code>INR</b>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="cur-menu" role="menu" aria-label="Region and currency">
+          <p class="cur-h">Region &amp; Currency</p>
+          <button class="cur-opt is-on" role="menuitemradio" aria-checked="true" data-cur-opt="INR">
+            <span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".9"/></svg></span>
+            <span class="cur-txt"><b>India</b><small>English · ₹ INR</small></span><i class="cur-tick"></i>
+          </button>
+          <button class="cur-opt" role="menuitemradio" aria-checked="false" data-cur-opt="USD">
+            <span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M0 0h30v1.54H0zM0 3.08h30v1.54H0zM0 6.15h30v1.54H0zM0 9.23h30v1.54H0zM0 12.31h30v1.54H0zM0 15.38h30v1.54H0zM0 18.46h30V20H0z" fill="#B22234"/><rect width="12" height="10.77" fill="#3C3B6E"/></svg></span>
+            <span class="cur-txt"><b>United States</b><small>English · $ USD</small></span><i class="cur-tick"></i>
+          </button>
+          <button class="cur-opt" role="menuitemradio" aria-checked="false" data-cur-opt="EUR">
+            <span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#003399"/><g fill="#FFCC00"><circle cx="15" cy="4" r=".9"/><circle cx="18" cy="4.8" r=".9"/><circle cx="20.2" cy="7" r=".9"/><circle cx="21" cy="10" r=".9"/><circle cx="20.2" cy="13" r=".9"/><circle cx="18" cy="15.2" r=".9"/><circle cx="15" cy="16" r=".9"/><circle cx="12" cy="15.2" r=".9"/><circle cx="9.8" cy="13" r=".9"/><circle cx="9" cy="10" r=".9"/><circle cx="9.8" cy="7" r=".9"/><circle cx="12" cy="4.8" r=".9"/></g></svg></span>
+            <span class="cur-txt"><b>Europe</b><small>English · € EUR</small></span><i class="cur-tick"></i>
+          </button>
+          <button class="cur-opt" role="menuitemradio" aria-checked="false" data-cur-opt="GBP">
+            <span class="flag"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg></span>
+            <span class="cur-txt"><b>United Kingdom</b><small>English · £ GBP</small></span><i class="cur-tick"></i>
+          </button>
+        </div>
+      </div>
+      <a href="#" class="portal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        Client Portal
+      </a>
+      <a href="#plans" class="btn-grad nav-cta">Get Started
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </header>
+  <div class="sp-hero-in">
+    <div class="sp-bub sp-bub-l" aria-hidden="true"><span>My website shows an error after a plugin update 😟</span><small>You · 11:02 pm</small></div>
+    <div class="sp-bub sp-bub-r" aria-hidden="true"><span><b>Sam · IndeedHost Support</b>Fixed! I switched off the faulty plugin — your site is back online. ✅</span><small>Replied in 1 min 42 sec</small></div>
+
+    <p class="pill-eyebrow">Help Center</p>
+    <h1 class="hero-title">Real Help, <span class="grad">Any Hour</span>.<br>Answers in Minutes<span class="grad dot-o">.</span></h1>
+    <p class="hero-sub">Search 200+ simple, step-by-step guides — or talk to a real person on chat, WhatsApp or phone, 24/7, every day of the year.</p>
+
+    <div class="sp-search-wrap">
+      <form class="search hero-search sp-search" id="spSearch" role="search" autocomplete="off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <label for="spInput" class="sr">Search for help</label>
+        <input id="spInput" type="search" placeholder="Search for help, e.g. &quot;point my domain&quot; or &quot;email on my phone&quot;" maxlength="80" aria-controls="spDrop" aria-expanded="false">
+        <button type="submit" class="btn-grad">Search</button>
+      </form>
+      <div class="sp-drop" id="spDrop" role="listbox" aria-label="Search results"></div>
+    </div>
+
+    <div class="sp-try"><span>Try Asking</span><button type="button" class="sp-try-chip" data-q="How Do I Point My Domain to IndeedHost?">How Do I Point My Domain to IndeedHost?</button><button type="button" class="sp-try-chip" data-q="How Do I Set Up Email on My Phone?">How Do I Set Up Email on My Phone?</button><button type="button" class="sp-try-chip" data-q="How Do I Install WordPress?">How Do I Install WordPress?</button><button type="button" class="sp-try-chip" data-q="How Do I Restore a Backup?">How Do I Restore a Backup?</button><button type="button" class="sp-try-chip" data-q="How Do I Download My GST Invoice?">How Do I Download My GST Invoice?</button><button type="button" class="sp-try-chip" data-q="How Do I Get a Refund?">How Do I Get a Refund?</button></div>
+    <p class="sp-live"><i class="pulse"></i><span>All Systems Operational</span><em>·</em><span>6 Experts Online Now</span><em>·</em><span>Average First Reply: 1 min 42 sec</span></p>
+  </div>
+  <div class="sp-strip">
+    <span>Already Know You Want a Person?</span>
+    <a href="#" class="sp-sc" data-chat><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Live Chat</a>
+    <a href="#" class="sp-sc" data-wa><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 00-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1012 3.2z"/><path d="M9 8.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.3 1.8 2.3 2.3l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.3-1.5.4-2.4.1a8 8 0 01-4.4-4.4c-.3-.9-.2-1.8.1-2.4z"/></svg>WhatsApp</a>
+    <a href="index.html#expert" class="sp-sc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Book a Free Call</a>
+  </div>
+</section>
+
+<!-- ============ 2 · HELP TOPICS ============ -->
+<section class="sp-topics" id="topics">
+  <div class="sec-head">
+    <p class="pill-eyebrow">Help Topics</p>
+    <h2 class="sec-title">Browse Help <span class="grad">by Topic.</span></h2>
+    <p class="sec-sub">Simple, step-by-step guides written for business owners — no technical words without an explanation.</p>
+  </div>
+  <div class="sp-tfilters" role="group" aria-label="Filter topics"><button type="button" class="fc is-on" data-tf="all" aria-pressed="true">All Topics<em>219</em></button><button type="button" class="fc" data-tf="web" aria-pressed="false">Websites<em>104</em></button><button type="button" class="fc" data-tf="dom" aria-pressed="false">Domains &amp; Email<em>61</em></button><button type="button" class="fc" data-tf="acct" aria-pressed="false">Account &amp; Billing<em>34</em></button><button type="button" class="fc" data-tf="adv" aria-pressed="false">Advanced<em>20</em></button></div>
+  <div class="sp-tgrid">
+      <article class="sp-tcard" data-tf="web" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15l-3-3c1.5-5 5-8.5 10.5-9-.5 5.5-4 9-7.5 12z"/><path d="M9 12l-4 .5L3 15l4 1M12 15l-.5 4L9 21l-1-4"/><circle cx="15" cy="9" r="1.5"/></svg></span><h3>Getting Started</h3><p>Your first steps, from payment to a live website</p><span class="sp-tcount">14 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Your First 10 Minutes With IndeedHost</a><a href="#" data-guide>Find Your Login Details</a><a href="#" data-guide>Build Your First Website</a><a href="#" class="sp-tall" data-guide>See All 14 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article><article class="sp-tcard" data-tf="acct" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><h3>Client Portal</h3><p>Your account, services, logins and team access</p><span class="sp-tcount">18 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Reset Your Client Portal Password</a><a href="#" data-guide>Add a Team Member</a><a href="#" data-guide>Turn On Two-Step Login</a><a href="#" class="sp-tall" data-guide>See All 18 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article><article class="sp-tcard" data-tf="web" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><h3>Web Hosting &amp; cPanel</h3><p>Files, databases, PHP and everyday hosting tasks</p><span class="sp-tcount">32 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Log In to cPanel</a><a href="#" data-guide>Change Your PHP Version</a><a href="#" data-guide>Create a Database</a><a href="#" class="sp-tall" data-guide>See All 32 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article><article class="sp-tcard" data-tf="web" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.4 8.6l2.7 7.3 2-5.4M11.8 8.6l2.7 7.3 2.4-6.6"/></svg></span><h3>WordPress</h3><p>Install, speed up and secure your WordPress site</p><span class="sp-tcount">26 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Install WordPress in One Click</a><a href="#" data-guide>Fix "Error Establishing a Database Connection"</a><a href="#" data-guide>Speed Up a Slow WordPress Site</a><a href="#" class="sp-tall" data-guide>See All 26 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article><article class="sp-tcard" data-tf="dom" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg></span><h3>Domains</h3><p>Register, transfer, renew and protect your domain</p><span class="sp-tcount">22 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Transfer a Domain to IndeedHost</a><a href="#" data-guide>Point Your Domain to IndeedHost</a><a href="#" data-guide>Renew a Domain</a><a href="#" class="sp-tall" data-guide>See All 22 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article><article class="sp-tcard" data-tf="dom" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h4a4 4 0 004-4V7M8 12h8"/></svg></span><h3>DNS</h3><p>Records, nameservers and connecting other services</p><span class="sp-tcount">15 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Change Your Nameservers</a><a href="#" data-guide>Add an A, CNAME, MX or TXT Record</a><a href="#" data-guide>How Long DNS Changes Take</a><a href="#" class="sp-tall" data-guide>See All 15 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article><article class="sp-tcard" data-tf="dom" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span><h3>Business Email</h3><p>Mailboxes, phone and Outlook setup, spam and forwarding</p><span class="sp-tcount">24 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Set Up Email on iPhone or Android</a><a href="#" data-guide>Add Your Email to Outlook or Gmail</a><a href="#" data-guide>Stop Emails Going to Spam</a><a href="#" class="sp-tall" data-guide>See All 24 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article><article class="sp-tcard" data-tf="web" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><h3>SSL &amp; Security</h3><p>HTTPS, malware scans, firewalls and safe logins</p><span class="sp-tcount">12 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Fix the "Not Secure" Warning</a><a href="#" data-guide>Force HTTPS on Your Site</a><a href="#" data-guide>What to Do If Your Site Is Hacked</a><a href="#" class="sp-tall" data-guide>See All 12 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article><article class="sp-tcard" data-tf="acct" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span><h3>Billing &amp; Payments</h3><p>Invoices, GST, renewals, payment methods and refunds</p><span class="sp-tcount">16 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Download Your GST Invoice</a><a href="#" data-guide>Turn Auto-Renew On or Off</a><a href="#" data-guide>Ask for a Refund</a><a href="#" class="sp-tall" data-guide>See All 16 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article><article class="sp-tcard" data-tf="web" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg></span><h3>Website Migration</h3><p>Move your site and email to IndeedHost, free</p><span class="sp-tcount">9 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Ask for a Free Migration</a><a href="#" data-guide>Move a WordPress Site Yourself</a><a href="#" data-guide>Move Email From Gmail or Outlook</a><a href="#" class="sp-tall" data-guide>See All 9 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article><article class="sp-tcard" data-tf="adv" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12.5 15h4.5"/></svg></span><h3>VPS</h3><p>Root access, operating systems, firewalls and snapshots</p><span class="sp-tcount">20 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Connect to Your VPS With SSH</a><a href="#" data-guide>Reinstall the Operating System</a><a href="#" data-guide>Take and Restore a Snapshot</a><a href="#" class="sp-tall" data-guide>See All 20 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article><article class="sp-tcard" data-tf="web" tabindex="0">
+        <span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><h3>Backups &amp; Files</h3><p>Restore your site, download backups, manage files</p><span class="sp-tcount">11 Guides</span>
+        <div class="sp-tmore"><b>Most Read</b><a href="#" data-guide>Restore Your Website From a Backup</a><a href="#" data-guide>Download a Full Backup</a><a href="#" data-guide>Upload Files With File Manager</a><a href="#" class="sp-tall" data-guide>See All 11 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+  </div>
+  <p class="sp-tfoot">Can't See Your Topic? <a href="#" data-chat>Ask an Expert →</a> — We Usually Reply in Under 2 Minutes.</p>
+</section>
+
+<!-- ============ 3 · POPULAR GUIDES ============ -->
+<section class="sp-pop" id="guides">
+  <div class="sec-head">
+    <p class="pill-eyebrow">Popular Guides</p>
+    <h2 class="sec-title">The Answers People <span class="grad">Need Most.</span></h2>
+    <p class="sec-sub">Updated every week from what our customers search and ask about.</p>
+  </div>
+  <div class="sp-pgrid">
+    <div class="sp-pcard">
+      <div class="sp-ptabs" role="tablist" aria-label="Guide lists"><button type="button" class="sp-ptab is-on" role="tab" aria-selected="true" data-pt="most">Most Read</button><button type="button" class="sp-ptab" role="tab" aria-selected="false" data-pt="new">New to IndeedHost</button><button type="button" class="sp-ptab" role="tab" aria-selected="false" data-pt="fix">Fix a Problem</button></div>
+      <ol class="sp-plist" data-pt="most"><li><a href="#" data-guide><span class="sp-pn">01</span><span class="sp-pt"><b>Point Your Domain to IndeedHost</b><em>Domains</em></span><small>3 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">02</span><span class="sp-pt"><b>Set Up Email on iPhone or Android</b><em>Business Email</em></span><small>4 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">03</span><span class="sp-pt"><b>Install WordPress in One Click</b><em>WordPress</em></span><small>2 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">04</span><span class="sp-pt"><b>Fix the "Not Secure" Warning</b><em>SSL &amp; Security</em></span><small>3 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">05</span><span class="sp-pt"><b>Restore Your Website From a Backup</b><em>Backups &amp; Files</em></span><small>2 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">06</span><span class="sp-pt"><b>Download Your GST Invoice</b><em>Billing &amp; Payments</em></span><small>1 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ol><ol class="sp-plist" data-pt="new" hidden><li><a href="#" data-guide><span class="sp-pn">01</span><span class="sp-pt"><b>Your First 10 Minutes With IndeedHost</b><em>Getting Started</em></span><small>4 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">02</span><span class="sp-pt"><b>Find Your Login Details</b><em>Getting Started</em></span><small>1 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">03</span><span class="sp-pt"><b>Build Your First Website</b><em>Getting Started</em></span><small>6 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">04</span><span class="sp-pt"><b>Create Your First Business Email</b><em>Business Email</em></span><small>2 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">05</span><span class="sp-pt"><b>Ask for a Free Website Migration</b><em>Website Migration</em></span><small>2 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">06</span><span class="sp-pt"><b>Turn On Two-Step Login</b><em>Client Portal</em></span><small>2 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ol><ol class="sp-plist" data-pt="fix" hidden><li><a href="#" data-guide><span class="sp-pn">01</span><span class="sp-pt"><b>My Website Is Down — What to Check First</b><em>Web Hosting &amp; cPanel</em></span><small>3 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">02</span><span class="sp-pt"><b>I'm Not Getting Emails</b><em>Business Email</em></span><small>4 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">03</span><span class="sp-pt"><b>Fix "Error Establishing a Database Connection"</b><em>WordPress</em></span><small>3 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">04</span><span class="sp-pt"><b>My Domain Isn't Working After a Change</b><em>DNS</em></span><small>3 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">05</span><span class="sp-pt"><b>Speed Up a Slow WordPress Site</b><em>WordPress</em></span><small>5 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" data-guide><span class="sp-pn">06</span><span class="sp-pt"><b>What to Do If Your Site Is Hacked</b><em>SSL &amp; Security</em></span><small>4 Min Read</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ol>
+      <a href="#topics" class="sp-pall">Browse All 219 Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <aside class="sp-new">
+      <div class="whc-glow g1" aria-hidden="true"></div>
+      <small>New Here?</small>
+      <h3>Get Your Website Live in <span class="grad">5 Simple Steps.</span></h3>
+      <p>Follow along in order. Each step takes about 2 minutes.</p>
+      <div class="sp-new-bar"><i></i></div>
+      <ol class="sp-steps"><li><span>1</span>Log In to Your Client Portal</li><li><span>2</span>Point Your Domain to IndeedHost</li><li><span>3</span>Install WordPress or Upload Your Site</li><li><span>4</span>Create Your Business Email</li><li><span>5</span>Turn On Free SSL and Daily Backups</li></ol>
+      <a href="#" class="btn-grad full" data-guide>Start the Setup Guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="sp-new-alt">Rather Have Us Do It? <a href="index.html#expert">Book a Free 15-Minute Call</a></p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 5 · TALK TO A REAL PERSON ============ -->
+<section class="sp-contact" id="contact">
+  <div class="sec-head">
+    <p class="pill-eyebrow">Contact Us</p>
+    <h2 class="sec-title">Talk to a <span class="grad">Real Person.</span></h2>
+    <p class="sec-sub">No bots, no scripts, no waiting on hold for hours. Pick the way that suits you — every channel is answered by our own experts, 24/7.</p>
+  </div>
+  <article class="sp-chat" data-ch="chat">
+    <div class="sp-chat-copy">
+      <span class="sp-fast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Fastest</span>
+      <h3>Live Chat</h3>
+      <p>Chat with an expert right here on the website or in your Client Portal. We can look at your account and fix most things while you wait.</p>
+      <div class="sp-chat-stats">
+        <div><small>Average First Reply</small><b>1 min 42 sec</b></div>
+        <div class="sp-online"><span class="xp-avs"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=160&h=160&fit=crop&crop=faces&auto=format&q=75" alt=""><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=160&h=160&fit=crop&crop=faces&auto=format&q=75" alt=""><img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=160&h=160&fit=crop&crop=faces&auto=format&q=75" alt=""></span><span><i class="pulse"></i>6 Experts Online Now</span></div>
+      </div>
+      <a href="#" class="btn-grad" data-chat>Start a Chat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="sp-chat-demo" aria-hidden="true">
+      <div class="sp-cd-head"><span class="sp-cd-av">S</span><span><b>Sam · IndeedHost Support</b><small><i></i>Online Now</small></span></div>
+      <p class="sp-cd-msg me">Hi, my emails stopped arriving this morning.</p>
+      <p class="sp-cd-msg them">Hi Alex, Sam here — let me take a look at that for you.</p>
+      <p class="sp-cd-msg typing"><i></i><i></i><i></i></p>
+      <p class="sp-cd-msg them">Found it: an MX record was changed. I've put it back, and new emails are arriving again. 🎉</p>
+    </div>
+  </article>
+</section>
+
+<!-- ============ 6 · OUR SUPPORT PROMISE ============ -->
+<section class="sp-promise" id="promise">
+  <div class="sec-head">
+    <p class="pill-eyebrow">Our Promise</p>
+    <h2 class="sec-title">Help That Actually <span class="grad">Helps.</span></h2>
+    <p class="sec-sub">Every person on our support team can see your account and fix the problem — not just pass you along to someone else.</p>
+  </div>
+  <ul class="sp-proms"><li><span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.6.2 4.4 2 5 5"/></svg></span><h3>Real People, Always</h3><p>You talk to a trained expert from the first message. No chatbot mazes, no "press 1 for…".</p></li><li><span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><h3>We Fix It for You</h3><p>If it's something we can do, we do it — DNS records, plugin errors, email setup — while you wait.</p></li><li><span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><h3>Plain Words, No Jargon</h3><p>We explain what happened and what we changed in simple language, so you're never left guessing.</p></li><li><span class="inc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg></span><h3>We Follow Up</h3><p>If a fix takes time, we keep you updated by email or WhatsApp until it's done. You never have to chase us.</p></li></ul>
+  <div class="sp-proof">
+    <ul class="sp-nums"><li><b data-count="time" data-to="102">1:42</b><span>Average First Reply on Chat</span></li><li><b data-count="pct" data-to="92">92%</b><span>Solved in the First Conversation</span></li><li><b data-count="rate" data-to="49">4.9/5</b><span>Support Rating From Customers</span></li><li><b data-count="none" data-to="0">24/7/365</b><span>Every Hour, Every Day of the Year</span></li></ul>
+    <figure class="sp-quote">
+      <span class="sp-stars" aria-label="5 out of 5 stars">★★★★★</span>
+      <blockquote><b>"A real person fixed it in five minutes."</b> I messaged at 11 pm about a DNS record. No ticket queue, no bots — just help.</blockquote>
+      <figcaption><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces&auto=format&q=75" alt="" width="44" height="44"><span><b>Lucas Martin</b><small>Architect, Lyon</small></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 8 · SUPPORT FAQ ============ -->
+<section class="faq wh-faq sp-faq" id="faq">
+  <div class="faq-wrap">
+    <div class="faq-top">
+      <div>
+        <p class="pill-eyebrow">FAQ</p>
+        <h2 class="sec-title left">Questions About <span class="grad">Getting Help.</span></h2>
+        <p class="sec-sub">How our support works, what we cover and how we keep your account safe.</p>
+      </div>
+    </div>
+    <div class="faq-cats" role="group" aria-label="Question topics">
+      <button class="fc is-on" data-cat="all" aria-pressed="true">All Questions<em></em></button>
+      <button class="fc" data-cat="contact" aria-pressed="false">Contacting Us<em></em></button>
+      <button class="fc" data-cat="cover" aria-pressed="false">What We Cover<em></em></button>
+      <button class="fc" data-cat="account" aria-pressed="false">Account &amp; Security<em></em></button>
+      <button class="fc" data-cat="priority" aria-pressed="false">Priority Support<em></em></button>
+    </div>
+    <div class="faq-body">
+      <div class="faq-list" id="faqList" role="tablist" aria-orientation="vertical" aria-label="Questions">
+        <button class="fq" role="tab" id="fq-0" aria-selected="false" aria-controls="faqPanel" tabindex="-1" data-cat="contact"><span class="fq-n">01</span><span class="fq-t">What's the Fastest Way to Get Help?</span><svg class="fq-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="fq" role="tab" id="fq-1" aria-selected="false" aria-controls="faqPanel" tabindex="-1" data-cat="contact"><span class="fq-n">02</span><span class="fq-t">Is Support Really Available 24/7?</span><svg class="fq-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="fq" role="tab" id="fq-2" aria-selected="false" aria-controls="faqPanel" tabindex="-1" data-cat="contact"><span class="fq-n">03</span><span class="fq-t">Can I Get Help in Hindi?</span><svg class="fq-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="fq" role="tab" id="fq-3" aria-selected="false" aria-controls="faqPanel" tabindex="-1" data-cat="cover"><span class="fq-n">04</span><span class="fq-t">What Will Your Team Help Me With?</span><svg class="fq-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="fq" role="tab" id="fq-4" aria-selected="false" aria-controls="faqPanel" tabindex="-1" data-cat="cover"><span class="fq-n">05</span><span class="fq-t">Will You Fix Problems With My WordPress Theme or Plugins?</span><svg class="fq-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="fq" role="tab" id="fq-5" aria-selected="false" aria-controls="faqPanel" tabindex="-1" data-cat="cover"><span class="fq-n">06</span><span class="fq-t">Will You Help Me Move My Website From Another Host?</span><svg class="fq-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="fq" role="tab" id="fq-6" aria-selected="false" aria-controls="faqPanel" tabindex="-1" data-cat="account"><span class="fq-n">07</span><span class="fq-t">How Do You Check It's Really Me?</span><svg class="fq-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="fq" role="tab" id="fq-7" aria-selected="false" aria-controls="faqPanel" tabindex="-1" data-cat="account"><span class="fq-n">08</span><span class="fq-t">Can Someone From My Team Contact Support for Me?</span><svg class="fq-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="fq" role="tab" id="fq-8" aria-selected="false" aria-controls="faqPanel" tabindex="-1" data-cat="priority"><span class="fq-n">09</span><span class="fq-t">What Do I Get With Priority Support?</span><svg class="fq-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="fq" role="tab" id="fq-9" aria-selected="false" aria-controls="faqPanel" tabindex="-1" data-cat="priority"><span class="fq-n">10</span><span class="fq-t">What If I'm Not Happy With the Help I Got?</span><svg class="fq-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <article class="faq-panel" id="faqPanel" role="tabpanel" aria-live="polite">
+        <div class="fa-inner"></div>
+        <div class="fa-help">
+          <div class="fa-help-l">
+            <span class="xp-avs"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=160&h=160&fit=crop&crop=faces&auto=format&q=75" alt=""><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=160&h=160&fit=crop&crop=faces&auto=format&q=75" alt=""><img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=160&h=160&fit=crop&crop=faces&auto=format&q=75" alt=""></span>
+            <span><b>Still Have a Question?</b><small>Free 15-Minute Call With an Expert</small></span>
+          </div>
+          <a href="index.html#expert" class="btn-grad sm">Book a Call</a>
+        </div>
+        <div class="fa-vote"><span>Was This Helpful?</span><button type="button" data-vote="yes">Yes</button><button type="button" data-vote="no">No</button><em data-vote-msg></em></div>
+      </article>
+      <template data-fa="0"><span class="fa-tag">Contacting Us</span><h3 class="fa-q">What's the Fastest Way to Get Help?</h3><div class="fa-body"><p>Live chat. Our average first reply is 1 minute 42 seconds, and the expert can look at your account while you chat. If your website is down or it's urgent, call us — phone calls are answered in under 2 minutes.</p></div><a class="fa-link" href="#" data-chat>Start a Chat <span aria-hidden="true">→</span></a></template>
+      <template data-fa="1"><span class="fa-tag">Contacting Us</span><h3 class="fa-q">Is Support Really Available 24/7?</h3><div class="fa-body"><p>Yes. Live chat, WhatsApp, phone and support tickets are answered every hour of every day, including Sundays and public holidays. Free 15-minute expert calls are booked Monday to Saturday, 9am–9pm IST.</p></div><a class="fa-link" href="#contact">See All Contact Options <span aria-hidden="true">→</span></a></template>
+      <template data-fa="2"><span class="fa-tag">Contacting Us</span><h3 class="fa-q">Can I Get Help in Hindi?</h3><div class="fa-body"><p>Yes. Our team supports you in English and Hindi on chat, WhatsApp and phone. Just say which you prefer at the start of the conversation.</p></div><a class="fa-link" href="#contact">Talk to a Real Person <span aria-hidden="true">→</span></a></template>
+      <template data-fa="3"><span class="fa-tag">What We Cover</span><h3 class="fa-q">What Will Your Team Help Me With?</h3><div class="fa-body"><p>Anything to do with your IndeedHost services: getting started, domains and DNS, business email, WordPress errors, SSL, backups, website moves, VPS setup and billing. If it's on our servers, we'll help you fix it.</p></div><a class="fa-link" href="#topics">Browse Help Topics <span aria-hidden="true">→</span></a></template>
+      <template data-fa="4"><span class="fa-tag">What We Cover</span><h3 class="fa-q">Will You Fix Problems With My WordPress Theme or Plugins?</h3><div class="fa-body"><p>We'll find what's causing the problem and get your site working again — for example by switching off a faulty plugin or restoring a backup. Custom design work and writing new code aren't included, but we're happy to point you to someone who can help.</p></div><a class="fa-link" href="#topics">WordPress Guides <span aria-hidden="true">→</span></a></template>
+      <template data-fa="5"><span class="fa-tag">What We Cover</span><h3 class="fa-q">Will You Help Me Move My Website From Another Host?</h3><div class="fa-body"><p>Yes, for free. Our team moves your website, databases and email with zero downtime, and tells you when it's done. Most moves are finished within 24 hours.</p></div><a class="fa-link" href="hosting.html#start">Ask for a Free Migration <span aria-hidden="true">→</span></a></template>
+      <template data-fa="6"><span class="fa-tag">Account &amp; Security</span><h3 class="fa-q">How Do You Check It's Really Me?</h3><div class="fa-body"><p>Before we look at your account, we ask for the 6-digit Support PIN shown in your Client Portal, or we send a confirmation to your registered email. We will never ask for your password, an OTP or your card number.</p></div><a class="fa-link" href="#">Find Your Support PIN <span aria-hidden="true">→</span></a></template>
+      <template data-fa="7"><span class="fa-tag">Account &amp; Security</span><h3 class="fa-q">Can Someone From My Team Contact Support for Me?</h3><div class="fa-body"><p>Yes. Add them as a team member in your Client Portal and choose what they can see and change. Our support team will then help them just like they'd help you.</p></div><a class="fa-link" href="#">Add a Team Member <span aria-hidden="true">→</span></a></template>
+      <template data-fa="8"><span class="fa-tag">Priority Support</span><h3 class="fa-q">What Do I Get With Priority Support?</h3><div class="fa-body"><p>Your chats, calls and tickets go to the front of the queue and are handled by a senior expert. It's included with the Pro and WP Pro plans, or you can add it to any plan for ₹199/mo.</p></div><a class="fa-link" href="pricing.html#addons">See Add-On Prices <span aria-hidden="true">→</span></a></template>
+      <template data-fa="9"><span class="fa-tag">Priority Support</span><h3 class="fa-q">What If I'm Not Happy With the Help I Got?</h3><div class="fa-body"><p>Tell us. Rate any chat or ticket when it ends, or email our support lead directly at support-lead@indeedhost.com. A senior team member will reply within 24 hours and make it right.</p></div><a class="fa-link" href="mailto:support-lead@indeedhost.com">Contact the Support Lead <span aria-hidden="true">→</span></a></template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · FINAL CTA ============ -->
+<section class="whc" id="cta">
+  <div class="whc-card">
+    <div class="whc-glow g1" aria-hidden="true"></div>
+    <div class="whc-glow g2" aria-hidden="true"></div>
+    <div class="whc-in">
+      <p class="sp-cta-live"><span class="xp-avs"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=160&h=160&fit=crop&crop=faces&auto=format&q=75" alt=""><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=160&h=160&fit=crop&crop=faces&auto=format&q=75" alt=""><img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=160&h=160&fit=crop&crop=faces&auto=format&q=75" alt=""></span><span><i class="pulse"></i>6 Experts Online Now · Average First Reply: 1 min 42 sec</span></p>
+      <h2 class="sec-title">Still Stuck? <span class="grad">Talk to a Real Person.</span></h2>
+      <p class="sec-sub">Our experts are online right now, ready to look at your account and fix it with you — any hour, every day of the year.</p>
+      <div class="whc-acts">
+        <a href="#" class="btn-grad" data-chat>Start a Chat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#" class="btn-line" data-wa><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 00-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1012 3.2z"/><path d="M9 8.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.3 1.8 2.3 2.3l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.3-1.5.4-2.4.1a8 8 0 01-4.4-4.4c-.3-.9-.2-1.8.1-2.4z"/></svg>Message Us on WhatsApp</a>
+      </div>
+      <ul class="ticks">
+        <li>Real People, Not Bots</li>
+        <li>24/7, Including Holidays</li>
+        <li>We Fix It for You</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <!-- Contact details, social links and legal pages are placeholders: replace the # links and the email before launch. -->
+  <div class="foot-card" id="footCard">
+    <div class="foot-glow" aria-hidden="true"></div>
+    <div class="foot-inner">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <h3>Everything Your Website Needs, <span class="grad">in One Place.</span></h3>
+          <p>Fast NVMe servers, free SSL and real people on call around the clock, for businesses everywhere.</p>
+          <span class="foot-status"><i class="pulse"></i>All Systems Operational</span>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+          <div><b>Products</b><a href="domains.html">Domains</a><a href="hosting.html">Web Hosting</a><a href="hosting.html#options">WordPress Hosting</a><a href="pricing.html?p=email">Business Email</a><a href="hosting.html#start">Free Migration</a><a href="pricing.html">Pricing</a></div>
+          <div><b>Support</b><a href="#topics">Help &amp; FAQ</a><a href="index.html#expert">Book a Free Call</a><a href="#">Client Portal</a><a href="#">Server Status</a></div>
+          <div><b>Company</b><a href="index.html#promises">Our Promises</a><a href="index.html#stories">Customer Stories</a><a href="#">About Us</a><a href="contact.html">Contact</a></div>
+          <div><b>Legal</b><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">Refund Policy</a><a href="#">Cookie Policy</a></div>
+        </nav>
+      </div>
+      <div class="foot-mid">
+        <div class="foot-pay">
+          <b>Secure Payments</b>
+          <ul class="foot-pay-logos" aria-label="Payment methods we accept">
+      <li title="UPI"><svg viewBox="0 0 74 28" role="img" aria-label="UPI"><text x="0" y="23" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="25" fill="#5F6368" letter-spacing="-.5">UPI</text><path d="M54 3l9 11-9 11z" fill="#F7941D"/><path d="M62 3l9 11-9 11z" fill="#128C43"/></svg></li>
+      <li title="RuPay"><svg viewBox="0 0 104 28" role="img" aria-label="RuPay"><text x="0" y="22" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="23" fill="#1B3281" letter-spacing="-.5">RuPay</text><path d="M86 4l11 10-11 10z" fill="#F7941D"/><path d="M93 4l11 10-11 10z" fill="#128C43" opacity=".9"/></svg></li>
+      <li title="Visa"><svg viewBox="0 0 74 28" role="img" aria-label="Visa"><text x="1" y="24" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="27" fill="#1A1F71" letter-spacing="-1">VISA</text></svg></li>
+      <li title="Mastercard"><svg viewBox="0 0 150 40" role="img" aria-label="Mastercard"><circle cx="20" cy="20" r="16" fill="#EB001B"/><circle cx="40" cy="20" r="16" fill="#F79E1B"/><path d="M30 7.5A16 16 0 0 1 30 32.5 16 16 0 0 1 30 7.5z" fill="#FF5F00"/><text x="62" y="26" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#231F20">mastercard</text></svg></li>
+      <li title="Netbanking"><svg viewBox="0 0 150 32" role="img" aria-label="Netbanking"><g fill="none" stroke="#3A3640" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12L15 4l12 8z"/><path d="M6 14v10M12 14v10M18 14v10M24 14v10M2 27h26"/></g><text x="36" y="23" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#3A3640">Netbanking</text></svg></li>
+      <li title="Razorpay"><svg viewBox="0 0 132 32" role="img" aria-label="Razorpay"><path d="M12 2l-7 25h6l4-14 7-2z" fill="#3395FF"/><path d="M14 13l-4 14h6l3-11z" fill="#0C2451"/><text x="27" y="24" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#0C2451" letter-spacing="-.3">Razorpay</text></svg></li>
+      <li title="PayPal"><svg viewBox="0 0 112 32" role="img" aria-label="PayPal"><path d="M9 3h9c5 0 7.5 2.6 6.6 7-.9 4.6-4.2 7-9 7h-3l-1.6 9H5z" fill="#003087"/><path d="M13 8h8c4.4 0 6.4 2.4 5.6 6.2-.8 4-3.6 6-8 6h-2.4l-1.4 7.8H9.4z" fill="#009CDE" opacity=".9"/><text x="33" y="24" font-family="Verdana,Arial,sans-serif" font-weight="700" font-style="italic" font-size="20"><tspan fill="#003087">Pay</tspan><tspan fill="#009CDE">Pal</tspan></text></svg></li>
+</ul>
+        </div>
+        <div class="foot-contact">
+          <div class="foot-social">
+          <a href="#" class="fs" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 00-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1012 3.2z"/><path d="M9 8.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.3 1.8 2.3 2.3l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.3-1.5.4-2.4.1a8 8 0 01-4.4-4.4c-.3-.9-.2-1.8.1-2.4z"/></svg></a>
+          <a href="#" class="fs" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg></a>
+          <a href="#" class="fs" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg></a>
+          <a href="#" class="fs" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/></svg></a>
+          <a href="#" class="fs" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg></a>
+          </div>
+          <a href="mailto:support@indeedhost.com" class="foot-mail">support@indeedhost.com</a>
+          <span class="foot-hours">24/7 · Chat, WhatsApp &amp; Phone</span>
+        </div>
+      </div>
+      <div class="foot-base"><span>© 2026 IndeedHost. All rights reserved.</span><span class="foot-base-r"><a href="#top" class="foot-up">Back to Top <span aria-hidden="true">↑</span></a></span></div>
+    </div>
+    <div class="foot-word" aria-hidden="true"><span data-foot-word>IndeedHost</span></div>
+  </div>
+</footer>
+
+<!-- chat window: a front-end stand-in until the live chat tool is connected -->
+<aside class="sp-cw" id="spChat" aria-label="Live chat" hidden>
+  <header><span class="sp-cd-av">S</span><span><b>IndeedHost Support</b><small><i></i>6 Experts Online Now</small></span><button type="button" class="sp-cw-x" aria-label="Close chat">✕</button></header>
+  <div class="sp-cw-body" aria-live="polite"><p class="sp-cd-msg them">Hi! 👋 I'm Sam from IndeedHost Support. What can I help you with today?</p></div>
+  <form class="sp-cw-form"><label for="spCwIn" class="sr">Your message</label><input id="spCwIn" placeholder="Type your message…" autocomplete="off"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="site.js?v=4"></script>
+</body>
+</html>

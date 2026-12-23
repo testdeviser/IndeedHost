@@ -1,0 +1,220 @@
+/* =========================================================
+   IndeedHost — Pricing page
+   Loads after styles.css and hosting.css and reuses their plan
+   cards, compare table, FAQ and CTA. Only pricing-specific parts here.
+   ========================================================= */
+.page-pricing [hidden]{display:none !important}
+
+/* shared colour set for icon tiles (violet → orange, same as the other pages) */
+.pr-inc-grid li,.pr-ab-row,.pr-bill-grid li,.pr-fcard{--c:#7C3AED;--t:#F3ECFF}
+.pr-inc-grid li:nth-child(4n+2),.pr-ab-row:nth-child(4n+2),.pr-bill-grid li:nth-child(2),.pr-fcard:nth-child(2){--c:#A445C8;--t:#F7ECFB}
+.pr-inc-grid li:nth-child(4n+3),.pr-ab-row:nth-child(4n+3),.pr-bill-grid li:nth-child(3),.pr-fcard:nth-child(3){--c:#C24FA3;--t:#FCEDF6}
+.pr-inc-grid li:nth-child(4n+4),.pr-ab-row:nth-child(4n+4),.pr-bill-grid li:nth-child(4),.pr-fcard:nth-child(4){--c:#E0743A;--t:#FFF1E8}
+.pr-inc-grid .inc-ico,.pr-ab-row .inc-ico,.pr-bill-grid .inc-ico,.pr-fcard .inc-ico{transition:background-color .3s,color .3s,box-shadow .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.pr-inc-grid li:hover .inc-ico,.pr-ab-row:hover .inc-ico,.pr-bill-grid li:hover .inc-ico,.pr-fcard:hover .inc-ico{background:var(--c);color:#fff;transform:translateY(-3px) rotate(-8deg);box-shadow:0 12px 24px color-mix(in srgb,var(--c) 32%,transparent)}
+
+/* =========================================================
+   1 · HERO — short and centred so the plans start in the first screen
+   ========================================================= */
+.pr-hero{padding-bottom:30px}
+.pr-hero-in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:40px 48px 0;text-align:center}
+.pr-hero .hero-title{margin:20px 0 16px;font-size:58px}
+.pr-hero .hero-sub{max-width:660px;margin:0 auto 22px;font-size:17px}
+.pr-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 30px;margin:0;padding:0;list-style:none}
+.pr-trust li{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:#3E3A44}
+.pr-trust svg{width:18px;height:18px;color:var(--violet)}
+
+/* =========================================================
+   2 · PRODUCT TABS + PLAN CARDS
+   ========================================================= */
+.pr-plans{background:var(--bg);padding:0 48px var(--sec-y)}
+.pr-tabs-bar{position:sticky;top:calc(var(--hdr,0px) + 12px);z-index:40;display:flex;justify-content:center;padding-top:6px;pointer-events:none}
+.pr-tabs{pointer-events:auto;display:inline-flex;gap:4px;padding:6px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid #EADBD5;border-radius:22px;box-shadow:0 12px 30px rgba(80,40,90,.08);transition:box-shadow .3s}
+.pr-tabs-bar.is-stuck .pr-tabs{box-shadow:0 18px 40px rgba(60,30,70,.16)}
+.pr-tabs-bar.is-gone .pr-tabs{opacity:0;transform:translateY(-10px);pointer-events:none}
+.pr-tabs{transition:box-shadow .3s,opacity .25s,transform .25s}
+.pr-tab{display:flex;align-items:center;gap:12px;padding:9px 20px 9px 9px;border:0;border-radius:17px;background:transparent;color:var(--ink);text-align:left;transition:background-color .25s,color .25s}
+.pr-tab:hover{background:#FBF6F4}
+.pr-tab-ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#F3ECFF;color:var(--violet);transition:background .25s,color .25s}
+.pr-tab-ico svg{width:20px;height:20px}
+.pr-tab-t b{display:block;font-size:15.5px;font-weight:600;white-space:nowrap}
+.pr-tab-t small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.pr-tab.is-on{background:var(--dark);color:#fff}
+.pr-tab.is-on .pr-tab-ico{background:var(--grad);color:#fff}
+.pr-tab.is-on small{color:#C9C2D0}
+.pr-tab:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.pr-bill{display:flex;justify-content:center;margin:30px 0 52px;transition:opacity .25s}
+.pr-plans.is-dom .pr-bill{display:none}
+.pr-plans.is-dom .pr-panel{margin-top:44px}
+.pr-panel .plan-cards{align-items:stretch}
+.pr-panel .pc{display:flex;flex-direction:column}
+.pr-panel .pc-feats{flex:1}
+
+/* price: crossed-out monthly price on annual billing */
+.pc-was{align-self:center;margin-right:6px;font-size:22px;font-weight:500;color:#A59DAA;letter-spacing:-.01em}
+.pr-plans.is-monthly .pc-was{display:none}
+.pc-today{margin:14px 0 22px;min-height:40px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.pc-today b{color:var(--ink)}
+.pc-qty{display:flex;justify-content:space-between;align-items:center;margin:16px 0 0;padding:7px 8px 7px 14px;border-radius:12px;background:#FBF6F4;font-size:14px;font-weight:600}
+.pc-step{display:flex;align-items:center;gap:12px}
+.pc-step button{width:30px;height:30px;border-radius:9px;border:1px solid #E6D8DE;background:#fff;font-size:17px;line-height:1;color:var(--ink);transition:border-color .2s,color .2s}
+.pc-step button:hover{border-color:var(--magenta);color:var(--magenta)}
+.pc-step b{min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.pc-feats li.no{color:#A59DAA}
+.pc-feats li.no::before{background:#F4EFF2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8AEB6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 12h10'/%3E%3C/svg%3E") center/12px no-repeat}
+.pc.is-flash{animation:prFlash 1.2s ease-out 2}
+@keyframes prFlash{0%{box-shadow:0 0 0 0 rgba(124,58,237,.55)}100%{box-shadow:0 0 0 16px rgba(124,58,237,0)}}
+.pr-note{margin:30px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+.pr-note a{color:var(--magenta);font-weight:600}
+.pr-foot{margin-top:40px}
+
+/* Domains tab: extension tiles */
+.pr-tlds{max-width:1224px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pr-tld{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #EFE4E0;border-radius:24px;padding:26px 24px 24px;box-shadow:0 10px 30px rgba(80,40,90,.05);transition:transform .3s,box-shadow .3s}
+.pr-tld:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(80,40,90,.12)}
+.pr-tld-n{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.02em}
+.pr-tld-p{margin:14px 0 4px;font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.02em}
+.pr-tld-p small{font-family:var(--font);font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.pr-tld-r{margin:0 0 20px;font-size:13.5px;color:var(--muted)}
+.pr-tld-btn{height:44px;margin-top:auto}
+.pr-tld-btn:hover{border-color:var(--magenta);color:var(--magenta)}
+.pr-tld-save{position:absolute;top:24px;right:22px;font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#DCFCE7;color:#15803D}
+.pr-dom-foot{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:36px}
+.pr-dom-search{flex:0 1 560px;border-top-left-radius:18px}
+.pr-dom-all{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--magenta);white-space:nowrap}
+.pr-dom-all svg{width:17px;height:17px;transition:transform .25s}
+.pr-dom-all:hover svg{transform:translateX(4px)}
+
+/* =========================================================
+   3 · INCLUDED — compact strip with tooltips
+   ========================================================= */
+.pr-inc{background:#fff;padding:var(--sec-y) 48px}
+.pr-inc-grid{max-width:1224px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pr-inc-grid li{position:relative;display:flex;align-items:center;gap:14px;padding:14px 18px 14px 14px;border:1px solid #F1E2DC;border-radius:18px;background:#FFF9F6;cursor:default;transition:background-color .25s,border-color .25s}
+.pr-inc-grid li:hover,.pr-inc-grid li:focus-visible{background:#fff;border-color:#E9D5DE;outline:0}
+.pr-inc-grid .inc-ico{width:46px;height:46px;border-radius:14px}
+.pr-inc-grid .inc-ico svg{width:21px;height:21px}
+.pr-inc-grid b{font-size:15.5px;font-weight:600;line-height:1.3}
+.pr-inc-grid li::after{content:attr(data-tip);position:absolute;left:14px;right:14px;bottom:calc(100% + 10px);z-index:5;padding:10px 13px;border-radius:12px;background:var(--dark);color:#fff;font-size:13px;line-height:1.45;box-shadow:0 14px 30px rgba(20,10,30,.25);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s}
+.pr-inc-grid li:hover::after,.pr-inc-grid li:focus-visible::after{opacity:1;transform:none}
+
+/* =========================================================
+   4 · COMPARE — one table per product
+   ========================================================= */
+.pr-cmp-bar{max-width:1224px;margin:0 auto 34px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.pr-minis{display:flex;flex-wrap:wrap;gap:8px}
+.pr-mini{display:inline-flex;align-items:center;gap:8px;padding:6px 15px 6px 6px;border:1.5px solid #EEDFD9;border-radius:999px;background:#fff;color:#3E3A44;font-size:14px;font-weight:600;transition:border-color .2s,background .2s,color .2s}
+.pr-mini:hover{border-color:#DCC5D4}
+.pr-mini-ico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#F3ECFF;color:var(--violet)}
+.pr-mini-ico svg{width:15px;height:15px}
+.pr-mini.is-on{background:var(--dark);border-color:var(--dark);color:#fff}
+.pr-mini.is-on .pr-mini-ico{background:var(--grad);color:#fff}
+.pr-cmp .cmp{background:#fff}
+.cmp-gt{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit}
+.cmp-gt svg{width:15px;height:15px;transition:transform .3s}
+.cmp-grp.is-shut .cmp-gt svg{transform:rotate(-90deg)}
+.cmp-gt:focus-visible{outline:2px solid var(--violet);outline-offset:4px;border-radius:4px}
+.pr-cmp-dom{max-width:1224px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:30px 34px;background:#fff;border:1px solid #F0E2DD;border-radius:26px}
+.pr-cmp-dom > div{flex:1}
+.pr-cmp-dom b{display:block;font-family:var(--display);font-size:21px;font-weight:600}
+.pr-cmp-dom p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.pr-cmp-dom .btn-grad svg{width:18px;height:18px}
+.pr-cmp-foot{margin:36px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+.pr-cmp-foot a{font-weight:600;color:var(--magenta)}
+
+/* =========================================================
+   5 · ADD-ONS — builder: switch add-ons on, see the totals
+   ========================================================= */
+.pr-add{background:#fff;padding:var(--sec-y) 48px}
+.pr-ab{max-width:1224px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.pr-ab-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pr-ab-row{position:relative;display:flex;align-items:flex-start;gap:14px;padding:18px 18px 18px 16px;background:#FFF9F6;border:1.5px solid #F1E2DC;border-radius:20px;cursor:pointer;transition:border-color .25s,background-color .25s,box-shadow .25s}
+.pr-ab-row:hover{background:#fff}
+.pr-ab-row:has(.sw:checked){border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;box-shadow:0 16px 34px rgba(124,58,237,.12)}
+.pr-ab-row .inc-ico{width:44px;height:44px;border-radius:13px}
+.pr-ab-row .inc-ico svg{width:20px;height:20px}
+.pr-ab-t{flex:1;min-width:0;padding-bottom:26px}
+.pr-ab-t b{display:block;font-size:15.5px}
+.pr-ab-t small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--muted)}
+.pr-ab-t em{display:inline-block;margin-top:7px;font-style:normal;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#DCFCE7;color:#15803D}
+.pr-ab-p{position:absolute;right:18px;bottom:16px;display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.pr-ab-p b{font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-.02em}
+.pr-ab-p small{font-size:13px;color:var(--muted)}
+.pr-ab-row .sw-ui{margin-top:2px}
+.pr-ab-row:has(.sw:focus-visible){outline:2px solid var(--magenta);outline-offset:2px}
+.pr-ab-sum{position:sticky;top:calc(var(--hdr,0px) + 24px);background:var(--dark);color:#fff;border-radius:26px;padding:28px;box-shadow:0 30px 60px rgba(20,10,30,.25);overflow:hidden;isolation:isolate}
+.pr-ab-sum::before{content:"";position:absolute;width:320px;height:320px;right:-140px;top:-160px;border-radius:50%;background:radial-gradient(closest-side,rgba(194,79,163,.45),transparent);z-index:-1}
+.pr-ab-sum h3{margin:0;font-family:var(--display);font-size:21px;font-weight:600}
+.pr-ab-sum > p{margin:6px 0 20px;font-size:14px;color:#B9B1C2}
+.pr-ab-items{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:10px;min-height:92px}
+.pr-ab-items li{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:#E9E4EE}
+.pr-ab-items li span:last-child{color:#fff;font-weight:600;white-space:nowrap}
+.pr-ab-items .pr-ab-empty{color:#8E8697}
+.pr-ab-tot{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.pr-ab-tot div{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#B9B1C2}
+.pr-ab-tot b{font-family:var(--display);font-size:24px;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pr-ab-tot div:not(:first-child) b{font-size:17px}
+.pr-ab-sum .btn-grad{margin-top:22px}
+.pr-ab-sum .btn-grad svg{width:18px;height:18px}
+.pr-ab-note{display:block;margin-top:12px;text-align:center;font-size:12.5px;line-height:1.5;color:#8E8697}
+
+/* =========================================================
+   6 · HOW BILLING WORKS
+   ========================================================= */
+.pr-billing{background:var(--bg);padding:var(--sec-y) 48px 70px}
+.pr-bill-grid{max-width:1224px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pr-bill-grid li{position:relative;padding:28px 26px;background:#fff;border:1px solid #F0E2DD;border-radius:24px;transition:transform .3s,box-shadow .3s}
+.pr-bill-grid li:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(80,40,90,.1)}
+.pr-bill-n{position:absolute;top:24px;right:24px;font-family:var(--display);font-size:15px;font-weight:700;color:#D9C9D3}
+.pr-bill-grid h3{margin:20px 0 8px;font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.pr-bill-grid p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+.pr-pay{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:44px;text-align:center}
+.pr-pay > b{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.pr-pay-logos{justify-content:center}
+.pr-pay-logos li{border:1px solid #F0E2DD}
+.pr-pay p{margin:0;font-size:14px;color:var(--muted)}
+
+/* =========================================================
+   7 · 30-DAY MONEY-BACK band
+   ========================================================= */
+.pr-refund{background:var(--bg);padding:0 48px var(--sec-y)}
+.pr-rf-card{position:relative;max-width:1224px;margin:0 auto;display:grid;grid-template-columns:140px minmax(0,1fr) 250px;gap:44px;align-items:center;padding:40px 48px;background:#fff;border:1px solid #F0E2DD;border-radius:32px;overflow:hidden;isolation:isolate;box-shadow:0 30px 70px rgba(80,40,90,.08)}
+.pr-rf-badge{width:140px;height:140px;box-sizing:border-box;border-radius:50%;border:6px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(124,58,237,.18)}
+.pr-rf-badge b{font-family:var(--display);font-size:54px;font-weight:700;line-height:1;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pr-rf-badge small{margin-top:4px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pr-rf-title{margin:0 0 10px;font-family:var(--display);font-size:34px;font-weight:600;line-height:1.15;letter-spacing:-.02em}
+.pr-rf-copy > p{margin:0 0 18px;font-size:16px;line-height:1.6;color:var(--muted)}
+.pr-rf-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.pr-rf-list li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.5;color:#3E3A44}
+.pr-rf-list svg{flex:none;width:18px;height:18px;margin-top:2px}
+.pr-rf-list .yes svg{color:var(--green)}
+.pr-rf-list .no svg{color:#B42318}
+.pr-rf-act{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.pr-rf-act .btn-line{width:100%}
+.pr-rf-act small{font-size:13px;line-height:1.5;color:var(--muted)}
+
+/* =========================================================
+   8 · NOT SURE WHICH PLAN?
+   ========================================================= */
+.pr-find{background:#fff;padding:var(--sec-y) 48px}
+.pr-fgrid{max-width:1224px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pr-fcard{display:flex;flex-direction:column;align-items:flex-start;padding:28px 26px 24px;border:1px solid #F1E2DC;border-radius:24px;background:#FFF9F6;color:var(--ink);text-align:left;transition:transform .3s,box-shadow .3s,background-color .3s}
+.pr-fcard:hover{transform:translateY(-4px);background:#fff;box-shadow:0 22px 44px rgba(80,40,90,.1)}
+.pr-fcard:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.pr-f-t{margin:20px 0 6px;font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.01em}
+.pr-fcard > small{font-size:14.5px;line-height:1.5;color:var(--muted)}
+.pr-fcard > small{margin-bottom:20px}
+.pr-frec{display:block;width:100%;margin-top:auto;padding-top:18px;border-top:1px dashed #E8D9DF}
+.pr-frec em{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.pr-frec b{display:block;margin-top:4px;font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:-.02em}
+.pr-frec b small{font-family:var(--font);font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.pr-fgo{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:15px;font-weight:600;color:var(--magenta)}
+.pr-fgo svg{width:16px;height:16px;transition:transform .25s}
+.pr-fcard:hover .pr-fgo svg{transform:translateX(4px)}
+.pr-expert{max-width:760px;margin:36px auto 0}
+.pr-expert .fa-help{margin:0;padding:16px 16px 16px 22px;background:var(--bg)}
+
+/* =========================================================
+   9 · FAQ — peach here, so it alternates with the white sections
+   ========================================================= */
+.pr-faq{background:var(--bg)}

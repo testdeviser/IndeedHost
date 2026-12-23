@@ -1,0 +1,93 @@
+/* =========================================================
+   IndeedHost styles: Tailwind
+
+   Every page is styled with Tailwind classes. What is left as plain CSS is in tw-legacy.css, made by
+   scripts/tw/convert.mjs: the design tokens (:root), @keyframes, element defaults (body, a, button …) and
+   rules for elements the site script builds itself, which are not in the page markup.
+
+   Layer order, lowest first:
+     theme     Tailwind's design tokens (and ours, in @theme below)
+     legacy    tw-legacy.css
+     utilities Tailwind classes: always win over legacy
+     responsive responsive.css: how the site's sections change on laptops, tablets and phones (wins over utilities)
+   Tailwind's preflight reset is left out on purpose: the site was designed without it.
+   ========================================================= */
+@layer theme, base, legacy, components, utilities, responsive;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "./tw-legacy.css" layer(legacy);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./responsive.css" layer(responsive);
+
+/* Tailwind reads class names from these files */
+@source "../components";
+@source "../app";
+@source "../content/tw";
+@source "../lib";
+/* "ring" is one of the site's own class names (the homepage ring graphic), not Tailwind's ring utility */
+@source not inline("ring");
+
+/* ---------- IndeedHost design tokens (same values as :root in tw-legacy.css) ---------- */
+@theme {
+  --color-peach: #fff4ef;
+  --color-ink: #121116;
+  --color-muted: #57525e;
+  --color-line: #eadfda;
+  --color-violet: #7c3aed;
+  --color-magenta: #c24fa3;
+  --color-orange: #f0884a;
+  --color-dark: #0f0e13;
+  --color-green: #16a34a;
+  --color-amber: #d97706;
+  --color-lilac: #f1eaff;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+
+  --radius-btn: 12px;
+  --radius-card: 22px;
+
+  --spacing-btn: 50px; /* h-btn: every main button is 50px tall */
+  --spacing-sec: 90px; /* py-sec: section padding */
+
+  --text-btn: 16px;
+
+  --shadow-card: 0 24px 60px rgba(80, 40, 90, 0.14);
+  --shadow-soft: 0 14px 34px rgba(80, 40, 90, 0.06);
+  --shadow-grad: 0 0 0 4px rgba(194, 79, 163, 0.14), 0 10px 24px rgba(124, 58, 237, 0.25);
+  --shadow-grad-hover: 0 0 0 5px rgba(194, 79, 163, 0.18), 0 14px 30px rgba(124, 58, 237, 0.3);
+  --shadow-line-hover: 0 0 0 4px rgba(194, 79, 163, 0.1), 0 12px 24px rgba(124, 58, 237, 0.14);
+
+  --animate-orbit: orbit 7s linear infinite;
+  --animate-ripple: ripple 2.4s ease-out infinite;
+  --animate-draw: draw 0.6s 0.45s ease forwards;
+
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes ripple {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(1.9); opacity: 0; }
+  }
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+/* the brand gradient: bg-grad (fill) and text-grad (gradient text) */
+@utility bg-grad {
+  background-image: linear-gradient(90deg, #7c3aed 0%, #c24fa3 52%, #f0884a 100%);
+}
+@utility text-grad {
+  background-image: linear-gradient(90deg, #7c3aed 0%, #c24fa3 52%, #f0884a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* a gradient ring: the element's padding becomes a gradient border with a see-through middle */
+@utility ring-grad {
+  background-image: linear-gradient(90deg, #7c3aed 0%, #c24fa3 52%, #f0884a 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}

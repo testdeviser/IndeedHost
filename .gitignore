@@ -1,0 +1,21 @@
+# system files
+.DS_Store
+
+# local tool settings
+.claude/
+
+# private: passwords, keys, environment files
+.env*
+*.pem
+*.key
+
+# admin panel database and uploaded images: back these up separately, never commit them
+web/data/
+*.db
+*.db-shm
+*.db-wal
+
+# installed packages and build output (made again with npm install / npm run build)
+node_modules/
+.next/
+*.tsbuildinfo

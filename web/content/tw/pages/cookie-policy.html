@@ -1,0 +1,82 @@
+<!-- Legal page in the blog-article layout. The title, intro, date and policy text (inside data-doc-…) are
+     edited in the admin panel (Pages → Cookie Policy) with a rich text editor; this file holds the original text.
+     [Square-bracket] items need the client's details, and the text should be checked by a lawyer before launch. -->
+
+<!-- ============ 1 · HERO — breadcrumb, title, intro, date ============ -->
+<section class="hero lg-hero np-hero [background:var(--bg)] relative overflow-x-clip overflow-y-visible before:content-[''] before:size-180 before:rounded-[50%] before:absolute before:right-[-160px] before:top-[-180px] before:[background:radial-gradient(closest-side,rgba(240,136,74,.16),rgba(124,58,237,.06),transparent)] before:pointer-events-none" id="top">
+  <!--IH:NAV-->
+
+  <div class="lg-hero-in pt-9 pr-0 pb-[calc(var(--sec-y)_*_.7)] pl-0 my-0 mx-auto relative z-[2] max-w-190" data-static>
+    <ol class="np-crumb p-0 mt-0 mr-0 mb-5.5 ml-0 gap-2 flex items-center [list-style:none] text-[15px] text-muted" aria-label="Breadcrumb">
+      <li><a href="/" class="text-muted [transition:color_.2s] hover:text-violet">Home</a></li>
+      <li aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" class="size-3.5 text-[#B9AFBF]"><path d="M9 6l6 6-6 6"/></svg></li>
+      <li><a href="/cookie-policy" aria-current="page" class="text-muted [transition:color_.2s] [&&:hover]:text-violet [&[aria-current]]:text-violet [&[aria-current]]:font-semibold">Cookie Policy</a></li>
+    </ol>
+    <h1 class="np-title mt-0 mr-0 mb-4.5 ml-0 font-display text-[50px] leading-[1.1] tracking-[-.035em] font-semibold text-ink" data-doc-title>Cookie Policy</h1>
+    <p class="mt-0 mr-0 mb-7 ml-0 text-[19px] leading-[1.65] text-muted" data-doc-intro>The few small files and storage our website uses, what each one does, and how to control them.</p>
+    <div class="lg-meta gap-x-4 gap-y-2 flex flex-wrap items-center text-[15px] text-muted">
+      <span class="gap-2 inline-flex items-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4.5 text-violet"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Last Updated: <time datetime="2026-12-21" data-doc-date>December 21, 2026</time></span>
+      <i aria-hidden="true" class="size-1 rounded-[50%] [background:#C9BFCC]"></i>
+      <span class="gap-2 inline-flex items-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4.5 text-violet"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-doc-read>3 Min Read</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · POLICY TEXT (plain HTML; lib/docs.ts adds the article styles) ============ -->
+<section class="np-body py-[var(--sec-y)] px-12 [background:#fff]" aria-label="Article" aria-label="Cookie Policy">
+  <article class="lg-doc np-article my-0 mx-auto max-w-190 text-[18px] leading-[1.8] text-[#433D49]" data-doc-body>
+<h2 id="short-version">The Short Version</h2>
+<ul><li>We only use cookies and storage that the website needs to work.</li><li>We don't use advertising cookies, and we don't track you across other websites.</li><li>Our payment partners, Razorpay and PayPal, set their own cookies when you check out.</li><li>If we ever add analytics, we'll ask for your permission first.</li></ul>
+<p>This summary helps you find your way. The full Cookie Policy below is what applies.</p>
+<h2 id="what">What Cookies Are</h2>
+<p>Cookies are small text files a website saves in your browser, so it can remember things — like that you're signed in. Websites can also use similar browser storage, called local or session storage. In this policy, we call them all "cookies".</p>
+<h2 id="how">How We Use Them</h2>
+<p>We keep things simple. Our website only uses cookies that are <b>strictly necessary</b> for it to work — for example to keep you signed in to the Client Portal, remember your choices on the Pricing page, and take payments securely.</p>
+<p>Because these cookies are needed to give you the service you asked for, they don't need your consent. We don't use advertising, social media or cross-site tracking cookies.</p>
+<h2 id="list">Cookies We Use</h2>
+<table><thead><tr><th>Name</th><th>Set By</th><th>What It Does</th><th>How Long</th></tr></thead>
+<tbody><tr><td><code>ih-addons</code></td><td>IndeedHost</td><td>Remembers the add-ons you pick on the Pricing page while you go to checkout.</td><td>Until you close the tab</td></tr>
+<tr><td>[Client Portal session]</td><td>IndeedHost</td><td>Keeps you signed in to the Client Portal and protects your session.</td><td>Until you sign out</td></tr>
+<tr><td>Razorpay cookies</td><td>Razorpay</td><td>Processes UPI, card and Netbanking payments and checks for fraud.</td><td>Set by Razorpay</td></tr>
+<tr><td>PayPal cookies</td><td>PayPal</td><td>Processes PayPal payments and checks for fraud.</td><td>Set by PayPal</td></tr></tbody></table>
+<h2 id="third">Third-Party Services</h2>
+<p>Our pages load fonts from Google Fonts and animation code from the jsDelivr network. These services don't set cookies, but, like any website, they see your IP address so they can send the files to your browser.</p>
+<p>When you pay, you use Razorpay's or PayPal's own secure checkout, which is covered by their own cookie and privacy policies.</p>
+<h2 id="analytics">Analytics and Advertising</h2>
+<p>We don't currently use analytics or advertising cookies. If we add them in the future — for example to understand which pages are most helpful — we'll update this policy first and ask for your permission with a clear choice on our website. You'll be able to change your mind at any time.</p>
+<h2 id="control">How to Control Cookies</h2>
+<p>You can see, block and delete cookies in your browser's settings. Blocking the necessary cookies may stop parts of the site — like signing in or checking out — from working. Here's how in the most popular browsers:</p>
+<ul><li><a href="https://support.google.com/chrome/answer/95647">Google Chrome</a></li>
+<li><a href="https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac">Safari</a></li>
+<li><a href="https://support.mozilla.org/kb/enhanced-tracking-protection-firefox-desktop">Mozilla Firefox</a></li>
+<li><a href="https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09">Microsoft Edge</a></li></ul>
+<h2 id="changes">Changes and Contact</h2>
+<p>If we change the cookies we use, we'll update this page and the "Last Updated" date at the top. Questions? Email <a href="mailto:support@indeedhost.com">support@indeedhost.com</a> — and see our <a href="/privacy-policy">Privacy Policy</a> for how we handle your personal data.</p>
+  </article>
+  <div data-static>
+  <div class="np-cta py-7 px-8 mt-14 mb-0 mx-auto max-w-190 gap-7 rounded-[24px] [border-width:1px] [border-style:solid] [border-color:#F3E2DA] [background:#FFF6F2] grid [grid-template-columns:minmax(0,1fr)_auto] items-center">
+        <div>
+          <h4 class="mt-0 mr-0 mb-1.5 ml-0 font-display text-[21px] leading-[1.3] font-semibold text-ink">Questions About This Policy?</h4>
+          <p class="m-0 text-[15.5px] leading-[1.6] text-muted">Our team is online 24/7 and happy to explain anything in plain words.</p>
+        </div>
+        <a href="/contact" class="btn-grad py-0 px-5.5 gap-2.5 rounded-[var(--btn-r)] [border-width:0] [border-style:none] [border-color:currentcolor] inline-flex items-center justify-center [height:var(--btn-h)] text-white font-semibold [font-size:var(--btn-fs)] [background:var(--grad)] [box-shadow:0_0_0_4px_rgba(194,79,163,.14),0_10px_24px_rgba(124,58,237,.25)] [transition:transform_.25s_ease,box-shadow_.25s_ease,background-color_.25s_ease,border-color_.25s_ease,color_.25s_ease] whitespace-nowrap hover:[box-shadow:0_0_0_5px_rgba(194,79,163,.18),0_14px_30px_rgba(124,58,237,.3)] [&:hover:not(:disabled)]:[transform:translateY(-2px)] [&&:active:not(:disabled)]:[transform:translateY(0)]">Contact Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" class="size-4.5 text-white [transition:transform_.25s_ease] flex-none [.btn-grad:hover>&]:[transform:translateX(4px)]"><path d="M5 12h14M13 6l6 6-6 6" class="text-white"/></svg></a>
+      </div>
+  </div>
+</section>
+
+<!-- ============ 3 · OUR OTHER POLICIES ============ -->
+<section class="lg-more py-[var(--sec-y)] px-12 [background:var(--bg)]" aria-labelledby="lgMoreTitle" data-static>
+  <div class="lg-more-in my-0 mx-auto max-w-306">
+    <div class="bl-head mt-0 mr-auto mb-11 ml-auto gap-12 max-w-306 grid [grid-template-columns:minmax(0,1fr)_440px] [align-items:end]">
+      <div><p class="pill-eyebrow py-2 px-4 m-0 gap-[9px] rounded-[999px] [border-width:1px] [border-style:solid] [border-color:rgba(124,58,237,.2)] inline-flex items-center [background:#F1EAFF] text-violet text-[13px] font-bold tracking-[.14em] uppercase">Legal</p><h2 class="sec-title left mt-4 mr-0 mb-0 ml-0 font-display text-[54px] leading-[1.06] tracking-[-.03em] font-semibold text-left max-w-180" id="lgMoreTitle">Our Other <span class="grad [background:var(--grad)] [&]:[background-clip:text] text-transparent">Policies.</span></h2></div>
+      <div class="bl-head-r text-right"><p class="sec-sub mt-0 mr-0 mb-3.5 ml-0 text-muted text-[18px] leading-[1.6] [text-wrap:balance]">Everything about how we work, written to be read — not skipped.</p></div>
+    </div>
+    <div class="lg-cards gap-6 grid [grid-template-columns:repeat(3,1fr)]">
+      <a class="lg-pcard p-7 rounded-[24px] [border-width:1px] [border-style:solid] [border-color:#F0E6E2] flex flex-col [background:#fff] [box-shadow:0_20px_50px_rgba(80,40,90,.06)] [transition:transform_.35s_cubic-bezier(.2,.8,.2,1),box-shadow_.35s,border-color_.35s] hover:[border-color:#E6D6F7] hover:[transform:translateY(-6px)] hover:[box-shadow:0_30px_60px_rgba(124,58,237,.12)]" href="/terms-of-service"><span class="size-12 rounded-[14px] grid [place-items:center] [background:#F3ECFF] text-violet [transition:background-color_.3s,color_.3s] [:where(.page-legal)_.lg-pcard:hover>&]:[background:var(--grad)] [:where(.page-legal)_.lg-pcard:hover>&]:text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-[23px]"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3 class="mt-5.5 mr-0 mb-2 ml-0 font-display text-[22px] font-semibold text-ink">Terms of Service</h3><p class="mt-0 mr-0 mb-5.5 ml-0 text-[15.5px] leading-[1.6] text-muted">The rules for using our hosting, domains and email.</p><i class="gap-2 mt-auto inline-flex items-center not-italic text-[15px] font-semibold text-violet">Read the Policy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4 [transition:transform_.3s] [:where(.page-legal)_.lg-pcard:hover_i_&]:[transform:translateX(4px)]"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <a class="lg-pcard p-7 rounded-[24px] [border-width:1px] [border-style:solid] [border-color:#F0E6E2] flex flex-col [background:#fff] [box-shadow:0_20px_50px_rgba(80,40,90,.06)] [transition:transform_.35s_cubic-bezier(.2,.8,.2,1),box-shadow_.35s,border-color_.35s] hover:[border-color:#E6D6F7] hover:[transform:translateY(-6px)] hover:[box-shadow:0_30px_60px_rgba(124,58,237,.12)]" href="/privacy-policy"><span class="size-12 rounded-[14px] grid [place-items:center] [background:#F3ECFF] text-violet [transition:background-color_.3s,color_.3s] [:where(.page-legal)_.lg-pcard:hover>&]:[background:var(--grad)] [:where(.page-legal)_.lg-pcard:hover>&]:text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-[23px]"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 013 0V11"/></svg></span><h3 class="mt-5.5 mr-0 mb-2 ml-0 font-display text-[22px] font-semibold text-ink">Privacy Policy</h3><p class="mt-0 mr-0 mb-5.5 ml-0 text-[15.5px] leading-[1.6] text-muted">What we collect, why, and the choices you have.</p><i class="gap-2 mt-auto inline-flex items-center not-italic text-[15px] font-semibold text-violet">Read the Policy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4 [transition:transform_.3s] [:where(.page-legal)_.lg-pcard:hover_i_&]:[transform:translateX(4px)]"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <a class="lg-pcard p-7 rounded-[24px] [border-width:1px] [border-style:solid] [border-color:#F0E6E2] flex flex-col [background:#fff] [box-shadow:0_20px_50px_rgba(80,40,90,.06)] [transition:transform_.35s_cubic-bezier(.2,.8,.2,1),box-shadow_.35s,border-color_.35s] hover:[border-color:#E6D6F7] hover:[transform:translateY(-6px)] hover:[box-shadow:0_30px_60px_rgba(124,58,237,.12)]" href="/refund-policy"><span class="size-12 rounded-[14px] grid [place-items:center] [background:#F3ECFF] text-violet [transition:background-color_.3s,color_.3s] [:where(.page-legal)_.lg-pcard:hover>&]:[background:var(--grad)] [:where(.page-legal)_.lg-pcard:hover>&]:text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-[23px]"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></span><h3 class="mt-5.5 mr-0 mb-2 ml-0 font-display text-[22px] font-semibold text-ink">Refund Policy</h3><p class="mt-0 mr-0 mb-5.5 ml-0 text-[15.5px] leading-[1.6] text-muted">Our 30-day money-back guarantee, in plain words.</p><i class="gap-2 mt-auto inline-flex items-center not-italic text-[15px] font-semibold text-violet">Read the Policy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4 [transition:transform_.3s] [:where(.page-legal)_.lg-pcard:hover_i_&]:[transform:translateX(4px)]"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    </div>
+  </div>
+</section>
+
+<!--IH:FOOT-->

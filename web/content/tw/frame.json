@@ -1,0 +1,3 @@
+{
+  "hero": "hero [background:var(--bg)] relative overflow-x-clip overflow-y-visible before:content-[''] before:size-180 before:rounded-[50%] before:absolute before:right-[-160px] before:top-[-180px] before:[background:radial-gradient(closest-side,rgba(240,136,74,.16),rgba(124,58,237,.06),transparent)] before:pointer-events-none"
+}

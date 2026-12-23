@@ -1,0 +1,164 @@
+[
+  {
+    "slug": "404",
+    "route": "/404",
+    "title": "Page Not Found | IndeedHost",
+    "description": "The page you are looking for has moved or no longer exists.",
+    "robots": "noindex",
+    "pageClass": "page-hosting page-mini page-404",
+    "converted": true
+  },
+  {
+    "slug": "about",
+    "route": "/about",
+    "title": "About Us — Hosting & Domains Made Simple | IndeedHost",
+    "description": "IndeedHost makes getting online simple: domains, hosting, SSL and business email set up automatically in seconds, honest prices and real people on call 24/7.",
+    "robots": "",
+    "pageClass": "page-hosting page-about",
+    "converted": false
+  },
+  {
+    "slug": "blog-post",
+    "route": "/blog-post",
+    "title": "What Makes a Website Load Fast? | IndeedHost Blog",
+    "description": "Page speed decides whether visitors stay. Here is how NVMe storage, caching and a nearby server work together to keep your site quick.",
+    "robots": "",
+    "pageClass": "page-hosting page-post",
+    "converted": false
+  },
+  {
+    "slug": "blog",
+    "route": "/blog",
+    "title": "Blog — Hosting, WordPress, Domain & Email Guides | IndeedHost",
+    "description": "Short, practical guides on hosting, WordPress, domains, business email and website security from the IndeedHost team. Search or browse by category.",
+    "robots": "",
+    "pageClass": "page-hosting page-blog",
+    "converted": false
+  },
+  {
+    "slug": "contact",
+    "route": "/contact",
+    "title": "Contact IndeedHost — 24/7 Chat, WhatsApp, Phone & Email | IndeedHost",
+    "description": "Talk to a real person at IndeedHost any hour of the day. Chat, WhatsApp, call or email us, get pointed to sales or support, or find our office addresses.",
+    "robots": "",
+    "pageClass": "page-hosting page-contact",
+    "converted": false
+  },
+  {
+    "slug": "cookie-policy",
+    "route": "/cookie-policy",
+    "title": "Cookie Policy | IndeedHost",
+    "description": "Which cookies and browser storage the IndeedHost website uses, why, and how to control them. No advertising or tracking cookies.",
+    "robots": "",
+    "pageClass": "page-hosting page-legal",
+    "converted": false
+  },
+  {
+    "slug": "customer-stories",
+    "route": "/customer-stories",
+    "title": "Customer Stories — Reviews of Our Hosting, Domains & Email | IndeedHost",
+    "description": "Read what businesses around the world say about IndeedHost hosting, WordPress, domains, business email, free migration and 24/7 support. Rated 4.8 out of 5.",
+    "robots": "",
+    "pageClass": "page-hosting page-stories",
+    "converted": false
+  },
+  {
+    "slug": "domains",
+    "route": "/domains",
+    "title": "Buy a Domain Name — .com, .in & 50+ Extensions | IndeedHost",
+    "description": "Search and register your domain name with free privacy protection, DNS management and email forwarding. Transfer your domain in minutes. Clear renewal prices, 24/7 support.",
+    "robots": "",
+    "pageClass": "page-hosting page-domains",
+    "converted": false
+  },
+  {
+    "slug": "faq",
+    "route": "/faq",
+    "title": "Help Center & FAQs — Hosting, Domains, Email & Billing | IndeedHost",
+    "description": "Answers to common questions about IndeedHost hosting, domains, business email, billing and support. Search the Help Center or browse by category.",
+    "robots": "",
+    "pageClass": "page-hosting page-faq",
+    "converted": false
+  },
+  {
+    "slug": "hosting",
+    "route": "/hosting",
+    "title": "Web Hosting in India — Fast NVMe Hosting from ₹119/mo | IndeedHost",
+    "description": "Fast, secure web hosting with free SSL, free domain, daily backups, business email and free migration. 24/7 support. 30-day money-back guarantee.",
+    "robots": "",
+    "pageClass": "page-hosting",
+    "converted": false
+  },
+  {
+    "slug": "index",
+    "route": "/",
+    "title": "IndeedHost — Fast web hosting & domains, live in a few seconds",
+    "description": "",
+    "robots": "",
+    "pageClass": "",
+    "converted": false
+  },
+  {
+    "slug": "pricing",
+    "route": "/pricing",
+    "title": "Pricing — Web Hosting, WordPress & Domains | IndeedHost",
+    "description": "Compare IndeedHost plans and prices in one place. Free SSL, daily backups, business email and 24/7 support included. Clear renewal prices, GST invoice, 30-day money-back guarantee.",
+    "robots": "",
+    "pageClass": "page-hosting page-pricing",
+    "converted": false
+  },
+  {
+    "slug": "privacy-policy",
+    "route": "/privacy-policy",
+    "title": "Privacy Policy | IndeedHost",
+    "description": "How IndeedHost collects, uses, shares and protects your personal data, and the rights you have under India's Digital Personal Data Protection Act, 2023.",
+    "robots": "",
+    "pageClass": "page-hosting page-legal",
+    "converted": false
+  },
+  {
+    "slug": "refund-policy",
+    "route": "/refund-policy",
+    "title": "Refund Policy | IndeedHost",
+    "description": "IndeedHost's 30-day money-back guarantee: which plans are refundable, how to ask for a refund, and when the money reaches your account.",
+    "robots": "",
+    "pageClass": "page-hosting page-legal",
+    "converted": false
+  },
+  {
+    "slug": "support",
+    "route": "/support",
+    "title": "24/7 Support — Live Chat, WhatsApp & Call Back | IndeedHost",
+    "description": "Get help from a real IndeedHost expert in minutes, any hour of the day. Pick your topic, tell us what's happening, and choose live chat, WhatsApp or a call back.",
+    "robots": "",
+    "pageClass": "page-hosting page-support",
+    "converted": false
+  },
+  {
+    "slug": "terms-of-service",
+    "route": "/terms-of-service",
+    "title": "Terms of Service | IndeedHost",
+    "description": "The terms for using IndeedHost web hosting, WordPress hosting, domain names and business email: accounts, payments, renewals, fair use and your rights.",
+    "robots": "",
+    "pageClass": "page-hosting page-legal",
+    "converted": false
+  },
+  {
+    "slug": "thank-you",
+    "route": "/thank-you",
+    "title": "Thank You | IndeedHost",
+    "description": "Thanks — your request is in and an IndeedHost expert will reply shortly.",
+    "robots": "noindex",
+    "pageClass": "page-hosting page-mini page-thanks",
+    "converted": true
+  },
+  {
+    "slug": "wordpress-hosting",
+    "route": "/wordpress-hosting",
+    "title": "WordPress Hosting in India — Fast, Managed WordPress from ₹179/mo | IndeedHost",
+    "description": "Managed WordPress hosting with WordPress pre-installed, LiteSpeed caching, automatic updates, free SSL, daily backups and free migration. 24/7 WordPress experts. 30-day money-back guarantee.",
+    "robots": "",
+    "pageClass": "page-hosting page-wp",
+    "converted": false
+  }
+]

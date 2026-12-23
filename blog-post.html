@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280">
+  <title>What Makes a Website Load Fast? | IndeedHost Blog</title>
+  <meta name="description" content="Page speed decides whether visitors stay. Here is how NVMe storage, caching and a nearby server work together to keep your site quick.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=43">
+</head>
+<body class="page-hosting page-post">
+
+<!-- ============ 1 · HERO — breadcrumb, title, author, cover (sample post: every blog card links here for now) ============ -->
+<section class="hero np-hero" id="top">
+  <header class="nav">
+    <a href="index.html" class="logo" aria-label="IndeedHost home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/></svg>
+      </span>
+      <span class="logo-text">Indeed<span class="grad">Host</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="hosting.html">Hosting</a>
+      <a href="domains.html">Domains</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="support.html">Support</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- region / currency dropdown -->
+      <div class="cur" data-cur>
+        <button class="cur-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Region and currency: India, INR">
+          <span class="flag" data-cur-flag><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".9"/></svg></span><b data-cur-code>INR</b>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="cur-menu" role="menu" aria-label="Region and currency">
+          <p class="cur-h">Region &amp; Currency</p>
+          <button class="cur-opt is-on" role="menuitemradio" aria-checked="true" data-cur-opt="INR">
+            <span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".9"/></svg></span>
+            <span class="cur-txt"><b>India</b><small>English · ₹ INR</small></span><i class="cur-tick"></i>
+          </button>
+          <button class="cur-opt" role="menuitemradio" aria-checked="false" data-cur-opt="USD">
+            <span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M0 0h30v1.54H0zM0 3.08h30v1.54H0zM0 6.15h30v1.54H0zM0 9.23h30v1.54H0zM0 12.31h30v1.54H0zM0 15.38h30v1.54H0zM0 18.46h30V20H0z" fill="#B22234"/><rect width="12" height="10.77" fill="#3C3B6E"/></svg></span>
+            <span class="cur-txt"><b>United States</b><small>English · $ USD</small></span><i class="cur-tick"></i>
+          </button>
+          <button class="cur-opt" role="menuitemradio" aria-checked="false" data-cur-opt="EUR">
+            <span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#003399"/><g fill="#FFCC00"><circle cx="15" cy="4" r=".9"/><circle cx="18" cy="4.8" r=".9"/><circle cx="20.2" cy="7" r=".9"/><circle cx="21" cy="10" r=".9"/><circle cx="20.2" cy="13" r=".9"/><circle cx="18" cy="15.2" r=".9"/><circle cx="15" cy="16" r=".9"/><circle cx="12" cy="15.2" r=".9"/><circle cx="9.8" cy="13" r=".9"/><circle cx="9" cy="10" r=".9"/><circle cx="9.8" cy="7" r=".9"/><circle cx="12" cy="4.8" r=".9"/></g></svg></span>
+            <span class="cur-txt"><b>Europe</b><small>English · € EUR</small></span><i class="cur-tick"></i>
+          </button>
+          <button class="cur-opt" role="menuitemradio" aria-checked="false" data-cur-opt="GBP">
+            <span class="flag"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg></span>
+            <span class="cur-txt"><b>United Kingdom</b><small>English · £ GBP</small></span><i class="cur-tick"></i>
+          </button>
+        </div>
+      </div>
+      <a href="#" class="portal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        Client Portal
+      </a>
+      <a href="#plans" class="btn-grad nav-cta">Get Started
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </header>
+  <div class="np-hero-in">
+    <div class="np-hero-copy">
+      <ol class="np-crumb" aria-label="Breadcrumb">
+        <li><a href="blog.html">Blog</a></li>
+        <li aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></li>
+        <li><a href="blog.html?cat=hosting" aria-current="page">Hosting</a></li>
+      </ol>
+      <h1 class="np-title">What Makes a Website Load Fast?</h1>
+      <div class="np-author">
+        <!-- author name and photo are placeholders -->
+        <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=120&h=120&fit=crop&crop=faces&auto=format&q=75" alt="">
+        <div><b>Ananya Mehta</b><small><time datetime="2026-12-12">Dec 12, 2026</time><i aria-hidden="true"></i>3 Min Read</small></div>
+      </div>
+    </div>
+    <figure class="np-cover"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=800&fit=crop&auto=format&q=75" alt=""></figure>
+  </div>
+</section>
+
+<!-- ============ 2 · ARTICLE ============ -->
+<section class="np-body" aria-label="Article">
+  <article class="np-article">
+      <h2 id="introduction">Introduction</h2>
+      <p>When someone clicks a link to your website, the clock starts. If the page shows up in a second or two, they stay and look around. If they're left staring at a blank screen, many of them simply go back and pick the next result — usually a competitor.</p>
+      <p>The good news is that a fast website isn't magic. It comes down to a few things working together: where your files are stored, how your pages are served, and how far your server is from your visitors. Let's look at each one in plain English.</p>
+
+      <figure>
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1520&h=860&fit=crop&auto=format&q=75" alt="Rows of servers in a data centre" loading="lazy">
+        <figcaption>Your website lives on a server like these. How that server is set up decides how quickly your pages load.</figcaption>
+      </figure>
+
+      <p class="np-lead">Speed matters for more than patience. Faster pages keep visitors on your site longer, turn more of them into customers, and help you rank higher in Google, which looks at page speed when it decides what to show.</p>
+      <p>So what actually makes the difference? Three things do most of the work.</p>
+
+      <h2 id="storage">1. Fast Storage: Why NVMe Matters</h2>
+      <p>Every page, image and line of code on your site is stored on a disk. Each time someone visits, the server has to read those files. Older hard drives have spinning parts and read data slowly. Newer NVMe drives have no moving parts at all and read data many times faster.</p>
+      <p>For you, that means the server can find and send your pages almost instantly, even when lots of people visit at once. It's one of the simplest upgrades with the biggest effect, which is why every IndeedHost plan runs on NVMe storage.</p>
+
+      <h2 id="caching">2. Caching: Doing the Work Once</h2>
+      <p>Most websites, especially WordPress sites, build each page fresh every time someone asks for it. The server runs code, asks the database for content, and puts the page together — over and over again.</p>
+      <p>Caching saves a ready-made copy of each page so it can be sent straight away the next time. It's a bit like a café that keeps fresh coffee in the pot during the morning rush instead of brewing every cup from scratch.</p>
+      <h3>What to cache</h3>
+      <ul>
+        <li><b>Pages:</b> ready-made copies of your pages, so they don't have to be rebuilt for every visitor.</li>
+        <li><b>Images, styles and scripts:</b> files that rarely change, kept in your visitor's browser so they don't download them twice.</li>
+        <li><b>Database results:</b> common questions your site asks its database, saved so the answer comes back instantly.</li>
+      </ul>
+
+      <div class="np-cta">
+        <div>
+          <h4>Want a Faster Website Without the Tech Work?</h4>
+          <p>Every IndeedHost plan comes with NVMe storage, built-in caching and free SSL, set up for you.</p>
+        </div>
+        <a href="hosting.html" class="btn-grad">See Hosting Plans <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <h2 id="location">3. A Server Close to Your Visitors</h2>
+      <p>Data travels fast, but distance still adds up. If your customers are in India and your server is in the United States, every request has to cross the world and back before anything appears on screen.</p>
+      <p>Hosting your site in a data centre near your audience cuts that delay. If your visitors are spread across countries, a CDN (content delivery network) keeps copies of your files in many places, so each visitor is served from the nearest one.</p>
+
+      <h2 id="check">How to Check Your Own Speed</h2>
+      <p>You don't need to be technical to see how your site is doing. Try this:</p>
+      <ol>
+        <li>Open Google's free PageSpeed Insights tool and paste in your website address.</li>
+        <li>Look at the score and the time it takes for the main content to appear.</li>
+        <li>Check the list of suggestions — large images are the most common problem, and the easiest to fix.</li>
+        <li>Test again after each change, so you can see what made a difference.</li>
+      </ol>
+
+      <h2 id="wrap-up">The Short Version</h2>
+      <p>A fast website comes from fast storage, smart caching and a server close to your visitors. Get those three right and you've done most of the work. If you'd rather not deal with any of it yourself, our team is happy to check your site and tell you exactly what would speed it up — for free.</p>
+  </article>
+  <div class="np-end">
+    <div class="np-tags"><span>Tags:</span><a href="blog.html?cat=hosting">Hosting</a><a href="blog.html">Page Speed</a><a href="blog.html">NVMe</a></div>
+    <div class="np-share"><span>Share:</span>
+      <a href="#" data-share="x" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+      <a href="#" data-share="linkedin" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h3.8v11.5H4V9zm1.9-5.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM10 9h3.6v1.6h.1c.5-.9 1.7-1.9 3.6-1.9 3.8 0 4.5 2.5 4.5 5.8v6H18v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8v5.4H10V9z"/></svg></a>
+      <a href="#" data-share="facebook" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.5v-8h2.7l.4-3.2h-3.1V8.3c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.3H7.4v3.2h2.8v8h3.3z"/></svg></a>
+      <button type="button" class="np-copy" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1 1"/><path d="M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1-1"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · KEEP READING (homepage blog cards) ============ -->
+<section class="np-more" aria-labelledby="npMoreTitle">
+  <div class="bl-head">
+    <div><p class="pill-eyebrow">Keep Reading</p><h2 class="sec-title left" id="npMoreTitle">More Guides <span class="grad">You'll Find Useful.</span></h2></div>
+    <div class="bl-head-r"><p class="sec-sub">Short, practical reads on hosting, WordPress, domains and getting more customers online.</p><a href="blog.html" class="bl-all">View All Posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+  </div>
+  <div class="bl-grid">
+    <a href="blog-post.html" class="bl-card">
+      <span class="bl-img"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=720&h=480&fit=crop&auto=format&q=75" alt="" loading="lazy"></span>
+      <span class="bl-cat">Hosting</span>
+      <h3>Shared Hosting or VPS: Which One Do You Need?</h3>
+      <p>Most sites start happily on shared hosting. Here are the signs that it is time to move to a VPS, and what changes when you do.</p>
+      <span class="bl-foot"><span><small>Posted On</small><time datetime="2026-11-24">Nov 24, 2026</time></span><span class="bl-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
+    </a>
+    <a href="blog-post.html" class="bl-card">
+      <span class="bl-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=720&h=480&fit=crop&auto=format&q=75" alt="" loading="lazy"></span>
+      <span class="bl-cat">Hosting</span>
+      <h3>What Is Uptime, and Why Does 99.9% Matter?</h3>
+      <p>Uptime is how often your site is reachable. We explain what the numbers really mean for your visitors and for your sales.</p>
+      <span class="bl-foot"><span><small>Posted On</small><time datetime="2026-11-04">Nov 04, 2026</time></span><span class="bl-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
+    </a>
+    <a href="blog-post.html" class="bl-card">
+      <span class="bl-img"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=720&h=480&fit=crop&auto=format&q=75" alt="" loading="lazy"></span>
+      <span class="bl-cat">Security</span>
+      <h3>Free SSL Explained: What the Padlock Means</h3>
+      <p>That little padlock tells visitors your site is safe to use. Here is what SSL does, why browsers warn without it, and how to turn it on.</p>
+      <span class="bl-foot"><span><small>Posted On</small><time datetime="2026-12-10">Dec 10, 2026</time></span><span class="bl-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 4 · NEWSLETTER (same as the homepage; connect the form to your email service) ============ -->
+<section class="nl" id="newsletter" aria-labelledby="nlTitle">
+  <div class="nl-card">
+    <div class="nl-copy"><span class="nl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span>
+      <h2 id="nlTitle">Get Hosting Tips &amp; Deals in Your Inbox.</h2><p>One short email a month with guides, new features and members-only offers.</p></div>
+    <div class="nl-act">
+      <form class="nl-form" id="nlForm" novalidate><label for="nlEmail" class="sr">Email address</label><input id="nlEmail" type="email" placeholder="Your email address" autocomplete="email" required><button class="btn-dark" type="submit">Subscribe</button></form>
+      <p class="nl-msg" data-nl-msg role="status" hidden></p>
+      <ul class="nl-perks"><li>No Spam</li><li>Unsubscribe Anytime</li><li>Monthly Deals</li></ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <!-- Contact details, social links and legal pages are placeholders: replace the # links and the email before launch. -->
+  <div class="foot-card" id="footCard">
+    <div class="foot-glow" aria-hidden="true"></div>
+    <div class="foot-inner">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <h3>Everything Your Website Needs, <span class="grad">in One Place.</span></h3>
+          <p>Fast NVMe servers, free SSL and real people on call around the clock, for businesses everywhere.</p>
+          <span class="foot-status"><i class="pulse"></i>All Systems Operational</span>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+          <div><b>Products</b><a href="domains.html">Domains</a><a href="hosting.html">Web Hosting</a><a href="wordpress-hosting.html">WordPress Hosting</a><a href="pricing.html">Pricing</a></div>
+          <div><b>Support</b><a href="faq.html">Help &amp; FAQ</a><a href="index.html#expert">Book a Free Call</a><a href="#">Client Portal</a></div>
+          <div><b>Company</b><a href="blog.html">Blog</a><a href="customer-stories.html">Customer Stories</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+          <div><b>Legal</b><a href="terms-of-service.html">Terms of Service</a><a href="privacy-policy.html">Privacy Policy</a><a href="refund-policy.html">Refund Policy</a><a href="cookie-policy.html">Cookie Policy</a></div>
+        </nav>
+      </div>
+      <div class="foot-mid">
+        <div class="foot-pay">
+          <b>Secure Payments</b>
+          <ul class="foot-pay-logos" aria-label="Payment methods we accept">
+      <li title="UPI"><svg viewBox="0 0 74 28" role="img" aria-label="UPI"><text x="0" y="23" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="25" fill="#5F6368" letter-spacing="-.5">UPI</text><path d="M54 3l9 11-9 11z" fill="#F7941D"/><path d="M62 3l9 11-9 11z" fill="#128C43"/></svg></li>
+      <li title="RuPay"><svg viewBox="0 0 104 28" role="img" aria-label="RuPay"><text x="0" y="22" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="23" fill="#1B3281" letter-spacing="-.5">RuPay</text><path d="M86 4l11 10-11 10z" fill="#F7941D"/><path d="M93 4l11 10-11 10z" fill="#128C43" opacity=".9"/></svg></li>
+      <li title="Visa"><svg viewBox="0 0 74 28" role="img" aria-label="Visa"><text x="1" y="24" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="27" fill="#1A1F71" letter-spacing="-1">VISA</text></svg></li>
+      <li title="Mastercard"><svg viewBox="0 0 150 40" role="img" aria-label="Mastercard"><circle cx="20" cy="20" r="16" fill="#EB001B"/><circle cx="40" cy="20" r="16" fill="#F79E1B"/><path d="M30 7.5A16 16 0 0 1 30 32.5 16 16 0 0 1 30 7.5z" fill="#FF5F00"/><text x="62" y="26" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#231F20">mastercard</text></svg></li>
+      <li title="Netbanking"><svg viewBox="0 0 150 32" role="img" aria-label="Netbanking"><g fill="none" stroke="#3A3640" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12L15 4l12 8z"/><path d="M6 14v10M12 14v10M18 14v10M24 14v10M2 27h26"/></g><text x="36" y="23" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#3A3640">Netbanking</text></svg></li>
+      <li title="Razorpay"><svg viewBox="0 0 132 32" role="img" aria-label="Razorpay"><path d="M12 2l-7 25h6l4-14 7-2z" fill="#3395FF"/><path d="M14 13l-4 14h6l3-11z" fill="#0C2451"/><text x="27" y="24" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#0C2451" letter-spacing="-.3">Razorpay</text></svg></li>
+      <li title="PayPal"><svg viewBox="0 0 112 32" role="img" aria-label="PayPal"><path d="M9 3h9c5 0 7.5 2.6 6.6 7-.9 4.6-4.2 7-9 7h-3l-1.6 9H5z" fill="#003087"/><path d="M13 8h8c4.4 0 6.4 2.4 5.6 6.2-.8 4-3.6 6-8 6h-2.4l-1.4 7.8H9.4z" fill="#009CDE" opacity=".9"/><text x="33" y="24" font-family="Verdana,Arial,sans-serif" font-weight="700" font-style="italic" font-size="20"><tspan fill="#003087">Pay</tspan><tspan fill="#009CDE">Pal</tspan></text></svg></li>
+</ul>
+        </div>
+        <div class="foot-contact">
+          <div class="foot-social">
+          <a href="#" class="fs" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 00-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1012 3.2z"/><path d="M9 8.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.3 1.8 2.3 2.3l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.3-1.5.4-2.4.1a8 8 0 01-4.4-4.4c-.3-.9-.2-1.8.1-2.4z"/></svg></a>
+          <a href="#" class="fs" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg></a>
+          <a href="#" class="fs" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg></a>
+          <a href="#" class="fs" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/></svg></a>
+          <a href="#" class="fs" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg></a>
+          </div>
+          <a href="mailto:support@indeedhost.com" class="foot-mail">support@indeedhost.com</a>
+          <span class="foot-hours">24/7 · Chat, WhatsApp &amp; Phone</span>
+        </div>
+      </div>
+      <div class="foot-base"><span>© 2026 IndeedHost. All rights reserved.</span><span class="foot-base-r"><a href="#top" class="foot-up">Back to Top <span aria-hidden="true">↑</span></a></span></div>
+    </div>
+    <div class="foot-word" aria-hidden="true"><span data-foot-word>IndeedHost</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="site.js?v=30"></script>
+</body>
+</html>

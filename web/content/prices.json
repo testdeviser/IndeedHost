@@ -1,0 +1,762 @@
+{
+  "groups": [
+    {
+      "id": "hosting",
+      "title": "Web Hosting",
+      "note": "Prices per month. Yearly is the monthly price when paying for a year ahead.",
+      "items": [
+        {
+          "key": "hosting.starter",
+          "name": "Starter",
+          "fields": [
+            {
+              "id": "mo",
+              "label": "Monthly",
+              "unit": "/mo",
+              "value": 149
+            },
+            {
+              "id": "yr",
+              "label": "Yearly",
+              "unit": "/mo",
+              "value": 119
+            }
+          ]
+        },
+        {
+          "key": "hosting.business",
+          "name": "Business",
+          "fields": [
+            {
+              "id": "mo",
+              "label": "Monthly",
+              "unit": "/mo",
+              "value": 299
+            },
+            {
+              "id": "yr",
+              "label": "Yearly",
+              "unit": "/mo",
+              "value": 239
+            }
+          ]
+        },
+        {
+          "key": "hosting.pro",
+          "name": "Pro",
+          "fields": [
+            {
+              "id": "mo",
+              "label": "Monthly",
+              "unit": "/mo",
+              "value": 549
+            },
+            {
+              "id": "yr",
+              "label": "Yearly",
+              "unit": "/mo",
+              "value": 439
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp",
+      "title": "WordPress Hosting",
+      "note": "Prices per month. Yearly is the monthly price when paying for a year ahead.",
+      "items": [
+        {
+          "key": "wp.starter",
+          "name": "WP Starter",
+          "fields": [
+            {
+              "id": "mo",
+              "label": "Monthly",
+              "unit": "/mo",
+              "value": 229
+            },
+            {
+              "id": "yr",
+              "label": "Yearly",
+              "unit": "/mo",
+              "value": 179
+            }
+          ]
+        },
+        {
+          "key": "wp.business",
+          "name": "WP Business",
+          "fields": [
+            {
+              "id": "mo",
+              "label": "Monthly",
+              "unit": "/mo",
+              "value": 449
+            },
+            {
+              "id": "yr",
+              "label": "Yearly",
+              "unit": "/mo",
+              "value": 349
+            }
+          ]
+        },
+        {
+          "key": "wp.pro",
+          "name": "WP Pro",
+          "fields": [
+            {
+              "id": "mo",
+              "label": "Monthly",
+              "unit": "/mo",
+              "value": 799
+            },
+            {
+              "id": "yr",
+              "label": "Yearly",
+              "unit": "/mo",
+              "value": 649
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offer",
+      "title": "Offer of the Day",
+      "note": "The homepage offer: Business Hosting at a special monthly price. The crossed-out price is the Business monthly price.",
+      "items": [
+        {
+          "key": "offer",
+          "name": "Business Hosting Offer",
+          "fields": [
+            {
+              "id": "price",
+              "label": "Offer Price",
+              "unit": "/mo",
+              "value": 149
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domains",
+      "title": "Domains",
+      "note": "Prices per year. The .online register price is also the “Domains from” price on the Homepage and Pricing page. “Save N%” badges are worked out from register and renew.",
+      "items": [
+        {
+          "key": "dom.com",
+          "name": ".com",
+          "about": "Any business, the classic choice",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 899
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 1099
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 999
+            }
+          ]
+        },
+        {
+          "key": "dom.in",
+          "name": ".in",
+          "about": "Businesses serving India",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 599
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 799
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 699
+            }
+          ]
+        },
+        {
+          "key": "dom.co_in",
+          "name": ".co.in",
+          "about": "Indian companies and startups",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 449
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 599
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 549
+            }
+          ]
+        },
+        {
+          "key": "dom.net",
+          "name": ".net",
+          "about": "Tech and network services",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 1099
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 1299
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 1199
+            }
+          ]
+        },
+        {
+          "key": "dom.org",
+          "name": ".org",
+          "about": "Nonprofits, clubs and communities",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 999
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 1199
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 1099
+            }
+          ]
+        },
+        {
+          "key": "dom.store",
+          "name": ".store",
+          "about": ".store",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 299
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 4499
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 4299
+            }
+          ]
+        },
+        {
+          "key": "dom.online",
+          "name": ".online",
+          "about": ".online",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 249
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 2999
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 2799
+            }
+          ]
+        },
+        {
+          "key": "dom.io",
+          "name": ".io",
+          "about": "Developer tools and SaaS",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 3799
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 4299
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 4199
+            }
+          ]
+        },
+        {
+          "key": "dom.co",
+          "name": ".co",
+          "about": "Companies and short brand names",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 2499
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 2799
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 2699
+            }
+          ]
+        },
+        {
+          "key": "dom.biz",
+          "name": ".biz",
+          "about": "Small businesses and services",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 1299
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 1499
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 1399
+            }
+          ]
+        },
+        {
+          "key": "dom.shop",
+          "name": ".shop",
+          "about": ".shop",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 499
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 2999
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 2799
+            }
+          ]
+        },
+        {
+          "key": "dom.net_in",
+          "name": ".net.in",
+          "about": "Indian tech and network firms",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 449
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 599
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 549
+            }
+          ]
+        },
+        {
+          "key": "dom.org_in",
+          "name": ".org.in",
+          "about": "Indian nonprofits and trusts",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 449
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 599
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 549
+            }
+          ]
+        },
+        {
+          "key": "dom.ai",
+          "name": ".ai",
+          "about": "AI products and research",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 6999
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 7499
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 7399
+            }
+          ]
+        },
+        {
+          "key": "dom.tech",
+          "name": ".tech",
+          "about": ".tech",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 499
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 4499
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 4299
+            }
+          ]
+        },
+        {
+          "key": "dom.app",
+          "name": ".app",
+          "about": "Mobile and web apps",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 1499
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 1699
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 1599
+            }
+          ]
+        },
+        {
+          "key": "dom.me",
+          "name": ".me",
+          "about": "Personal sites and portfolios",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 999
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 1699
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 1599
+            }
+          ]
+        },
+        {
+          "key": "dom.design",
+          "name": ".design",
+          "about": ".design",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 2999
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 3999
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 3899
+            }
+          ]
+        },
+        {
+          "key": "dom.studio",
+          "name": ".studio",
+          "about": ".studio",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 1999
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 2499
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 2399
+            }
+          ]
+        },
+        {
+          "key": "dom.xyz",
+          "name": ".xyz",
+          "about": "Any project, short and flexible",
+          "fields": [
+            {
+              "id": "reg",
+              "label": "Register",
+              "unit": "/yr",
+              "value": 199
+            },
+            {
+              "id": "renew",
+              "label": "Renew",
+              "unit": "/yr",
+              "value": 1199
+            },
+            {
+              "id": "transfer",
+              "label": "Transfer",
+              "unit": "",
+              "value": 1099
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bundles",
+      "title": "Domain Bundles",
+      "note": "First-year price of each bundle. The regular total and “You Save” are worked out from the register prices.",
+      "items": [
+        {
+          "key": "bundle.india",
+          "name": "India Brand Bundle (.com + .in + .co.in)",
+          "fields": [
+            {
+              "id": "price",
+              "label": "Bundle Price",
+              "unit": "",
+              "value": 1599
+            }
+          ]
+        },
+        {
+          "key": "bundle.global",
+          "name": "Global Bundle (.com + .net + .org)",
+          "fields": [
+            {
+              "id": "price",
+              "label": "Bundle Price",
+              "unit": "",
+              "value": 2499
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "addons",
+      "title": "Add-Ons (Pricing Page)",
+      "note": "The Extra Domain add-on uses the .online register price.",
+      "items": [
+        {
+          "key": "addon.ssl",
+          "name": "Premium SSL",
+          "fields": [
+            {
+              "id": "price",
+              "label": "Price",
+              "unit": "/yr",
+              "value": 999
+            }
+          ]
+        },
+        {
+          "key": "addon.mailbox",
+          "name": "Extra Mailboxes (Each)",
+          "fields": [
+            {
+              "id": "price",
+              "label": "Price",
+              "unit": "/mo",
+              "value": 49
+            }
+          ]
+        },
+        {
+          "key": "addon.backups",
+          "name": "Daily Backups",
+          "fields": [
+            {
+              "id": "price",
+              "label": "Price",
+              "unit": "/mo",
+              "value": 49
+            }
+          ]
+        },
+        {
+          "key": "addon.ip",
+          "name": "Dedicated IP",
+          "fields": [
+            {
+              "id": "price",
+              "label": "Price",
+              "unit": "/mo",
+              "value": 199
+            }
+          ]
+        },
+        {
+          "key": "addon.priority",
+          "name": "Priority Support",
+          "fields": [
+            {
+              "id": "price",
+              "label": "Price",
+              "unit": "/mo",
+              "value": 199
+            }
+          ]
+        },
+        {
+          "key": "addon.malware",
+          "name": "Malware Clean-Up",
+          "fields": [
+            {
+              "id": "price",
+              "label": "Price",
+              "unit": "one-time",
+              "value": 1499
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

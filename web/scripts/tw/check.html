@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Tailwind conversion checker: compares every converted page with the original static page, element by element.
+
+  To use it (dev server running on port 3000), from web/:
+    mkdir -p public/__orig && cp ../*.html ../site.css ../site.js public/__orig/ && cp -R ../assets public/__orig/
+    cp scripts/tw/check.html public/__check.html && cp scripts/tw/states.json public/__states.json
+  then open  http://localhost:3000/__check.html            (every page, at rest)
+             http://localhost:3000/__check.html?states=1   (also switches every state on: tabs, open panels, sticky bars …)
+             http://localhost:3000/__check.html?p=pricing  (one page)
+  Each page loads twice with scripts off, and every computed style of every element (and its ::before/::after) is
+  compared. Remove public/__orig, public/__check.html and public/__states.json afterwards. -->
+<html><head><meta charset="utf-8"><title>check</title>
+<style>body{margin:0;font:12px monospace}iframe{width:1440px;height:900px;border:0;display:block}</style></head>
+<body><div id="log"></div><div id="frames"></div>
+<script>
+const PAGES = ["index","hosting","wordpress-hosting","domains","pricing","support","contact","faq","blog","blog-post","customer-stories","about","privacy-policy","terms-of-service","refund-policy","cookie-policy","thank-you"];
+const routeOf = (s) => (s === "index" ? "/" : "/" + s);
+const load = (src) => new Promise((res) => {
+  const f = document.createElement("iframe"); f.setAttribute("sandbox", "allow-same-origin"); f.src = src;
+  f.onload = async () => { try { await f.contentDocument.fonts.ready; } catch (e) {} setTimeout(() => res(f), 300); };
+  document.getElementById("frames").append(f);
+});
+// custom properties: only formatting differs (the minifier lowercases colours); their effect shows in the real properties.
+// these are copies of other properties (logical names, or derived from the element's size)
+const DERIVED = new Set(["block-size","inline-size","min-block-size","min-inline-size","max-block-size","max-inline-size","margin-block-start","margin-block-end","margin-inline-start","margin-inline-end","padding-block-start","padding-block-end","padding-inline-start","padding-inline-end","inset-block-start","inset-block-end","inset-inline-start","inset-inline-end","border-block-start-color","border-block-end-color","border-inline-start-color","border-inline-end-color","border-block-start-style","border-block-end-style","border-inline-start-style","border-inline-end-style","border-block-start-width","border-block-end-width","border-inline-start-width","border-inline-end-width","border-start-start-radius","border-start-end-radius","border-end-start-radius","border-end-end-radius","perspective-origin","transform-origin"]);
+// data: URLs: Tailwind needs spaces and quotes percent-encoded; the image is the same
+const norm = (v) => v.replace(/%[0-9A-Fa-f]{2}/g, (m) => { try { return decodeURIComponent(m); } catch (e) { return m; } }).replace(/["']/g, "'").replace(/([ (,])0%/g, "$10px");
+const SKIP = new Set(["SCRIPT", "NOSCRIPT", "TEMPLATE", "LINK", "STYLE"]);
+const els = (root) => [...root.querySelectorAll("*")].filter((e) => !SKIP.has(e.tagName) && !e.closest("svg *, script, noscript, template"));
+const label = (e) => { const c = (e.getAttribute("class") || "").split(/\s+/).slice(0, 2).join("."); return e.tagName.toLowerCase() + (c ? "." + c : "") + (e.id ? "#" + e.id : ""); };
+const pathOf = (e, root) => { const p = []; while (e && e !== root && p.length < 4) { p.unshift(label(e)); e = e.parentElement; } return p.join(" > "); };
+
+async function check(slug) {
+  const only = new URLSearchParams(location.search).get("props");
+  const a = await load(`/__orig/${slug}.html`), b = await load(routeOf(slug));
+  for (const f of [a, b]) for (const an of f.contentDocument.getAnimations()) { an.pause(); an.currentTime = 0; }
+  const A = els(a.contentDocument.body), B = els(b.contentDocument.getElementById("ih-page"));
+  const out = { slug, countA: A.length, countB: B.length, diffs: 0, byProp: {}, samples: [] };
+  const n = Math.min(A.length, B.length);
+  const wa = a.contentWindow, wb = b.contentWindow;
+  for (let i = 0; i < n; i++) {
+    const ea = A[i], eb = B[i];
+    if (ea.tagName !== eb.tagName) { out.samples.push({ i, misaligned: label(ea) + " vs " + label(eb) }); out.diffs++; break; }
+    for (const pe of [null, "::before", "::after"]) {
+      const sa = wa.getComputedStyle(ea, pe), sb = wb.getComputedStyle(eb, pe);
+      if (pe && sa.content === "none" && sb.content === "none") continue;
+      for (let k = 0; k < sa.length; k++) {
+        const prop = sa[k];
+        if (prop.startsWith("--") || DERIVED.has(prop)) continue;
+        if (only && !only.split(",").includes(prop)) continue;
+        const va = sa.getPropertyValue(prop), vb = sb.getPropertyValue(prop);
+        if (va !== vb && norm(va) !== norm(vb)) {
+          out.diffs++; const key = (pe || "") + prop; out.byProp[key] = (out.byProp[key] || 0) + 1;
+          if (out.samples.length < 60) out.samples.push({ i, el: pathOf(ea, a.contentDocument.body) + (pe || ""), prop, orig: va.slice(0, 160), tw: vb.slice(0, 160) });
+        }
+      }
+    }
+  }
+  // states mode: switch each state on in both pages and compare the element, what is inside it and its next siblings
+  if (new URLSearchParams(location.search).get("states")) {
+    out.states = 0; out.stateDiffs = [];
+    const STATES = await (await fetch("/__states.json")).json();
+    const idx = new Map(A.map((e, i) => [e, i]));
+    const regionOf = (list, i) => { const e = list[i]; const r = [e, ...e.querySelectorAll("*")]; let sib = e.nextElementSibling; while (sib) { r.push(sib, ...sib.querySelectorAll("*")); sib = sib.nextElementSibling; } return r.filter((x) => idx.has(x) || list !== A); };
+    for (const st of STATES) {
+      let targets;
+      try { targets = [...a.contentDocument.body.querySelectorAll(st.sel)].filter((e) => idx.has(e)).slice(0, 3); } catch (e) { continue; }
+      for (const ea of targets) {
+        const i = idx.get(ea), eb = B[i];
+        const on = (el) => (st.cls ? el.classList.add(st.cls) : el.setAttribute(st.attr, st.value));
+        const had = (el) => (st.cls ? el.classList.contains(st.cls) : el.hasAttribute(st.attr) ? el.getAttribute(st.attr) : null);
+        const before = [had(ea), had(eb)];
+        on(ea); on(eb); out.states++;
+        const ra = [ea, ...ea.querySelectorAll("*")]; let sib = ea.nextElementSibling; while (sib) { ra.push(sib, ...sib.querySelectorAll("*")); sib = sib.nextElementSibling; }
+        for (const x of ra) {
+          const j = idx.get(x); if (j === undefined) continue;
+          for (const pe of [null, "::before", "::after"]) {
+            const sa = wa.getComputedStyle(x, pe), sb = wb.getComputedStyle(B[j], pe);
+            if (pe && sa.content === "none" && sb.content === "none") continue;
+            for (let k = 0; k < sa.length; k++) {
+              const prop = sa[k]; if (prop.startsWith("--") || DERIVED.has(prop)) continue;
+              const va = sa.getPropertyValue(prop), vb = sb.getPropertyValue(prop);
+              if (va !== vb && norm(va) !== norm(vb) && out.stateDiffs.length < 80) out.stateDiffs.push(`${st.sel} ${st.cls || "[" + st.attr + "=" + st.value + "]"} → ${pathOf(x, a.contentDocument.body)}${pe || ""} ${prop}: ${va.slice(0, 90)} ≠ ${vb.slice(0, 90)}`);
+            }
+          }
+        }
+        for (const [el, b] of [[ea, before[0]], [eb, before[1]]]) {
+          if (st.cls) { if (!b) el.classList.remove(st.cls); } else if (b === null) el.removeAttribute(st.attr); else el.setAttribute(st.attr, b);
+        }
+      }
+    }
+  }
+  const ra = a.contentDocument.documentElement.scrollHeight, rb = b.contentDocument.documentElement.scrollHeight;
+  out.heights = [ra, rb];
+  a.remove(); b.remove();
+  return out;
+}
+(async () => {
+  const want = new URLSearchParams(location.search).get("p");
+  const list = want ? want.split(",") : PAGES;
+  window.__res = [];
+  for (const s of list) { const r = await check(s); window.__res.push(r); document.getElementById("log").textContent += `${s}: ${r.countA}/${r.countB} els, ${r.diffs} diffs, h ${r.heights}${r.states !== undefined ? `, states ${r.states}, state diffs ${r.stateDiffs.length}` : ""}\n`; }
+  window.__done = true;
+})();
+</script></body></html>
