@@ -19,3 +19,8 @@ web/data/
 node_modules/
 .next/
 *.tsbuildinfo
+
+# backups and previews: kept on this computer only
+previews/
+backup-separate-css-js/
+saved-sections/
