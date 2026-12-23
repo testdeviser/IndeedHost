@@ -21,6 +21,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Made by scripts/import_static.py: minified GSAP + the original site script
     "public/ih.js",
+    // older versions of pages and sections, not part of the site
+    "saved-sections/**",
   ]),
 ]);
 

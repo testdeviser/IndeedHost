@@ -1,7 +1,7 @@
 /* =========================================================================================
    site.css → Tailwind converter for the imported IndeedHost pages.
 
-   Run from web/:   node scripts/tw/convert.mjs
+   Run from the main folder:   node scripts/tw/convert.mjs
    (after python3 scripts/import_static.py, which writes content/pages, content/chrome and content/site.css)
 
    For every page it reads the page markup and site.css, works out which CSS rules style which element (with the

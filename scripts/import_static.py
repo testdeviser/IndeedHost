@@ -1,6 +1,6 @@
 """Import the static IndeedHost site (../*.html, site.css, site.js) into this Next.js app.
 
-Run from the web/ folder:  python3 scripts/import_static.py && node scripts/tw/convert.mjs
+Run from the main folder:  python3 scripts/import_static.py && node scripts/tw/convert.mjs
 Re-run both whenever a static page changes, until the Next.js app becomes the only source.
 The second step turns this output into the Tailwind markup the app serves (content/tw, app/tw-legacy.css).
 

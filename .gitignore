@@ -1,33 +1,31 @@
-# system files
-.DS_Store
-
-# local tool settings
-.claude/
-
 # private: passwords, keys, environment files
 .env*
 *.pem
 *.key
 
 # admin panel database and uploaded images: back these up separately, never commit them
-web/data/
+/data/
 *.db
 *.db-shm
 *.db-wal
 
+# kept on this computer only: older versions of pages and sections
+/saved-sections/
+
 # installed packages and build output (made again with npm install / npm run build)
 node_modules/
-.next/
+/.next/
+/out/
+/build/
+/coverage/
 *.tsbuildinfo
+next-env.d.ts
 
-# backups and previews: kept on this computer only
-previews/
-backup-separate-css-js/
-saved-sections/
-
-# old static website, replaced by the Next.js app in web/: kept on this computer only
-/*.html
-/site.css
-/site.js
-/assets/
-/content/
+# system files, logs and local tool settings
+.DS_Store
+.claude/
+.vercel
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
