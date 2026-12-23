@@ -105,6 +105,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 
 /* ------------------------------------------------ header menu behind a button */
+/* iPad on its side: no room for the "Popular" tag in the hero's plan picker */
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .hp-opt b > * { display: none; }
+}
+
 @media (max-width: 1099px) {
   /* message box: tall enough for its hint, grows with the text, and never shows a scrollbar inside its round corners */
   .ns-form textarea { height: auto; min-height: 76px; max-height: 200px; field-sizing: content; scrollbar-width: none; }
