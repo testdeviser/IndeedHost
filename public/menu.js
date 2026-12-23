@@ -36,10 +36,9 @@
 
 /* FAQ sections on tablets and phones: the answer card sits right under the chosen question.
    On wider screens it goes back to its own column beside the list. The site script (ih.js) still fills it in. */
-(() => {
-  const list = document.querySelector('.faq-list');
-  const panel = document.querySelector('.faq-panel');
-  if (!list || !panel) return;
+document.querySelectorAll('.faq-list').forEach((list) => {
+  const panel = list.closest('section').querySelector('.faq-panel');
+  if (!panel) return;
   const body = panel.parentElement;
   const small = matchMedia('(max-width: 1023px)');
 
@@ -56,7 +55,7 @@
   new MutationObserver(place).observe(list, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
   small.addEventListener('change', place);
   place();
-})();
+});
 
 /* Rows of cards you swipe on phones (app/responsive.css): small marks underneath show which card you are on.
    When the site script makes a plan card glow ("Get Business" in the hero), the row slides to that card. */

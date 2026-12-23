@@ -1,6 +1,7 @@
 import { SiteScript } from "@/components/SiteScript";
 import { footFor, navFor } from "@/lib/chrome";
 import { getPage, pageMarkup } from "@/lib/pages";
+import { fixLinks } from "@/lib/sections";
 import { applySettings } from "@/lib/settings";
 
 /**
@@ -14,9 +15,9 @@ import { applySettings } from "@/lib/settings";
 export default function StaticPage({ slug, transform }: { slug: string; transform?: (html: string) => string }) {
   const page = getPage(slug);
   if (!page) throw new Error(`Unknown page: ${slug}`);
-  let html = pageMarkup(slug);
-  if (transform) html = transform(html);
+  let html = pageMarkup(slug, transform);
   html = applySettings(html.replace("<!--IH:NAV-->", navFor(page.route)).replace("<!--IH:FOOT-->", footFor(page.route)));
+  html = fixLinks(html, slug);
   return (
     <>
       <div id="ih-page" className={page.pageClass || undefined} dangerouslySetInnerHTML={{ __html: html }} />

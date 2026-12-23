@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { CATEGORIES, deletePost, getPost, renderMarkdown, savePost, slugify, slugTaken, type PostInput } from "@/lib/blog";
 
@@ -35,6 +36,18 @@ export async function savePostAction(id: number, f: PostForm): Promise<{ id?: nu
   const newId = savePost(p, id || undefined);
   revalidatePath("/", "layout");
   return { id: newId, slug: p.slug };
+}
+
+/** Makes a draft copy of a post and opens it. */
+export async function duplicatePostAction(id: number) {
+  await requireUser();
+  const p = getPost(Number(id));
+  if (!p) return;
+  let slug = `${p.slug}-copy`;
+  for (let n = 2; slugTaken(slug); n++) slug = `${p.slug}-copy-${n}`;
+  const copy = savePost({ ...p, title: `${p.title} (Copy)`, slug, status: "draft", published_at: new Date().toISOString().slice(0, 10) });
+  revalidatePath("/admin", "layout");
+  redirect(`/admin/blog/${copy}`);
 }
 
 export async function deletePostAction(id: number) {

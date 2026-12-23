@@ -6,6 +6,7 @@ import { requireUser } from "@/lib/auth";
 import { CHROME, getEdits, getRepeats, pageFields } from "@/lib/content";
 import { getDoc, isDocPage } from "@/lib/docs";
 import { adminName, getPage } from "@/lib/pages";
+import { reusablePages } from "@/lib/reuse";
 
 export const metadata: Metadata = { title: "Edit Page" };
 
@@ -43,6 +44,7 @@ export default async function EditPage({ params }: PageProps<"/admin/pages/[page
       note={chrome ? `Shown on every page of the website.` : NOTES[page]}
       groups={pageFields(page)}
       repeats={getRepeats(page)}
+      reusable={reusablePages()}
       saved={Object.fromEntries([...edits].filter(([k]) => !k.startsWith("_")))}
       seo={chrome ? undefined : { title: edits.get("_title") ?? info!.title, description: edits.get("_desc") ?? info!.description ?? "", defaultTitle: info!.title, defaultDescription: info!.description ?? "" }}
     />

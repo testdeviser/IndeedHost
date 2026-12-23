@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
-import { CHROME, pageFields, saveEdits, savePageRepeats, saveSeo, type FieldGroup } from "@/lib/content";
+import { checkClasses, CHROME, pageFields, saveEdits, savePageRepeats, saveSeo, type FieldGroup } from "@/lib/content";
 import type { RepeatState } from "@/lib/repeats";
 import { getPage } from "@/lib/pages";
 
@@ -18,11 +18,14 @@ export async function savePage(
   await requireUser();
   if (!known(page)) return { error: "Unknown page." };
   try {
+    const list = changes.slice(0, 5000).map((c) => ({ key: String(c.key), value: String(c.value).slice(0, 5000) }));
+    const wrong = checkClasses(page, list, layout && cleanLayout(layout));
+    if (wrong) return { error: wrong };
     if (layout) {
       const error = savePageRepeats(page, cleanLayout(layout));
       if (error) return { error };
     }
-    const n = saveEdits(page, changes.slice(0, 5000).map((c) => ({ key: String(c.key), value: String(c.value).slice(0, 5000) })));
+    const n = saveEdits(page, list);
     const info = getPage(page);
     if (seo && info) saveSeo(page, seo.title.slice(0, 200), seo.description.slice(0, 400), { title: info.title, description: info.description || "" });
     revalidatePath("/", "layout"); // every page: the header and footer are on all of them
@@ -39,7 +42,7 @@ function cleanLayout(layout: unknown): RepeatState {
     Object.entries(layout as Record<string, unknown>)
       .slice(0, 500)
       .filter(([, v]) => Array.isArray(v))
-      .map(([k, v]) => [String(k).slice(0, 40), (v as unknown[]).slice(0, 40).map((x) => String(x).slice(0, 20))]),
+      .map(([k, v]) => [String(k).slice(0, 40), (v as unknown[]).slice(0, 40).map((x) => String(x).slice(0, 60))]),
   );
 }
 

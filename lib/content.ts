@@ -5,13 +5,17 @@ import type { AnyNode, Element, Text } from "domhandler";
 import priceMap from "@/content/price-map.json";
 import { getDb } from "./db";
 import { LIST_AREAS } from "./list-areas";
-import { expandRepeats, getRepeats, saveRepeats, type RepeatContext, type RepeatState } from "./repeats";
+import { adminName, getPage } from "./pages";
+import { expandRepeats, getRepeats, saveRepeats, usedByScript, type RepeatContext, type RepeatState } from "./repeats";
+import { cleanClass, SECTIONS_KEY } from "./section-types";
+import { applySections, canRemove } from "./sections";
 
 /* Editable page content.
 
    Every text and image on the site pages has an id (data-e="e12", added by scripts/admin/add-edit-ids.mjs).
    A field is one piece of an element's own text ("e12:0"), an image's picture ("e12:src") or description
-   ("e12:alt"), or an input's placeholder ("e12:ph"). The admin panel saves only the fields that differ from the
+   ("e12:alt"), or an input's placeholder ("e12:ph").
+   A section's extra classes are saved as "@plans:class" (put in by lib/sections.ts). The admin panel saves only the fields that differ from the
    page file, in the texts table; applyEdits() puts them into the page when it is rendered.
    Pages: the page slugs, plus "_nav" (header) and "_foot" (footer), which are shared by every page. */
 
@@ -37,8 +41,8 @@ const SCRIPT_ATTR =
   /^data-(price|mo|yr|reg|today|save|tldp|tld|count|to|from|dec|suf|pre|ab-t|cart-.*|pf-.*|mig-.*|st-count|threats|scan-.*|sup-time|mbk-.*|sr-.*|dm-.*|cur-label|load|billing|cycle|demo-.*|b-name|tl-.*|domain.*|hl-label|hp-label|app-st|bk-st|wp-status|od.*|who.*|done-.*|inc-sub|sub-.*|msg|chat|sw-note|fw-note|tr-msg|copy-msg|dz-toast|mg-reset|ring|brand|code|ref|contact-label|sy)$/;
 
 export type Field = {
-  key: string; // "e12:0", "e12:src", "e12:alt", "e12:ph"
-  kind: "text" | "image" | "alt" | "placeholder";
+  key: string; // "e12:0", "e12:src", "e12:alt", "e12:ph", "@plans:class"
+  kind: "text" | "image" | "alt" | "placeholder" | "class";
   value: string; // as in the page file (plain text, or the image address)
   label: string; // "Heading", "Button", "Image" …
   part?: string; // "part 2 of 3" when an element's own text is split by inner elements
@@ -60,7 +64,9 @@ export type Step = {
   title: string; // its heading, e.g. the plan name
   editable: boolean; // cards can be added to, removed from and moved in this group
 };
-export type FieldGroup = { title: string; fields: Field[] };
+/** A whole section of the page: its place in the saved list, and what can be done with it. */
+export type Sec = { key: string; added?: string; /* the page it is reused from */ removed: boolean; removable: boolean };
+export type FieldGroup = { title: string; fields: Field[]; sec?: Sec };
 
 const LABEL: Record<string, string> = {
   h1: "Main Heading", h2: "Heading", h3: "Heading", h4: "Heading", h5: "Heading", h6: "Heading",
@@ -125,6 +131,9 @@ function ownTexts(el: Element): Text[] {
   return el.children.filter((c): c is Text => c.type === "text" && c.data.trim() !== "");
 }
 
+/** The parts of a page that other screens edit, as one selector ("" if there are none). */
+export const managedAreas = (page: string) => [MANAGED[page], LIST_AREAS[page]].filter(Boolean).join(", ");
+
 /** What lib/repeats.ts needs to know about a page: which parts it must leave alone. */
 export function repeatContext(page: string): RepeatContext {
   const priced = (priceMap as Record<string, Record<string, string>>)[page] ?? {};
@@ -132,22 +141,26 @@ export function repeatContext(page: string): RepeatContext {
   return { managed: [MANAGED[page], LIST_AREAS[page], "[data-static]"].filter(Boolean).join(", "), locked: (id) => !!priced[id], scriptAttr: SCRIPT_ATTR };
 }
 
-/** A page file with its saved card order (added, removed and moved cards) applied. */
+/** A page file with its saved sections and card order (added, removed and moved) applied. */
 export function expandPage(html: string, page: string): string {
-  return page in CHROME ? html : expandRepeats(html, page, repeatContext(page)).html;
+  if (page in CHROME) return html;
+  const state = getRepeats(page);
+  return expandRepeats(applySections(html, page, state[SECTIONS_KEY]).html, page, repeatContext(page), { state }).html;
 }
 
-/** Saves a page's card order; returns an error message if it can't be saved. */
+/** Saves a page's sections and card order; returns an error message if it can't be saved. */
 export function savePageRepeats(page: string, state: RepeatState): string | undefined {
   if (page in CHROME) return;
-  return saveRepeats(page, fs.readFileSync(markupFile(page), "utf8"), repeatContext(page), state);
+  const { html, used } = applySections(fs.readFileSync(markupFile(page), "utf8"), page, state[SECTIONS_KEY]);
+  return saveRepeats(page, html, repeatContext(page), state, used && { [SECTIONS_KEY]: used });
 }
 export { getRepeats };
 
 /** Every editable field of a page, grouped by the page's sections (with the saved card order, or `state`). */
 export function pageFields(page: string, state?: RepeatState): FieldGroup[] {
   const file = fs.readFileSync(markupFile(page), "utf8");
-  const html = page in CHROME ? file : expandRepeats(file, page, repeatContext(page), { state, mark: true }).html;
+  const layout = state ?? (page in CHROME ? {} : getRepeats(page));
+  const html = page in CHROME ? file : expandRepeats(applySections(file, page, layout[SECTIONS_KEY], true).html, page, repeatContext(page), { state: layout, mark: true }).html;
   const $ = cheerio.load(html, LOAD, false);
   const managed = [MANAGED[page], LIST_AREAS[page], "[data-static]"].filter(Boolean).join(", ");
   const groups = new Map<AnyNode, FieldGroup>();
@@ -157,6 +170,20 @@ export function pageFields(page: string, state?: RepeatState): FieldGroup[] {
   const cardsOf = new Map<Field, Element[]>();
   const root = $.root().get(0)!;
   $("br").replaceWith(" "); // so "Fast Web Hosting<br>That Simply Works" reads with a space (blank pieces are not counted)
+
+  // every section is listed, also one whose content is edited on another screen: it can still be removed
+  $.root().children("[data-sec]").each((_, node) => {
+    const key = $(node).attr("data-sec")!;
+    const from = getPage(/^\+([a-z-]+)\./.exec(key)?.[1] ?? "");
+    const added = from && adminName(from);
+    const group: FieldGroup = {
+      title: sectionTitle($, node as Element, order.length + 1),
+      fields: [],
+      sec: { key, added, removed: $(node).attr("data-off") !== undefined, removable: !!added || canRemove(page, key) },
+    };
+    groups.set(node, group);
+    order.push(group);
+  });
 
   $("[data-e]").each((_, node) => {
     const el = node as Element;
@@ -227,13 +254,16 @@ export function pageFields(page: string, state?: RepeatState): FieldGroup[] {
     finish();
   });
   for (const [f, cards] of cardsOf) f.path = f.path?.map((s, i) => ({ ...s, size: sizes.get(cards[i]) ?? 1 }));
+  for (const g of order) {
+    if (g.sec) g.fields.push({ key: `@${g.sec.key}:class`, kind: "class", value: "", label: "Section Class", context: "", locked: false });
+  }
   return order.filter((g) => g.fields.length);
 }
 
-function sectionTitle($: cheerio.CheerioAPI, top: Element, n: number): string {
+export function sectionTitle($: cheerio.CheerioAPI, top: Element, n: number): string {
   if ($(top).is("header")) return "Header";
   if ($(top).is("footer")) return "Footer";
-  const label = $(top).attr("aria-label");
+  const label = $(top).attr("aria-label") ?? $(top).children("section").attr("aria-label");
   const heading = tidy(decode($(top).find("h1, h2").first().text()));
   if ($(top).attr("id") === "top") return `Top of Page${heading ? ` — ${heading}` : ""}`;
   return heading || label || `Section ${n}`;
@@ -253,6 +283,7 @@ export function applyEdits(html: string, page: string): string {
   const $ = cheerio.load(html, LOAD, false);
   const byId = new Map<string, [string, string][]>();
   for (const [key, value] of edits) {
+    if (key.startsWith("@")) continue; // a section's classes: lib/sections.ts
     const [id, which] = key.split(":");
     if (!byId.has(id)) byId.set(id, []);
     byId.get(id)!.push([which, value]);
@@ -277,6 +308,20 @@ export function applyEdits(html: string, page: string): string {
   return $.html();
 }
 
+/** Checks the section classes among an editor's changes; returns what is wrong with the first bad one. */
+export function checkClasses(page: string, changes: { key: string; value: string }[], state?: RepeatState): string | undefined {
+  if (!changes.some((c) => c.key.startsWith("@"))) return;
+  const now = new Map(changes.map((c) => [c.key, c.value]));
+  const fields = pageFields(page, state ?? getRepeats(page)).flatMap((g) => g.fields);
+  for (const f of fields) {
+    if (f.kind !== "class" || !now.has(f.key)) continue;
+    for (const c of cleanClass(now.get(f.key)!).split(" ")) {
+      if (/["'<>`=&]/.test(c)) return `Section Class “${c}”: a class can't have quotes, <, >, = or &.`;
+      if (c && usedByScript(c)) return `Section Class “${c}” is a name the website's own script uses. Choose another one.`;
+    }
+  }
+}
+
 /** Saves an editor's changes for one page. Values equal to the page file are removed (back to the original). */
 export function saveEdits(page: string, changes: { key: string; value: string }[]): number {
   const fields = new Map(pageFields(page).flatMap((g) => g.fields).map((f) => [f.key, f]));
@@ -291,7 +336,7 @@ export function saveEdits(page: string, changes: { key: string; value: string }[
     for (const { key, value } of changes) {
       const f = fields.get(key);
       if (!f || f.locked) continue;
-      const v = f.kind === "image" ? value.trim() : tidy(value);
+      const v = f.kind === "image" ? value.trim() : f.kind === "class" ? cleanClass(value) : tidy(value);
       if (f.kind === "image" && v && !/^(\/media\/|\/assets\/|https:\/\/)/.test(v)) continue;
       if (v === f.value || (f.kind === "text" && !v)) del.run(page, key);
       else put.run(page, key, v);

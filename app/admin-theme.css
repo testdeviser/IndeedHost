@@ -1,0 +1,178 @@
+/* =========================================================
+   Admin panel colors: light and dark.
+
+   The admin uses these names instead of fixed colors: bg-a-surface, text-a-ok, border-a-edge …
+   app/admin/layout.tsx puts class "adm" and data-theme="light | dark" around the whole admin,
+   so nothing here touches the website. The dark values are in the list under [data-theme="dark"].
+   ========================================================= */
+@theme {
+  --color-a-surface: #ffffff; /* cards, fields, buttons */
+  --color-a-page: #fbf7f5; /* behind the cards */
+  --color-a-soft: #fcf8f6; /* table heads, toolbars, rows under the mouse */
+  --color-a-tint: #fffcfb; /* groups inside a card */
+  --color-a-dim: #f7f2f0; /* switched-off fields, empty picture frames */
+  --color-a-chip: #f4efed; /* grey badges */
+  --color-a-edge: #dccfd0; /* button borders */
+  --color-a-edge-soft: #e5d9d4; /* small button borders, empty stars */
+  --color-a-hint: #a79fae; /* placeholder text */
+  --color-a-brand: #6d28d9; /* violet text on lilac */
+  --color-a-brand-deep: #5b21b6; /* darker violet text on lilac */
+  --color-a-lilac-hover: #e9defd; /* lilac buttons under the mouse */
+  --color-a-lilac-line: #e0d2fb; /* lilac borders */
+  --color-a-lilac-edge: #c9b2f7; /* chosen options */
+  --color-a-ok-bg: #ecfdf3; /* green messages and badges */
+  --color-a-ok-line: #b7e9c9;
+  --color-a-ok: #166534;
+  --color-a-warn-bg: #fff7e6; /* amber badges */
+  --color-a-warn: #92400e;
+  --color-a-bad-bg: #fff4f4; /* error messages, delete buttons */
+  --color-a-bad-line: #f3c4c4;
+  --color-a-bad-edge: #e58a8a; /* fields with a mistake */
+  --color-a-bad: #b91c1c;
+  --color-a-doc: #433d49; /* text in the page editor (legal pages) */
+  --color-a-doc-quote: #fff6f2;
+  --color-a-doc-line: #f0e6e2;
+  --color-a-doc-code: #f3ecff;
+  --color-a-doc-yes: #e8f7ee;
+  --color-a-doc-yes-text: #16803c;
+  --color-a-doc-no: #fdecec;
+  --color-a-doc-no-text: #c2343b;
+  --color-a-nav: #ffffff; /* the open screen in the menu */
+  --color-a-veil: #121116; /* shade behind the open menu */
+  --color-a-glow-1: #ffe7da; /* log-in page background */
+  --color-a-glow-2: #efe4ff;
+}
+
+/* the site's own names used in the admin (ink, muted, line …) get dark values here too */
+.adm { color-scheme: light; }
+.adm[data-theme="dark"] {
+  color-scheme: dark;
+  --color-peach: #17151d;
+  --color-ink: #f3f1f6;
+  --color-muted: #aca6b7;
+  --color-line: #34303e;
+  --color-violet: #a78bfa;
+  --color-magenta: #ec93d2;
+  --color-amber: #fbbf24;
+  --color-lilac: #2d2343;
+  --color-a-surface: #1d1b24;
+  --color-a-page: #121117;
+  --color-a-soft: #17151d;
+  --color-a-tint: #191720;
+  --color-a-dim: #16141b;
+  --color-a-chip: #2c2935;
+  --color-a-edge: #4a4557;
+  --color-a-edge-soft: #443f50;
+  --color-a-hint: #7d7689;
+  --color-a-brand: #c4b5fd;
+  --color-a-brand-deep: #d3c7fe;
+  --color-a-lilac-hover: #382b54;
+  --color-a-lilac-line: #47396a;
+  --color-a-lilac-edge: #6d55a6;
+  --color-a-ok-bg: #12291d;
+  --color-a-ok-line: #23583a;
+  --color-a-ok: #7ee2a8;
+  --color-a-warn-bg: #32260f;
+  --color-a-warn: #fbc96b;
+  --color-a-bad-bg: #331a1f;
+  --color-a-bad-line: #6b3038;
+  --color-a-bad-edge: #c45a64;
+  --color-a-bad: #ff9a9a;
+  --color-a-doc: #cfcad8;
+  --color-a-doc-quote: #251e24;
+  --color-a-doc-line: #383342;
+  --color-a-doc-code: #2d2343;
+  --color-a-doc-yes: #12291d;
+  --color-a-doc-yes-text: #7ee2a8;
+  --color-a-doc-no: #331a1f;
+  --color-a-doc-no-text: #ff9a9a;
+  --color-a-nav: #2b2737;
+  --color-a-veil: #000000;
+  --color-a-glow-1: #2a1a1c;
+  --color-a-glow-2: #231a3a;
+}
+/* previews of the website stay light, because the website is */
+.adm .adm-light {
+  color-scheme: light;
+  --color-peach: #fff4ef;
+  --color-ink: #121116;
+  --color-muted: #57525e;
+  --color-line: #eadfda;
+  --color-violet: #7c3aed;
+  --color-magenta: #c24fa3;
+  --color-amber: #d97706;
+  --color-lilac: #f1eaff;
+  --color-a-surface: #ffffff;
+  --color-a-page: #fbf7f5;
+  --color-a-soft: #fcf8f6;
+  --color-a-tint: #fffcfb;
+  --color-a-dim: #f7f2f0;
+  --color-a-chip: #f4efed;
+  --color-a-edge: #dccfd0;
+  --color-a-edge-soft: #e5d9d4;
+  --color-a-hint: #a79fae;
+  --color-a-brand: #6d28d9;
+  --color-a-brand-deep: #5b21b6;
+  --color-a-lilac-hover: #e9defd;
+  --color-a-lilac-line: #e0d2fb;
+  --color-a-lilac-edge: #c9b2f7;
+  --color-a-ok-bg: #ecfdf3;
+  --color-a-ok-line: #b7e9c9;
+  --color-a-ok: #166534;
+  --color-a-warn-bg: #fff7e6;
+  --color-a-warn: #92400e;
+  --color-a-bad-bg: #fff4f4;
+  --color-a-bad-line: #f3c4c4;
+  --color-a-bad-edge: #e58a8a;
+  --color-a-bad: #b91c1c;
+  --color-a-doc: #433d49;
+  --color-a-doc-quote: #fff6f2;
+  --color-a-doc-line: #f0e6e2;
+  --color-a-doc-code: #f3ecff;
+  --color-a-doc-yes: #e8f7ee;
+  --color-a-doc-yes-text: #16803c;
+  --color-a-doc-no: #fdecec;
+  --color-a-doc-no-text: #c2343b;
+  --color-a-nav: #ffffff;
+  --color-a-veil: #121116;
+  --color-a-glow-1: #ffe7da;
+  --color-a-glow-2: #efe4ff;
+  color: var(--color-ink);
+}
+
+/* the browser's own page edge and scroll bar */
+html:has(.adm[data-theme="dark"]) { color-scheme: dark; }
+html:has(.adm[data-theme="dark"]) body { background: #121117; }
+/* an uploaded logo is usually dark, so in dark mode it sits on a light plate */
+.adm[data-theme="dark"] .panel-logo .logo-img { background: #fff; padding: 5px 9px; border-radius: 10px; }
+
+/* "closed:" = the sidebar is closed to a slim bar with icons (on wide screens: side-closed, under 1024px: side-shut) */
+@custom-variant closed {
+  @media (min-width: 1024px) {
+    &:where(.side-closed, .side-closed *) { @slot; }
+  }
+  @media (width < 1024px) {
+    &:where(.side-shut, .side-shut *) { @slot; }
+  }
+}
+/* opening and closing: the width glides (classes in PanelMenu), the names fade, and the parts that change from
+   side by side to one above the other (side-swap) fade in at their new place */
+.panel-logo .logo-text, .side-label { transition: opacity 0.2s ease 0.1s; }
+.panel-logo .logo-text, .side-label {
+  @variant closed { opacity: 0; transition: opacity 0.12s ease; pointer-events: none; }
+}
+.panel-logo .logo-mark, .panel-logo .logo-img { flex: none; }
+.panel-logo .logo-img {
+  transition: max-width 0.3s ease-in-out;
+  @variant closed { max-width: calc(var(--rail) - 2 * var(--rail-side)); }
+}
+.side-moved .side-swap {
+  animation: sideOpen 0.3s ease 0.08s both;
+  @variant closed { animation-name: sideClose; }
+}
+@keyframes sideOpen { from { opacity: 0; } }
+@keyframes sideClose { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .panel-logo .logo-text, .panel-logo .logo-img, .side-label { transition: none !important; }
+  .side-moved .side-swap { animation: none !important; }
+}

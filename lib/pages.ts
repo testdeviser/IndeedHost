@@ -5,6 +5,7 @@ import pages from "@/content/pages.json";
 import { applyEdits, expandPage, seoEdits } from "./content";
 import { applyLists } from "./lists";
 import { applyPrices } from "./prices";
+import { applyClasses, hideRemoved, withoutReused } from "./sections";
 
 /** One page of the site, as imported from the static HTML by scripts/import_static.py. */
 export type PageInfo = {
@@ -31,15 +32,21 @@ export function routedSlugs(): string[] {
   return ALL.filter((p) => !["index", "404", "blog", "blog-post"].includes(p.slug) && !p.converted).map((p) => p.slug);
 }
 
-/** The page's markup (content/tw/pages) with the admin's text changes, lists and current prices. */
-export function pageMarkup(slug: string): string {
+/** The page's markup (content/tw/pages) with the admin's sections, text changes, lists and current prices.
+    `transform` lets a route change the page's own markup (the blog fills in its posts). */
+export function pageMarkup(slug: string, transform: (html: string) => string = (h) => h): string {
   const file = fs.readFileSync(path.join(process.cwd(), "content", "tw", "pages", `${slug}.html`), "utf8");
-  return applyPrices(applyLists(applyEdits(expandPage(file, slug), slug), slug), slug);
+  const html = applyEdits(expandPage(file, slug), slug);
+  return hideRemoved(applyClasses(withoutReused(html, (own) => transform(applyPrices(applyLists(own, slug), slug))), slug));
 }
+
+/** The order of the pages in the admin panel, as on the website: homepage, the menu, help and company, blog, legal. */
+const ORDER = ["index", "hosting", "wordpress-hosting", "domains", "pricing", "support", "contact", "faq", "about", "customer-stories", "blog", "blog-post", "thank-you", "terms-of-service", "privacy-policy", "refund-policy", "cookie-policy"];
+const place = (slug: string) => (ORDER.includes(slug) ? ORDER.indexOf(slug) : ORDER.length);
 
 /** The pages the admin can edit, in menu order (blog-post is the template every blog post uses). */
 export function editablePages(): PageInfo[] {
-  return ALL.filter((p) => p.slug !== "404" && !p.converted);
+  return ALL.filter((p) => p.slug !== "404" && !p.converted).sort((a, b) => place(a.slug) - place(b.slug));
 }
 
 /** The page's name in the admin panel. */

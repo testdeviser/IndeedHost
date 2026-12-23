@@ -54,8 +54,8 @@ const textToHtml = (text: string) =>
 
 const tool =
   "h-8 px-2.5 rounded-[8px] border-0 bg-transparent font-[inherit] text-[13px] font-semibold text-muted cursor-pointer whitespace-nowrap " +
-  "hover:bg-white hover:text-violet disabled:opacity-35 disabled:cursor-default disabled:hover:bg-transparent disabled:hover:text-muted";
-const on = "!bg-white !text-violet shadow-[0_1px_3px_rgba(80,40,90,.12)]";
+  "hover:bg-a-surface hover:text-violet disabled:opacity-35 disabled:cursor-default disabled:hover:bg-transparent disabled:hover:text-muted";
+const on = "!bg-a-surface !text-violet shadow-[0_1px_3px_rgba(80,40,90,.12)]";
 /** A toolbar button; pressing it keeps the cursor in the text. */
 function Tool({ label, title, active, disabled, onClick }: { label: string; title?: string; active?: boolean; disabled?: boolean; onClick: () => void }) {
   return (
@@ -68,16 +68,16 @@ const sep = <span className="w-px h-5 bg-line mx-1" aria-hidden="true" />;
 
 /* The document's look inside the editor, close to the website's article */
 const area =
-  "min-h-[560px] px-5 md:px-10 py-8 outline-none text-[16.5px] leading-[1.75] text-[#433D49] bg-white " +
+  "min-h-[560px] px-5 md:px-10 py-8 outline-none text-[16.5px] leading-[1.75] text-a-doc bg-a-surface " +
   "[&>*:first-child]:mt-0 [&_h2]:mt-9 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-[27px] [&_h2]:leading-[1.25] [&_h2]:tracking-[-.02em] [&_h2]:font-semibold [&_h2]:text-ink " +
   "[&_h3]:mt-7 [&_h3]:mb-2 [&_h3]:font-display [&_h3]:text-[20px] [&_h3]:font-semibold [&_h3]:text-ink " +
   "[&_p]:mt-0 [&_p]:mb-4 [&_ul]:mt-0 [&_ul]:mb-4 [&_ul]:pl-6 [&_ul]:list-disc [&_ol]:mt-0 [&_ol]:mb-4 [&_ol]:pl-6 [&_ol]:list-decimal [&_li]:mb-1.5 [&_li::marker]:text-violet " +
-  "[&_b]:font-semibold [&_b]:text-ink [&_a]:text-violet [&_a]:underline [&_code]:px-1.5 [&_code]:rounded-[5px] [&_code]:bg-[#F3ECFF] [&_code]:text-violet [&_code]:text-[14.5px] " +
-  "[&_blockquote]:mx-0 [&_blockquote]:mt-0 [&_blockquote]:mb-4 [&_blockquote]:py-3.5 [&_blockquote]:px-5 [&_blockquote]:rounded-[14px] [&_blockquote]:bg-[#FFF6F2] [&_blockquote]:border-l-[3px] [&_blockquote]:border-solid [&_blockquote]:border-y-0 [&_blockquote]:border-r-0 [&_blockquote]:border-[#F08A4B] [&_blockquote]:text-[15.5px] " +
-  "[&_table]:w-full [&_table]:mb-5 [&_table]:border-collapse [&_table]:text-[14.5px] [&_th]:text-left [&_th]:bg-[#FFF6F2] [&_th]:text-[12.5px] [&_th]:uppercase [&_th]:tracking-[.05em] [&_th]:text-muted " +
-  "[&_th]:px-3.5 [&_th]:py-2.5 [&_td]:px-3.5 [&_td]:py-2.5 [&_th]:border [&_td]:border [&_th]:border-solid [&_td]:border-solid [&_th]:border-[#F0E6E2] [&_td]:border-[#F0E6E2] [&_td]:align-top " +
-  "[&_.lg-yes]:px-2 [&_.lg-yes]:rounded-full [&_.lg-yes]:bg-[#E8F7EE] [&_.lg-yes]:text-[#16803C] [&_.lg-no]:px-2 [&_.lg-no]:rounded-full [&_.lg-no]:bg-[#FDECEC] [&_.lg-no]:text-[#C2343B] " +
-  "[&_.lg-free]:px-2 [&_.lg-free]:rounded-full [&_.lg-free]:bg-[#F3ECFF] [&_.lg-free]:text-violet";
+  "[&_b]:font-semibold [&_b]:text-ink [&_a]:text-violet [&_a]:underline [&_code]:px-1.5 [&_code]:rounded-[5px] [&_code]:bg-a-doc-code [&_code]:text-violet [&_code]:text-[14.5px] " +
+  "[&_blockquote]:mx-0 [&_blockquote]:mt-0 [&_blockquote]:mb-4 [&_blockquote]:py-3.5 [&_blockquote]:px-5 [&_blockquote]:rounded-[14px] [&_blockquote]:bg-a-doc-quote [&_blockquote]:border-l-[3px] [&_blockquote]:border-solid [&_blockquote]:border-y-0 [&_blockquote]:border-r-0 [&_blockquote]:border-[#F08A4B] [&_blockquote]:text-[15.5px] " +
+  "[&_table]:w-full [&_table]:mb-5 [&_table]:border-collapse [&_table]:text-[14.5px] [&_th]:text-left [&_th]:bg-a-doc-quote [&_th]:text-[12.5px] [&_th]:uppercase [&_th]:tracking-[.05em] [&_th]:text-muted " +
+  "[&_th]:px-3.5 [&_th]:py-2.5 [&_td]:px-3.5 [&_td]:py-2.5 [&_th]:border [&_td]:border [&_th]:border-solid [&_td]:border-solid [&_th]:border-a-doc-line [&_td]:border-a-doc-line [&_td]:align-top " +
+  "[&_.lg-yes]:px-2 [&_.lg-yes]:rounded-full [&_.lg-yes]:bg-a-doc-yes [&_.lg-yes]:text-a-doc-yes-text [&_.lg-no]:px-2 [&_.lg-no]:rounded-full [&_.lg-no]:bg-a-doc-no [&_.lg-no]:text-a-doc-no-text " +
+  "[&_.lg-free]:px-2 [&_.lg-free]:rounded-full [&_.lg-free]:bg-a-doc-code [&_.lg-free]:text-violet";
 
 export function RichText({ value, onChange, version }: { value: string; onChange: (html: string) => void; version: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -190,7 +190,7 @@ export function RichText({ value, onChange, version }: { value: string; onChange
 
   return (
     <div className="rounded-[14px] border-[1.5px] border-solid border-line overflow-clip focus-within:border-violet">
-      <div className="sticky top-[var(--bar)] md:top-[calc(var(--bar)+118px)] z-[5] flex md:flex-wrap max-md:overflow-x-auto max-md:*:flex-none items-center gap-1 px-3 py-2 bg-[#FCF8F6] border-b border-solid border-line border-x-0 border-t-0">
+      <div className="sticky top-0 md:top-[118px] z-[5] flex md:flex-wrap max-md:overflow-x-auto max-md:*:flex-none items-center gap-1 px-3 py-2 bg-a-soft border-b border-solid border-line border-x-0 border-t-0">
         <Tool label="Heading" title="Main heading of a section" active={state.block === "h2"} onClick={() => block("h2")} />
         <Tool label="Subheading" active={state.block === "h3"} onClick={() => block("h3")} />
         <Tool label="Text" title="Normal paragraph" active={state.block === "p"} onClick={() => block("p")} />
@@ -218,7 +218,7 @@ export function RichText({ value, onChange, version }: { value: string; onChange
         <Tool label="Redo" onClick={() => run("redo")} />
       </div>
       {linkOpen && (
-        <div className="flex items-center gap-2 px-3 py-2.5 bg-white border-b border-solid border-line border-x-0 border-t-0">
+        <div className="flex items-center gap-2 px-3 py-2.5 bg-a-surface border-b border-solid border-line border-x-0 border-t-0">
           <input
             autoFocus
             className={`${input} h-9 flex-1`}

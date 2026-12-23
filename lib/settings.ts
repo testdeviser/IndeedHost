@@ -5,7 +5,7 @@ import { getDb } from "./db";
    Each setting has the value the page files use today (mostly placeholders); when it is changed in the admin,
    applySettings() swaps it in everywhere it appears (text, links, copy buttons). */
 
-export type Setting = { key: string; label: string; help: string; placeholder: string; group: string };
+export type Setting = { key: string; label: string; help: string; placeholder: string; group: string; image?: boolean };
 
 export const SETTINGS: Setting[] = [
   { key: "email", group: "Contact Details", label: "Support Email", help: "Shown in the footer, on the Contact page and in the legal pages.", placeholder: "support@indeedhost.com" },
@@ -16,6 +16,7 @@ export const SETTINGS: Setting[] = [
   { key: "x", group: "Social Links", label: "X (Twitter)", help: "Full address, e.g. https://x.com/indeedhost", placeholder: "" },
   { key: "linkedin", group: "Social Links", label: "LinkedIn", help: "Full address of the company page.", placeholder: "" },
   { key: "youtube", group: "Social Links", label: "YouTube", help: "Full address of the channel.", placeholder: "" },
+  { key: "icon", group: "Browser Tab Icon", label: "Icon Picture", help: "The small picture in the browser tab. Use a square PNG, 128 × 128 or larger. Without one, the IndeedHost lightning icon is shown.", placeholder: "", image: true },
 ];
 
 /** What the page files contain today, for each setting. */
@@ -48,6 +49,7 @@ export function checkSettings(values: Record<string, string>): string[] {
     if (v(k) && !/^\+?[\d\s()-]{7,20}$/.test(v(k))) errors.push(`${SETTINGS.find((s) => s.key === k)!.label}: use digits, spaces and an optional + only.`);
   for (const k of Object.keys(SOCIAL_LABEL))
     if (v(k) && !/^https:\/\/\S+$/.test(v(k))) errors.push(`${SETTINGS.find((s) => s.key === k)!.label}: start the address with https://`);
+  if (v("icon") && !/^(\/media\/|https:\/\/)\S+$/.test(v("icon"))) errors.push("Browser Tab Icon: upload a picture, or start the address with https://");
   return errors;
 }
 

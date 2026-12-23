@@ -7,6 +7,9 @@ import { fillPostPage, getPublishedPost, listPosts, sized } from "@/lib/blog";
    their first visit (dynamicParams), then kept until the admin changes something. */
 export const dynamicParams = true;
 
+/* Made again at most once an hour, so a post with a future date shows up by itself on its day. */
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return listPosts({ published: true }).map((p) => ({ slug: p.slug }));
 }

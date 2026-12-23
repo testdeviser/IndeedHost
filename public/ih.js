@@ -31,17 +31,35 @@
    page-pricing / page-domains / page-support / page-contact / page-blog / page-post / page-faq / page-legal / page-stories / page-about / page-mini,
    page-hosting alone = Hosting, no class = Homepage.
    ========================================================= */
-const IH_PAGE = (() => {
-  const c = (document.getElementById('ih-page') || document.body).classList;
+/* Sends a website form to the admin panel (Messages; app/api/message). The answer is true only when it was saved.
+   While it is on its way, pressing the button again does nothing (the answer is null). */
+const IHsend = async (form, data) => {
+  if (form.dataset.busy === '1') return null;
+  form.dataset.busy = '1';
+  let ok = false;
+  try {
+    const r = await fetch('/api/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    ok = r.ok;
+  } catch { ok = false; }
+  form.dataset.busy = '';
+  return ok;
+};
+/* A section removed in the admin stays in the page, hidden: go to `page` instead of scrolling to it. */
+const IHgone = (el, page) => { if (!el.closest('[data-off]')) return false; location.href = page; return true; };
+const IH_FAIL = 'Sorry, this could not be sent. Please try again, or use the contact details on our Contact page.';
+
+const IH_NAME = (c) => {
   const p = ['pricing', 'domains', 'support', 'contact', 'blog', 'post', 'faq', 'legal', 'stories', 'about', 'mini'].find(n => c.contains('page-' + n));
   return p || (c.contains('page-hosting') ? 'hosting' : 'home');
-})();
+};
+const IH_PAGE = IH_NAME((document.getElementById('ih-page') || document.body).classList);
+const IH_RUN = {}; // each page's code, by page; started at the end of this file
 
 
 /* =========================================================
    HOMEPAGE (was main.js)
    ========================================================= */
-if (IH_PAGE === 'home') {
+IH_RUN.home = (document) => {
 /* =========================================================
    IndeedHost — interactions (GSAP 3 + ScrollTrigger)
    ========================================================= */
@@ -229,6 +247,7 @@ if (IH_PAGE === 'home') {
     e.preventDefault();
     if (mode === 'transfer') {
       const box = $('.dm-transfer');
+      if (IHgone(box, '/domains')) return;
       box.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'center' });
       if (!RM()) gsap.fromTo(box, { boxShadow: '0 0 0 0 rgba(194,79,163,.5)' }, { boxShadow: '0 0 0 14px rgba(194,79,163,0)', duration: 1.2, delay: 0.6, repeat: 1 });
       return;
@@ -264,7 +283,7 @@ if (IH_PAGE === 'home') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -694,6 +713,7 @@ if (IH_PAGE === 'home') {
       return;
     }
     migForm.classList.remove('err');
+    if (IHgone($('#expert'), '/contact')) return;
     $$('[data-mig-site]').forEach((el) => (el.textContent = site));
     const f = $('#mgForm');
     f.elements.site.value = site;
@@ -715,7 +735,12 @@ if (IH_PAGE === 'home') {
   gsap.fromTo('.xp-form-wrap', { y: 50, opacity: 0, rotate: 1.5 }, { y: 0, opacity: 1, rotate: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.xp', start: 'top 75%' } });
 
   const mgDone = $('.mg-done');
-  mgForm.addEventListener('submit', (e) => {
+  const mgFail = document.createElement('p');
+  mgFail.setAttribute('role', 'alert');
+  mgFail.hidden = true;
+  mgFail.style.cssText = 'margin:0;font-size:14px;line-height:1.5;color:#B91C1C';
+  $('button[type=submit]', mgForm).before(mgFail);
+  mgForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = mgForm.elements.name, phone = mgForm.elements.phone;
     const bad = [];
@@ -727,6 +752,14 @@ if (IH_PAGE === 'home') {
       bad[0].focus();
       return;
     }
+    const sent = await IHsend(mgForm, {
+      kind: 'call', name: name.value, contact: phone.value, site: mgForm.elements.site.value,
+      topic: mgForm.elements.topic.value === 'migration' ? 'Website Move' : '',
+    });
+    if (sent === null) return;
+    mgFail.hidden = sent;
+    mgFail.textContent = sent ? '' : IH_FAIL;
+    if (!sent) return;
     $('[data-done-msg]').textContent = `Thanks, ${name.value.trim().split(' ')[0]}! An expert will call you shortly.`;
     gsap.timeline()
       .to(mgForm, { autoAlpha: 0, y: -16, duration: RM() ? 0 : 0.35 })
@@ -1080,15 +1113,17 @@ if (IH_PAGE === 'home') {
     gsap.from('.nl-card', { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.nl', start: 'top 85%' } });
   }
   const nlForm = $('#nlForm'), nlMsg = $('[data-nl-msg]');
-  nlForm.addEventListener('submit', (e) => {
+  nlForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = $('#nlEmail').value.trim();
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
     nlForm.classList.toggle('err', !ok);
+    // the address is saved in the admin panel (Messages → Newsletter)
+    const sent = ok && await IHsend(nlForm, { kind: 'newsletter', contact: email });
+    if (sent === null) return;
     nlMsg.hidden = false;
-    // no email service is connected yet — nothing is sent or stored
-    nlMsg.textContent = ok ? "Thanks! You're on the list — look out for our next email." : 'Please enter a valid email address.';
-    if (ok) { nlForm.reset(); if (!RM()) gsap.fromTo(nlMsg, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }); }
+    nlMsg.textContent = !ok ? 'Please enter a valid email address.' : sent ? "Thanks! You're on the list — look out for our next email." : IH_FAIL;
+    if (sent) { nlForm.reset(); if (!RM()) gsap.fromTo(nlMsg, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }); }
   });
   $('#nlEmail').addEventListener('input', () => { nlForm.classList.remove('err'); nlMsg.hidden = true; });
 
@@ -1133,13 +1168,13 @@ if (IH_PAGE === 'home') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 
 /* =========================================================
    HOSTING PAGE (was hosting.js)
    ========================================================= */
-if (IH_PAGE === 'hosting') {
+IH_RUN.hosting = (document) => {
 /* =========================================================
    IndeedHost — Web Hosting page interactions (GSAP 3 + ScrollTrigger)
    Shared parts (currency menu, plans toggle, migration demo, stories
@@ -1210,7 +1245,7 @@ if (IH_PAGE === 'hosting') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -1356,9 +1391,9 @@ if (IH_PAGE === 'hosting') {
       else if (migOn) migTl.resume(); else migTl.pause();
     },
   });
-  // migration request: checks the address and confirms (no service is connected yet — nothing is sent)
+  // migration request: checks the address, saves it in the admin panel (Messages) and confirms
   const migForm = $('#migForm'), migMsg = $('[data-mig-msg]'), MIG_NOTE = migMsg.textContent;
-  migForm.addEventListener('submit', (e) => {
+  migForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const input = migForm.elements.site;
     const site = input.value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
@@ -1371,6 +1406,9 @@ if (IH_PAGE === 'hosting') {
       return;
     }
     migForm.classList.remove('err');
+    const sent = await IHsend(migForm, { kind: 'move', site });
+    if (sent === null) return;
+    if (!sent) { migMsg.classList.remove('ok'); migMsg.textContent = IH_FAIL; return; }
     $$('[data-mig-site]').forEach((el) => (el.textContent = site));
     migMsg.classList.add('ok');
     migMsg.textContent = `Thanks! An expert will contact you about moving ${site}.`;
@@ -1796,13 +1834,13 @@ if (IH_PAGE === 'hosting') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 
 /* =========================================================
    PRICING PAGE (was pricing.js)
    ========================================================= */
-if (IH_PAGE === 'pricing') {
+IH_RUN.pricing = (document) => {
 /* =========================================================
    IndeedHost — Pricing page interactions (GSAP 3 + ScrollTrigger)
    Header, currency menu, compare table, FAQ and footer behave
@@ -1842,7 +1880,7 @@ if (IH_PAGE === 'pricing') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -2303,13 +2341,13 @@ if (IH_PAGE === 'pricing') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 
 /* =========================================================
    DOMAINS PAGE (was domains.js)
    ========================================================= */
-if (IH_PAGE === 'domains') {
+IH_RUN.domains = (document) => {
 /* =========================================================
    IndeedHost — Domains page interactions (GSAP 3 + ScrollTrigger)
    Header, currency menu, dashboard tour, FAQ and footer behave
@@ -2433,7 +2471,7 @@ if (IH_PAGE === 'domains') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -2661,6 +2699,7 @@ if (IH_PAGE === 'domains') {
   const trForm = $('#trForm'), trDomain = $('#trDomain'), trCode = $('#trCode'), trMsg = $('[data-tr-msg]'), TR_NOTE = trMsg.textContent;
   const tlSteps = $$('.dx-tl-steps li'), tlState = $('[data-tl-state]'), tlDomain = $('[data-tl-domain]');
   function goTransfer(domain) {
+    if (IHgone($('#transfer'), '/contact')) return;
     setMode('register', false);
     trDomain.value = domain;
     $('#transfer').scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' });
@@ -2684,7 +2723,7 @@ if (IH_PAGE === 'domains') {
     else if (tlOn) tlRun.resume(); else if (!tlUser) tlRun.pause();
   } });
   const fieldErr = (inp, on) => inp.parentElement.classList.toggle('err', on);
-  trForm.addEventListener('submit', (e) => {
+  trForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const dom = trDomain.value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
     const okDomain = /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(dom), okCode = trCode.value.trim().length >= 6;
@@ -2696,6 +2735,10 @@ if (IH_PAGE === 'domains') {
       (!okDomain ? trDomain : trCode).focus();
       return;
     }
+    // the auth code works like a password for the domain, so it is not sent or saved: only the domain is
+    const sent = await IHsend(trForm, { kind: 'transfer', site: dom });
+    if (sent === null) return;
+    if (!sent) { trMsg.className = 'dx-tf-msg err'; trMsg.textContent = IH_FAIL; return; }
     trMsg.className = 'dx-tf-msg ok';
     trMsg.textContent = `Thanks! We've started the transfer request for ${dom}.`;
     tlDomain.textContent = dom;
@@ -2958,13 +3001,13 @@ if (IH_PAGE === 'domains') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 
 /* =========================================================
    SUPPORT PAGE — 3-step help form (old page: saved-sections/support-v2-old-page)
    ========================================================= */
-if (IH_PAGE === 'support') {
+IH_RUN.support = (document) => {
 /* =========================================================
    IndeedHost — Support page interactions (GSAP 3 + ScrollTrigger)
    Header, currency menu and footer behave exactly like the other
@@ -3013,7 +3056,7 @@ if (IH_PAGE === 'support') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -3103,7 +3146,7 @@ if (IH_PAGE === 'support') {
   });
 
   /* =========================================================
-     1 · HERO — one-page help form (front-end only until the help desk tool is chosen)
+     1 · HERO — one-page help form (saved in the admin panel under Messages)
      ========================================================= */
   const f = $('#nsForm');
   const q = (s) => $(s, f), qa = (s) => $$(s, f);
@@ -3136,7 +3179,7 @@ if (IH_PAGE === 'support') {
   }));
   qa('input, textarea').forEach((i) => i.addEventListener('input', () => { i.classList.remove('is-bad'); err(); }));
 
-  f.addEventListener('submit', (e) => {
+  f.addEventListener('submit', async (e) => {
     e.preventDefault();
     // check every field, mark all the bad ones, then show the first problem and put the cursor there
     const bad = [], chk = (ok, el, m) => { el.classList.toggle('is-bad', !ok); if (!ok) bad.push([el, m]); };
@@ -3151,7 +3194,14 @@ if (IH_PAGE === 'support') {
     chk(okC, c, way === 'chat' ? 'Please Enter a Valid Email Address.' : 'Please Enter a Valid Phone Number.');
     if (bad.length) return err(bad[0][1], bad[0][0]);
     err();
-    q('[data-ref]').textContent = '#IH-' + (48000 + Math.floor(Math.random() * 1999));
+    const ref = '#IH-' + (10000 + Math.floor(Math.random() * 90000));
+    const sent = await IHsend(f, {
+      kind: 'support', name: n.value, site: sv, body: m.value, contact: c.value, replyBy: way,
+      topic: (topic.textContent || '').replace(/\s+/g, ' ').trim(), ref,
+    });
+    if (sent === null) return;
+    if (!sent) return err(IH_FAIL);
+    q('[data-ref]').textContent = ref;
     q('[data-who-done]').textContent = topic.dataset.who;
     q('[data-done-how]').textContent = { chat: 'is joining your live chat now.', wa: 'will message you on WhatsApp in a few seconds.', call: 'will call you back in a few seconds.' }[way];
     q('[data-done-go]').firstChild.textContent = { chat: 'Open Live Chat ', wa: 'Open WhatsApp ', call: 'Back to Top ' }[way];
@@ -3270,14 +3320,14 @@ if (IH_PAGE === 'support') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 
 
 /* =========================================================
    CONTACT PAGE — ways to reach us (old page: saved-sections/contact-v2-old-page)
    ========================================================= */
-if (IH_PAGE === 'contact') {
+IH_RUN.contact = (document) => {
 /* =========================================================
    IndeedHost — Contact page interactions (GSAP 3 + ScrollTrigger)
    Header, currency menu, chat window and footer behave exactly like
@@ -3327,7 +3377,7 @@ if (IH_PAGE === 'contact') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -3500,12 +3550,12 @@ if (IH_PAGE === 'contact') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 /* =========================================================
    BLOG PAGE — search, category tabs, posts grid
    ========================================================= */
-if (IH_PAGE === 'blog') {
+IH_RUN.blog = (document) => {
 /* =========================================================
    IndeedHost — Blog page interactions (GSAP 3 + ScrollTrigger)
    Header, currency menu and footer behave exactly like the other
@@ -3554,7 +3604,7 @@ if (IH_PAGE === 'blog') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -3748,17 +3798,20 @@ if (IH_PAGE === 'blog') {
   }
 
   /* =========================================================
-     3 · NEWSLETTER — same messages as the homepage; nothing is sent yet
+     3 · NEWSLETTER — same messages as the homepage
      ========================================================= */
   const nlForm = $('#nlForm'), nlMsg = $('[data-nl-msg]');
-  nlForm.addEventListener('submit', (e) => {
+  nlForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#nlEmail').value.trim());
+    const email = $('#nlEmail').value.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
     nlForm.classList.toggle('err', !ok);
+    // the address is saved in the admin panel (Messages → Newsletter)
+    const sent = ok && await IHsend(nlForm, { kind: 'newsletter', contact: email });
+    if (sent === null) return;
     nlMsg.hidden = false;
-    // no email service is connected yet — nothing is sent or stored
-    nlMsg.textContent = ok ? "Thanks! You're on the list — look out for our next email." : 'Please enter a valid email address.';
-    if (ok) { nlForm.reset(); if (!RM()) gsap.fromTo(nlMsg, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }); }
+    nlMsg.textContent = !ok ? 'Please enter a valid email address.' : sent ? "Thanks! You're on the list — look out for our next email." : IH_FAIL;
+    if (sent) { nlForm.reset(); if (!RM()) gsap.fromTo(nlMsg, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }); }
   });
   $('#nlEmail').addEventListener('input', () => { nlForm.classList.remove('err'); nlMsg.hidden = true; });
 
@@ -3816,12 +3869,12 @@ if (IH_PAGE === 'blog') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 /* =========================================================
    BLOG POST PAGE — single article
    ========================================================= */
-if (IH_PAGE === 'post') {
+IH_RUN.post = (document) => {
 /* =========================================================
    IndeedHost — Blog post page interactions (GSAP 3 + ScrollTrigger)
    Header, currency menu and footer behave exactly like the other
@@ -3870,7 +3923,7 @@ if (IH_PAGE === 'post') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -3949,17 +4002,20 @@ if (IH_PAGE === 'post') {
   }
 
   /* =========================================================
-     3 · NEWSLETTER — same messages as the homepage; nothing is sent yet
+     3 · NEWSLETTER — same messages as the homepage
      ========================================================= */
   const nlForm = $('#nlForm'), nlMsg = $('[data-nl-msg]');
-  nlForm.addEventListener('submit', (e) => {
+  nlForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#nlEmail').value.trim());
+    const email = $('#nlEmail').value.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
     nlForm.classList.toggle('err', !ok);
+    // the address is saved in the admin panel (Messages → Newsletter)
+    const sent = ok && await IHsend(nlForm, { kind: 'newsletter', contact: email });
+    if (sent === null) return;
     nlMsg.hidden = false;
-    // no email service is connected yet — nothing is sent or stored
-    nlMsg.textContent = ok ? "Thanks! You're on the list — look out for our next email." : 'Please enter a valid email address.';
-    if (ok) { nlForm.reset(); if (!RM()) gsap.fromTo(nlMsg, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }); }
+    nlMsg.textContent = !ok ? 'Please enter a valid email address.' : sent ? "Thanks! You're on the list — look out for our next email." : IH_FAIL;
+    if (sent) { nlForm.reset(); if (!RM()) gsap.fromTo(nlMsg, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }); }
   });
   $('#nlEmail').addEventListener('input', () => { nlForm.classList.remove('err'); nlMsg.hidden = true; });
 
@@ -4022,12 +4078,12 @@ if (IH_PAGE === 'post') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 /* =========================================================
    FAQ PAGE — help center: search, categories, accordion
    ========================================================= */
-if (IH_PAGE === 'faq') {
+IH_RUN.faq = (document) => {
 /* =========================================================
    IndeedHost — FAQ page interactions (GSAP 3 + ScrollTrigger)
    Header, currency menu and footer behave exactly like the other
@@ -4076,7 +4132,7 @@ if (IH_PAGE === 'faq') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -4315,12 +4371,12 @@ if (IH_PAGE === 'faq') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 /* =========================================================
    LEGAL PAGES — terms, privacy, refund, cookies
    ========================================================= */
-if (IH_PAGE === 'legal') {
+IH_RUN.legal = (document) => {
 /* =========================================================
    IndeedHost — Legal page interactions (GSAP 3 + ScrollTrigger)
    Header, currency menu and footer behave exactly like the other
@@ -4369,7 +4425,7 @@ if (IH_PAGE === 'legal') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -4544,12 +4600,12 @@ if (IH_PAGE === 'legal') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 /* =========================================================
    CUSTOMER STORIES — videos, filterable review wall
    ========================================================= */
-if (IH_PAGE === 'stories') {
+IH_RUN.stories = (document) => {
 /* =========================================================
    IndeedHost — Customer Stories interactions (GSAP 3 + ScrollTrigger)
    Header, currency menu and footer behave exactly like the other
@@ -4598,7 +4654,7 @@ if (IH_PAGE === 'stories') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -4787,12 +4843,12 @@ if (IH_PAGE === 'stories') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 /* =========================================================
    ABOUT US — story, values, team
    ========================================================= */
-if (IH_PAGE === 'about') {
+IH_RUN.about = (document) => {
 /* =========================================================
    IndeedHost — About Us interactions (GSAP 3 + ScrollTrigger)
    Header, currency menu and footer behave exactly like the other
@@ -4841,7 +4897,7 @@ if (IH_PAGE === 'about') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -4995,12 +5051,12 @@ if (IH_PAGE === 'about') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
 
 /* =========================================================
    SMALL PAGES — 404 and Thank You
    ========================================================= */
-if (IH_PAGE === 'mini') {
+IH_RUN.mini = (document) => {
 /* =========================================================
    IndeedHost — 404 and Thank You pages (GSAP 3 + ScrollTrigger)
    Header, currency menu and footer behave exactly like the other
@@ -5049,7 +5105,7 @@ if (IH_PAGE === 'mini') {
     navStuck = s;
     navHost.style.paddingTop = s ? navH + 'px' : '';   // keeps the page from jumping
     navEl.classList.toggle('is-stuck', s);
-    document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
+    if (!navEl.closest('[data-off]')) document.documentElement.style.setProperty('--hdr', s ? navEl.offsetHeight + 'px' : '0px');
   }
   measureNav();
   addEventListener('resize', measureNav);
@@ -5171,4 +5227,67 @@ if (IH_PAGE === 'mini') {
     refreshTimer = setTimeout(refreshST, 150);
   }).observe(document.body);
 })();
-}
+};
+
+/* =========================================================
+   Start, and reused sections
+   A section of another page can be shown on this one (lib/reuse.ts): <div data-reuse="hosting" data-key="faq">.
+   That page's code then runs a second time, for this section only: it gets a `document` that finds elements inside
+   the wrapper alone. The code expects its whole page, so the rest of that page is loaded into the wrapper, hidden.
+   ========================================================= */
+(() => {
+  /** A document whose searches go through `find`; clicks on elements that are not `mine` are left to the others. */
+  const partOf = (find, mine) => new Proxy(document, {
+    get(d, k) {
+      if (k === 'querySelectorAll') return (s) => find(s);
+      if (k === 'querySelector') return (s) => find(s)[0] || null;
+      if (k === 'getElementById') return (id) => find('[id="' + id + '"]')[0] || null;
+      if (k === 'addEventListener') return (type, fn, o) => d.addEventListener(type, type === 'click' ? (e) => { if (mine(e.target)) fn(e); } : fn, o);
+      const v = Reflect.get(d, k, d);
+      return typeof v === 'function' ? v.bind(d) : v;
+    },
+    set: (d, k, v) => Reflect.set(d, k, v, d),
+  });
+  const reused = [...document.querySelectorAll('[data-reuse]')];
+  if (!reused.length) { IH_RUN[IH_PAGE](document); return; }
+
+  // this page's own code: everything except the reused sections
+  const own = (s) => [...document.querySelectorAll(s)].filter((e) => !e.closest('[data-reuse]'));
+  const ownDoc = partOf(own, (t) => !t.closest || !t.closest('[data-reuse]'));
+  gsap.context(() => IH_RUN[IH_PAGE](ownDoc), { querySelectorAll: own });
+
+  const pages = {}; // the other pages' markup, loaded once each
+  const pageOf = (slug) => (pages[slug] = pages[slug] || fetch(slug === 'index' ? '/' : '/' + slug).then((r) => (r.ok ? r.text() : Promise.reject(r.status))));
+  async function start(box) {
+    const page = new DOMParser().parseFromString(await pageOf(box.dataset.reuse), 'text/html').getElementById('ih-page');
+    page.querySelectorAll('[data-reuse], script:not([type="application/json"])').forEach((e) => e.remove());
+    page.querySelectorAll('img').forEach((i) => { i.loading = 'lazy'; });
+    const key = box.dataset.key, secs = [...page.children].filter((e) => e.tagName === 'SECTION');
+    const twin = secs.find((e) => e.id === key) || secs.find((e) => e.classList[0] === key);
+    if (twin) twin.remove();
+    // small windows the section can open (chat, cart button) stay usable; the rest is hidden
+    const extras = [...page.children].filter((e) => e.matches('aside, button'));
+    const rest = document.createElement('div');
+    rest.hidden = true; rest.inert = true; rest.dataset.off = '1'; rest.style.display = 'none';
+    rest.append(...[...page.childNodes].filter((e) => !extras.includes(e)));
+    box.append(...extras, rest);
+    const find = (s) => [...box.querySelectorAll(s)];
+    gsap.context(() => IH_RUN[IH_NAME(box.classList)](partOf(find, (t) => box.contains(t))), box);
+    // same currency as in the header
+    const code = document.querySelector('[data-cur-code]');
+    if (code && code.textContent.trim() !== 'INR') pickCurrency(box, code.textContent.trim());
+    box.dataset.ready = '1';
+  }
+  const pickCurrency = (box, code) => { const o = box.querySelector('[data-cur-opt="' + code + '"]'); if (o) o.click(); };
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest && e.target.closest('[data-cur-opt]');
+    if (o && !o.closest('[data-reuse]')) reused.forEach((b) => { if (b.dataset.ready) pickCurrency(b, o.dataset.curOpt); });
+  });
+  // each one starts shortly before it scrolls into view
+  const near = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    near.unobserve(e.target);
+    start(e.target).catch((err) => console.warn('Reused section', e.target.dataset.key, err));
+  }), { rootMargin: '1200px 0px' });
+  reused.forEach((b) => near.observe(b));
+})();

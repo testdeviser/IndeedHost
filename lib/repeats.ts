@@ -40,20 +40,33 @@ const siteScript = () =>
 
 /** The page script uses this class for more than animating or looping over every one of them
  *  (it counts them, links them to something else, or picks one out)? */
+const logicOf = new Map<string, boolean>(); // the script never changes while the site runs, so each class is looked up once
 function scriptLogic(cls: string): boolean {
+  const known = logicOf.get(cls);
+  if (known !== undefined) return known;
   const rx = new RegExp(`\\.${esc(cls)}(?![\\w-])`);
   // animations, the point a scroll animation starts at, and loops over every one of them
   const harmless = /gsap\.(from|fromTo|to|set)\(|\brise\(|ScrollTrigger\.create\(\{ trigger:|\$\$\([^)]*\)\.forEach\(|toArray\([^)]*\)\.forEach\(/;
-  return siteScript().split("\n").some((line) => rx.test(line) && !harmless.test(line));
+  const found = siteScript().split("\n").some((line) => rx.test(line) && !harmless.test(line));
+  logicOf.set(cls, found);
+  return found;
 }
 
 /** The page script reads this data-attribute (data-cats → "data-cats", "[data-cats" or dataset.cats)? */
+const readsOf = new Map<string, boolean>();
 function scriptReads(attr: string): boolean {
+  const known = readsOf.get(attr);
+  if (known !== undefined) return known;
   const name = attr.slice(5);
   const camel = name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
   const js = siteScript();
-  return js.includes(attr) || new RegExp(`dataset\\.${esc(camel)}\\b`).test(js);
+  const found = js.includes(attr) || new RegExp(`dataset\\.${esc(camel)}\\b`).test(js);
+  readsOf.set(attr, found);
+  return found;
 }
+
+/** The page script works with elements of this class, so it must not be put on others. */
+export const usedByScript = (cls: string) => /^[a-z][\w-]*$/i.test(cls) && scriptLogic(cls);
 
 export type RepeatContext = {
   managed: string; // areas other editors own (blog cards, FAQ, reviews…)
@@ -168,7 +181,8 @@ export function expandRepeats(html: string, page: string, ctx: RepeatContext, op
 
   const expand = (node: AnyNode, depth: number) => {
     const buckets = new Map<string, Element[]>();
-    for (const k of elementKids(node)) {
+    // the sections themselves are not cards (lib/sections.ts), even when two are alike
+    for (const k of node === root ? [] : elementKids(node)) {
       const c = firstClass(k);
       if (!c) continue;
       const key = `${k.tagName}.${c}`;
@@ -219,8 +233,8 @@ export function getRepeats(page: string): RepeatState {
   return Object.fromEntries(rows.map((r) => [r.grp, JSON.parse(r.items) as string[]]));
 }
 
-/** Saves a page's card order: only valid groups that differ from the page file are kept. */
-export function saveRepeats(page: string, html: string, ctx: RepeatContext, state: RepeatState): string | undefined {
+/** Saves a page's card order: only valid groups that differ from the page file are kept. `extra` is saved with it (the page's sections). */
+export function saveRepeats(page: string, html: string, ctx: RepeatContext, state: RepeatState, extra: RepeatState = {}): string | undefined {
   const { used, emptied } = expandRepeats(html, page, ctx, { state });
   if (emptied.length) return "Each list needs at least one card: put one back before saving.";
   const db = getDb();
@@ -228,7 +242,7 @@ export function saveRepeats(page: string, html: string, ctx: RepeatContext, stat
   try {
     db.prepare("DELETE FROM repeats WHERE page = ?").run(page);
     const put = db.prepare("INSERT INTO repeats (page, grp, items, updated_at) VALUES (?, ?, ?, datetime('now'))");
-    for (const [gid, items] of Object.entries(used)) put.run(page, gid, JSON.stringify(items));
+    for (const [gid, items] of Object.entries({ ...used, ...extra })) put.run(page, gid, JSON.stringify(items));
     db.exec("COMMIT");
   } catch (e) {
     db.exec("ROLLBACK");

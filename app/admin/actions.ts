@@ -59,6 +59,23 @@ export async function changePassword(_prev: FormState, fd: FormData): Promise<Fo
   return { ok: "Password changed. Other devices are logged out." };
 }
 
+export async function updateProfile(_prev: FormState, fd: FormData): Promise<FormState> {
+  const me = await requireUser();
+  const email = s(fd, "email").toLowerCase().slice(0, 200), name = s(fd, "name").slice(0, 80);
+  if (!name) return { error: "Please enter your name." };
+  if (!isEmail(email)) return { error: "Please enter a valid email address." };
+  const db = getDb();
+  if (email !== me.email.toLowerCase()) {
+    // the email is what you log in with, so changing it needs the password
+    const row = db.prepare("SELECT pass FROM users WHERE id = ?").get(me.id) as { pass: string };
+    if (!verifyPassword(String(fd.get("current") ?? ""), row.pass)) return { error: "To change your email, enter your current password." };
+    if (db.prepare("SELECT 1 FROM users WHERE email = ? AND id != ?").get(email, me.id)) return { error: "There is already an admin with this email." };
+  }
+  db.prepare("UPDATE users SET name = ?, email = ? WHERE id = ?").run(name, email, me.id);
+  revalidatePath("/admin", "layout");
+  return { ok: "Saved." };
+}
+
 export async function addAdmin(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireUser();
   const email = s(fd, "email").toLowerCase(), name = s(fd, "name"), pw = String(fd.get("password") ?? "");

@@ -6,6 +6,7 @@ import { restoreListAction, saveListAction } from "@/app/admin/(panel)/lists/act
 import type { Item, ListField, ListMeta, Option } from "@/lib/lists";
 import { ImagePicker } from "./ImagePicker";
 import { Badge, btn, card, help, input, label, textarea, saveBar, SaveNotice, stickyHead } from "./ui";
+import { useUnsaved } from "./useUnsaved";
 
 type Props = { meta: ListMeta; options: Record<string, Option[]>; items: Item[]; original: Item[]; changed?: string };
 
@@ -25,12 +26,7 @@ export function ListEditor({ meta, options, items: start, original, changed }: P
   const savedIds = new Set((JSON.parse(base) as Item[]).map((it) => it._id));
   const isNew = (it: Item) => !savedIds.has(it._id);
 
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
+  useUnsaved(dirty);
   useEffect(() => {
     if (!scrollTo.current) return;
     document.getElementById(`item-${scrollTo.current}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -163,9 +159,9 @@ export function ListEditor({ meta, options, items: start, original, changed }: P
                   number++;
                   const isOpen = open.has(it._id);
                   return (
-                    <li key={it._id} id={`item-${it._id}`} className={`${card} overflow-hidden ${isNew(it) ? "outline-2 outline-solid outline-[#E0D2FB]" : ""}`}>
+                    <li key={it._id} id={`item-${it._id}`} className={`${card} overflow-hidden ${isNew(it) ? "outline-2 outline-solid outline-a-lilac-line" : ""}`}>
                       <div className="flex items-center gap-3 pl-4 pr-3 md:h-15 max-md:flex-wrap max-md:gap-y-2.5 max-md:py-3">
-                        <span className="size-8 flex-none grid place-items-center rounded-full bg-[#F4EFED] text-[13px] font-semibold text-muted">{number}</span>
+                        <span className="size-8 flex-none grid place-items-center rounded-full bg-a-chip text-[13px] font-semibold text-muted">{number}</span>
                         <button type="button" onClick={() => toggle(it._id)} aria-expanded={isOpen}
                           className="flex-1 max-md:basis-[calc(100%-44px)] min-w-0 flex items-center gap-2.5 min-h-8 md:h-full border-0 bg-transparent p-0 text-left font-[inherit] text-[15px] text-ink cursor-pointer">
                           {it.photo || it.picture ? (
@@ -180,10 +176,10 @@ export function ListEditor({ meta, options, items: start, original, changed }: P
                         </button>
                         <button type="button" className={`${btn.small} max-md:ml-11`} aria-label="Move up" disabled={k === 0} onClick={() => move(it._id, -1)}>↑</button>
                         <button type="button" className={btn.small} aria-label="Move down" disabled={k === mine.length - 1} onClick={() => move(it._id, 1)}>↓</button>
-                        <button type="button" className={`${btn.small} hover:border-[#F3C4C4]! hover:text-[#B91C1C]!`} onClick={() => remove(it)}>Remove</button>
+                        <button type="button" className={`${btn.small} hover:border-a-bad-line! hover:text-a-bad!`} onClick={() => remove(it)}>Remove</button>
                       </div>
                       {isOpen && (
-                        <div className="grid md:grid-cols-2 gap-x-5 gap-y-4 px-4 md:px-5 pt-4 pb-5 border-t border-solid border-line border-x-0 border-b-0 bg-[#FFFCFB]">
+                        <div className="grid md:grid-cols-2 gap-x-5 gap-y-4 px-4 md:px-5 pt-4 pb-5 border-t border-solid border-line border-x-0 border-b-0 bg-a-tint">
                           {fieldsFor(it).map((f) => (
                             <FieldInput key={f.key} f={f} value={it[f.key] ?? ""} options={options[f.key]} onChange={(v) => set(it._id, f.key, v)} id={`${it._id}-${f.key}`} />
                           ))}
@@ -197,7 +193,7 @@ export function ListEditor({ meta, options, items: start, original, changed }: P
                 {meta.kinds ? (
                   meta.kinds.map((kd) => <button key={kd.value} type="button" className={btn.secondary} onClick={() => add(kd.value)}>+ Add {kd.label}</button>)
                 ) : (
-                  <button type="button" className={btn.secondary} onClick={() => add(undefined, g.value || undefined)}>
+                  <button type="button" className={`${btn.secondary} max-md:h-auto max-md:min-h-11 max-md:py-2 max-md:whitespace-normal`} onClick={() => add(undefined, g.value || undefined)}>
                     + Add {meta.noun}{meta.groupBy ? ` to ${g.label}` : ""}
                   </button>
                 )}
@@ -234,7 +230,7 @@ function FieldInput({ f, value, options, onChange, id }: { f: ListField; value: 
         {options?.map((o) => (
           <button key={o.value} type="button" aria-pressed={on.has(o.value)}
             onClick={() => { const n = new Set(on); if (n.has(o.value)) n.delete(o.value); else n.add(o.value); onChange(options.filter((x) => n.has(x.value)).map((x) => x.value).join(" ")); }}
-            className={`h-9 px-3.5 rounded-full border-[1.5px] border-solid font-[inherit] text-[13.5px] font-semibold cursor-pointer ${on.has(o.value) ? "bg-lilac border-[#C9B2F7] text-[#5B21B6]" : "bg-white border-line text-muted hover:border-magenta"}`}>
+            className={`h-9 px-3.5 rounded-full border-[1.5px] border-solid font-[inherit] text-[13.5px] font-semibold cursor-pointer ${on.has(o.value) ? "bg-lilac border-a-lilac-edge text-a-brand-deep" : "bg-a-surface border-line text-muted hover:border-magenta"}`}>
             {on.has(o.value) ? "✓ " : ""}{o.label}
           </button>
         ))}
@@ -245,7 +241,7 @@ function FieldInput({ f, value, options, onChange, id }: { f: ListField; value: 
       <div id={id} className="flex gap-1">
         {[1, 2, 3, 4, 5].map((n) => (
           <button key={n} type="button" aria-label={`${n} stars`} onClick={() => onChange(String(n))}
-            className={`size-9 border-0 bg-transparent p-0 text-[24px] cursor-pointer ${n <= +(value || 5) ? "text-[#F5A524]" : "text-[#E5D9D4]"}`}>★</button>
+            className={`size-9 border-0 bg-transparent p-0 text-[24px] cursor-pointer ${n <= +(value || 5) ? "text-[#F5A524]" : "text-a-edge-soft"}`}>★</button>
         ))}
       </div>
     );
@@ -255,7 +251,7 @@ function FieldInput({ f, value, options, onChange, id }: { f: ListField; value: 
         {options?.map((o) => (
           <button key={o.value} type="button" aria-label={o.label} aria-pressed={value === o.value} onClick={() => onChange(o.value)}
             style={{ background: o.value }}
-            className={`size-9 rounded-full cursor-pointer border-[3px] border-solid ${value === o.value ? "border-violet" : "border-white shadow-[0_0_0_1px_#E5D9D4]"}`} />
+            className={`size-9 rounded-full cursor-pointer border-[3px] border-solid ${value === o.value ? "border-violet" : "border-a-surface shadow-[0_0_0_1px_var(--color-a-edge-soft)]"}`} />
         ))}
       </div>
     );

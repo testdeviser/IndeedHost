@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { savePricesAction } from "@/app/admin/(panel)/prices/actions";
 import type { PriceGroup } from "@/lib/prices";
 import { Badge, btn, card, saveBar, SaveNotice, stickyHead } from "./ui";
+import { useUnsaved } from "./useUnsaved";
 
 type Field = { id: string; label: string; unit: string; value: number; original: number };
 type Group = Omit<PriceGroup, "items"> & { items: { key: string; name: string; about?: string; fields: Field[] }[] };
@@ -21,12 +22,7 @@ export function PriceEditor({ groups }: { groups: Group[] }) {
   const [tab, setTab] = useState(groups[0].id);
   const dirty = Object.keys(values).filter((k) => values[k] !== base[k]);
 
-  useEffect(() => {
-    if (!dirty.length) return;
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty.length]);
+  useUnsaved(dirty.length > 0);
 
   function save() {
     setMsg(undefined);
@@ -59,7 +55,7 @@ export function PriceEditor({ groups }: { groups: Group[] }) {
             const c = g.items.flatMap((it) => it.fields.map((f) => `${it.key}.${f.id}`)).filter((k) => values[k] !== base[k]).length;
             return (
               <button key={g.id} type="button" onClick={() => setTab(g.id)}
-                className={`h-9.5 px-4 rounded-full border-[1.5px] border-solid font-[inherit] text-[14px] font-semibold cursor-pointer inline-flex items-center gap-2 ${tab === g.id ? "bg-grad border-transparent text-white" : "bg-white border-line text-ink hover:border-magenta"}`}>
+                className={`h-9.5 px-4 rounded-full border-[1.5px] border-solid font-[inherit] text-[14px] font-semibold cursor-pointer inline-flex items-center gap-2 ${tab === g.id ? "bg-grad bg-origin-border border-transparent text-white" : "bg-a-surface border-line text-ink hover:border-magenta"}`}>
                 {g.title}
                 {c > 0 && <span className={`text-[11.5px] px-1.5 rounded-full ${tab === g.id ? "bg-white/25" : "bg-lilac text-violet"}`}>{c}</span>}
               </button>
@@ -69,7 +65,7 @@ export function PriceEditor({ groups }: { groups: Group[] }) {
       </div>
 
       <section className={`${card} overflow-hidden`}>
-        <p className="m-0 px-5 md:px-6 py-4 text-[13.5px] leading-[1.55] text-muted bg-[#FCF8F6] border-b border-solid border-line border-x-0 border-t-0">{group.note}</p>
+        <p className="m-0 px-5 md:px-6 py-4 text-[13.5px] leading-[1.55] text-muted bg-a-soft border-b border-solid border-line border-x-0 border-t-0">{group.note}</p>
         {/* a table; on phones each product is a block with its prices under its name */}
         <div className="md:grid md:[grid-template-columns:var(--cols)]" style={{ "--cols": `minmax(160px,1fr) repeat(${group.items[0].fields.length}, minmax(118px,170px)) 130px` } as React.CSSProperties}>
           <div className="hidden md:contents text-[12px] font-semibold uppercase tracking-[0.05em] text-muted">
@@ -96,7 +92,7 @@ export function PriceEditor({ groups }: { groups: Group[] }) {
                   return (
                     <div key={f.id} className="md:px-3 md:py-3.5 border-0 md:border-t border-solid border-line">
                       <span className="md:hidden block mb-1.5 text-[12.5px] font-semibold text-muted">{f.label}</span>
-                      <label className={`flex items-center h-10 rounded-[10px] border-[1.5px] border-solid bg-white focus-within:border-violet ${bad ? "border-[#E58A8A]" : values[k] !== base[k] ? "border-violet" : "border-line"}`}>
+                      <label className={`flex items-center h-10 rounded-[10px] border-[1.5px] border-solid bg-a-surface focus-within:border-violet ${bad ? "border-a-bad-edge" : values[k] !== base[k] ? "border-violet" : "border-line"}`}>
                         <span className="pl-3 text-muted">₹</span>
                         <input aria-label={`${it.name} ${f.label}`} inputMode="numeric" value={values[k]} onChange={(e) => setValues((s) => ({ ...s, [k]: e.target.value.replace(/[^\d]/g, "") }))}
                           className="w-full min-w-0 h-full border-0 bg-transparent px-1.5 font-[inherit] text-[16px] md:text-[15px] font-semibold text-ink outline-none" />

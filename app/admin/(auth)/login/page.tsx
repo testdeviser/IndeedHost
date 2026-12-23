@@ -16,7 +16,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
   const canSetup = firstRun && setupAllowed(setupKey);
 
   return (
-    <main className="min-h-screen grid place-items-center px-5 md:px-6 py-12 md:py-16 bg-[radial-gradient(900px_500px_at_15%_0%,#FFE7DA,transparent),radial-gradient(800px_500px_at_100%_100%,#EFE4FF,transparent)]">
+    <main className="min-h-screen grid place-items-center px-5 md:px-6 py-12 md:py-16 bg-[radial-gradient(900px_500px_at_15%_0%,var(--color-a-glow-1),transparent),radial-gradient(800px_500px_at_100%_100%,var(--color-a-glow-2),transparent)]">
       <div className="w-full max-w-[440px]">
         <div className="flex justify-center mb-8"><Logo href="/" /></div>
         <div className={`${card} p-6 md:p-9`}>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { addAdmin, changePassword } from "@/app/admin/actions";
+import { addAdmin, changePassword, updateProfile } from "@/app/admin/actions";
 import { ActionForm } from "@/components/admin/Forms";
 import { RemoveAdmin } from "@/components/admin/RemoveAdmin";
 import { card, PageHead } from "@/components/admin/ui";
@@ -13,8 +13,22 @@ export default async function AccountPage() {
   const admins = getDb().prepare("SELECT id, name, email, created_at FROM users ORDER BY id").all() as { id: number; name: string; email: string; created_at: string }[];
   return (
     <>
-      <PageHead title="Account" sub="Your password, and who else can edit the website." />
+      <PageHead title="Account" sub="Your name, email and password, and who else can edit the website." />
       <div className="grid md:grid-cols-2 gap-5 items-start">
+        <div className="grid gap-5 min-w-0">
+        <section className={`${card} p-5 md:p-7 min-w-0`}>
+          <h2 className="m-0 mb-5 font-display text-[19px] font-bold">Your Details</h2>
+          <ActionForm
+            action={updateProfile}
+            submit="Save Details"
+            resetOnOk={false}
+            fields={[
+              { name: "name", label: "Your Name", autoComplete: "name", defaultValue: me.name },
+              { name: "email", label: "Email", type: "email", autoComplete: "email", defaultValue: me.email, help: "You log in with this email." },
+              { name: "current", label: "Current Password", type: "password", autoComplete: "current-password", required: false, help: "Only needed when you change your email." },
+            ]}
+          />
+        </section>
         <section className={`${card} p-5 md:p-7 min-w-0`}>
           <h2 className="m-0 mb-5 font-display text-[19px] font-bold">Change Your Password</h2>
           <ActionForm
@@ -27,6 +41,7 @@ export default async function AccountPage() {
             ]}
           />
         </section>
+        </div>
         <div className="grid gap-5 min-w-0">
           <section className={`${card} p-5 md:p-7 min-w-0`}>
             <h2 className="m-0 mb-4 font-display text-[19px] font-bold">Admins</h2>

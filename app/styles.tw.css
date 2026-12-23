@@ -18,6 +18,7 @@
 @import "./tw-legacy.css" layer(legacy);
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./responsive.css" layer(responsive);
+@import "./admin-theme.css"; /* the admin panel's light and dark colors */
 
 /* Tailwind reads class names from these files */
 @source "../components";

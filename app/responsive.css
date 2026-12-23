@@ -17,6 +17,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .menu-only, .nav-burger { display: none; }
 
 /* ------------------------------------------------ small laptops */
+/* a section removed in the admin (lib/sections.ts) */
+#ih-page > [data-off] { display: none; }
+
 /* Help Center: the space between categories belongs only between two that are both showing ("All Questions"),
    so picking one category never leaves an empty gap above it */
 .nf-group { margin-top: 0; }

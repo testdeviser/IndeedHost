@@ -1,8 +1,15 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
+import { getSettings } from "@/lib/settings";
 import "./styles.tw.css";
 
 /* Real device width: the smaller layouts are in app/responsive.css (site) and in the admin's own classes. */
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+
+/** The icon in the browser tab: the one from Site Settings, or the IndeedHost lightning. */
+export function generateMetadata(): Metadata {
+  const icon = getSettings().icon || "/icon.svg";
+  return { icons: { icon, ...(icon.endsWith(".svg") ? {} : { apple: icon }) } };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { deletePostAction, previewMarkdown, savePostAction } from "@/app/admin/(panel)/blog/actions";
 import type { Post } from "@/lib/blog";
 import { ImagePicker } from "./ImagePicker";
 import { btn, card, help, input, label, textarea, saveBar, SaveNotice, stickyHead } from "./ui";
+import { useUnsaved } from "./useUnsaved";
 
 const slugify = (s: string) =>
   s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
@@ -44,12 +45,7 @@ export function PostEditor({
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const dirty = JSON.stringify(f) !== JSON.stringify(saved);
 
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
+  useUnsaved(dirty);
 
   const set = <K extends keyof Post>(k: K, v: Post[K]) =>
     setF((s) => ({ ...s, [k]: v, ...(k === "title" && !slugTouched ? { slug: slugify(String(v)) } : {}) }));
@@ -123,16 +119,16 @@ export function PostEditor({
         <SaveNotice msg={msg} />
       </div>
 
-      <div className="grid xl:grid-cols-[minmax(0,1fr)_340px] gap-5 xl:gap-6 items-start">
-        <div className="grid gap-5 min-w-0">
-          <section className={`${card} p-5 md:p-7 grid gap-5`}>
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] gap-5 xl:gap-6 items-start">
+        <div className="grid grid-cols-1 gap-5 min-w-0">
+          <section className={`${card} p-5 md:p-7 grid grid-cols-1 gap-5`}>
             <div>
               <label htmlFor="p-title" className={label}>Title</label>
               <input id="p-title" className={`${input} h-13 text-[19px] font-semibold`} value={f.title} onChange={(e) => set("title", e.target.value)} placeholder="What Makes a Website Load Fast?" />
             </div>
             <div>
               <label htmlFor="p-slug" className={label}>Web Address</label>
-              <div className="flex items-center rounded-[10px] border-[1.5px] border-solid border-line bg-[#FCF8F6] focus-within:border-violet">
+              <div className="flex items-center rounded-[10px] border-[1.5px] border-solid border-line bg-a-soft focus-within:border-violet">
                 <span className="pl-3.5 text-[14px] text-muted whitespace-nowrap">/blog/</span>
                 <input id="p-slug" className="flex-1 min-w-0 h-11 border-0 bg-transparent px-1 font-[inherit] text-[15px] outline-none" value={f.slug}
                   onChange={(e) => { setSlugTouched(true); set("slug", slugify(e.target.value)); }} />
@@ -147,8 +143,8 @@ export function PostEditor({
           </section>
 
           <section className={`${card} overflow-hidden`}>
-            <div className="flex flex-col items-start gap-2 px-4 py-3 bg-[#FCF8F6] border-b border-solid border-line border-x-0 border-t-0">
-              <div className="flex gap-1 p-1 rounded-[11px] bg-white border border-solid border-line">
+            <div className="flex flex-col items-start gap-2 px-4 py-3 bg-a-soft border-b border-solid border-line border-x-0 border-t-0">
+              <div className="flex gap-1 p-1 rounded-[11px] bg-a-surface border border-solid border-line">
                 {(["write", "preview"] as const).map((t) => (
                   <button key={t} type="button" onClick={() => (t === "preview" ? showPreview() : setTab("write"))}
                     className={`h-8 px-3.5 rounded-[8px] border-0 font-[inherit] text-[13.5px] font-semibold cursor-pointer ${tab === t ? "bg-grad text-white" : "bg-transparent text-muted hover:text-ink"}`}>
@@ -160,7 +156,7 @@ export function PostEditor({
                 <div className="flex flex-wrap gap-1 -ml-1">
                   {TOOLS.map((t) => (
                     <button key={t.label} type="button" title={t.title} onClick={() => tool(t)}
-                      className="h-8 px-2.5 rounded-[8px] border-0 bg-transparent font-[inherit] text-[13px] font-semibold text-muted cursor-pointer hover:bg-white hover:text-violet">
+                      className="h-8 px-2.5 rounded-[8px] border-0 bg-transparent font-[inherit] text-[13px] font-semibold text-muted cursor-pointer hover:bg-a-surface hover:text-violet">
                       {t.label}
                     </button>
                   ))}
@@ -169,20 +165,20 @@ export function PostEditor({
             </div>
             {tab === "write" ? (
               <textarea ref={bodyRef} value={f.body} onChange={(e) => set("body", e.target.value)} spellCheck
-                className="block w-full min-h-[560px] border-0 p-5 md:p-7 font-mono text-[14px] leading-[1.75] text-ink outline-none resize-y bg-white" />
+                className="block w-full min-h-[560px] border-0 p-5 md:p-7 font-mono text-[14px] leading-[1.75] text-ink outline-none resize-y bg-a-surface" />
             ) : (
-              <div className="p-5 md:p-10 bg-white">
+              <div className="adm-light p-5 md:p-10 bg-a-surface">
                 <article className={articleClass} dangerouslySetInnerHTML={{ __html: preview }} />
               </div>
             )}
-            <p className="m-0 px-5 md:px-7 py-4 [overflow-wrap:anywhere] text-[12.5px] leading-[1.6] text-muted bg-[#FCF8F6] border-t border-solid border-line border-x-0 border-b-0">
+            <p className="m-0 px-5 md:px-7 py-4 [overflow-wrap:anywhere] text-[12.5px] leading-[1.6] text-muted bg-a-soft border-t border-solid border-line border-x-0 border-b-0">
               <b className="text-ink">How to write:</b> <code>## Heading</code> · <code>**bold**</code> · <code>[link](https://…)</code> · <code>- list</code> ·{" "}
               <code>&gt; highlighted line</code> · <code>![description](image address &quot;caption&quot;)</code> · a blank line starts a new paragraph. Upload images in Media, then copy their address.
             </p>
           </section>
         </div>
 
-        <aside className="grid md:max-xl:grid-cols-2 items-start gap-5 min-w-0 xl:sticky top-[150px]">
+        <aside className="grid grid-cols-1 md:max-xl:grid-cols-2 items-start gap-5 min-w-0 xl:sticky top-[150px]">
           <section className={`${card} p-6 grid gap-4.5`}>
             <div>
               <label htmlFor="p-cat" className={label}>Category</label>

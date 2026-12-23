@@ -30,7 +30,7 @@ const NAV = [
 export function Sidebar() {
   const path = usePathname();
   return (
-    <nav className="grid sm:max-lg:grid-cols-2 gap-1">
+    <nav className="grid gap-1">
       {NAV.map((n) => {
         const on = n.href === "/admin" ? path === "/admin" : path.startsWith(n.href);
         return (
@@ -38,14 +38,15 @@ export function Sidebar() {
             key={n.href}
             href={n.href}
             aria-current={on ? "page" : undefined}
-            className={`flex items-center gap-3 h-11 px-3.5 rounded-[12px] font-semibold text-[14.5px] transition-colors ${
-              on ? "bg-white text-ink shadow-[0_6px_18px_rgba(80,40,90,.08)]" : "text-muted hover:text-ink hover:bg-white/60"
+            title={n.label}
+            className={`flex items-center gap-3 h-11 px-3.5 closed:px-[var(--rail-icon)] whitespace-nowrap overflow-hidden rounded-[12px] font-semibold text-[14.5px] transition-[padding,color,background-color] duration-300 ease-in-out motion-reduce:transition-none ${
+              on ? "bg-a-nav text-ink shadow-[0_6px_18px_rgba(80,40,90,.08)]" : "text-muted hover:text-ink hover:bg-a-surface/60"
             }`}
           >
             <svg viewBox="0 0 24 24" className={`size-5 flex-none fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round] ${on ? "text-violet" : ""}`} aria-hidden="true">
               <path d={ICONS[n.icon]} />
             </svg>
-            {n.label}
+            <span className="side-label">{n.label}</span>
           </Link>
         );
       })}

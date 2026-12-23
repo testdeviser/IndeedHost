@@ -22,7 +22,7 @@ export default async function ListsPage() {
               <Link
                 key={l.id}
                 href={`/admin/lists/${l.id}`}
-                className={`flex items-center max-md:flex-wrap gap-x-4 gap-y-2 px-5 md:px-6 min-h-17 py-3 md:py-2 hover:bg-[#FCF8F6] ${i ? "border-t border-solid border-line border-x-0 border-b-0" : ""}`}
+                className={`flex items-center max-md:flex-wrap gap-x-4 gap-y-2 px-5 md:px-6 min-h-17 py-3 md:py-2 hover:bg-a-soft ${i ? "border-t border-solid border-line border-x-0 border-b-0" : ""}`}
               >
                 <span className="flex-1 min-w-0 max-md:basis-full">
                   <b className="block truncate font-semibold">{l.title}</b>

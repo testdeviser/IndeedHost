@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { restoreDocAction, saveDocAction } from "@/app/admin/(panel)/pages/doc-actions";
 import { RichText } from "./RichText";
 import { btn, card, help, input, label, textarea, saveBar, SaveNotice, stickyHead } from "./ui";
+import { useUnsaved } from "./useUnsaved";
 
 type Doc = { title: string; intro: string; date: string; body: string };
 type Seo = { title: string; description: string; defaultTitle: string; defaultDescription: string };
@@ -29,6 +30,7 @@ export function DocEditor({ page, route, initial, seo }: { page: string; route: 
   const textDirty = f.title !== base.title || f.intro !== base.intro || f.body !== base.body;
   const seoDirty = seoValues.title !== seoBase.title || seoValues.description !== seoBase.description;
   const dirty = textDirty || f.date !== base.date || seoDirty;
+  useUnsaved(dirty);
 
   function apply(r: { ok?: string; error?: string; doc?: Doc & { changed: boolean } }, seoNow = seoValues) {
     setMsg(r);

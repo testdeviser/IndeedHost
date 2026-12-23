@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useId } from "react";
 import type { FormState } from "@/app/admin/actions";
 import { btn, help, input, label, Notice } from "./ui";
 
@@ -17,6 +17,7 @@ export function ActionForm({
   resetOnOk?: boolean;
 }) {
   const [state, run, pending] = useActionState(action, undefined);
+  const uid = useId();
   return (
     // submitted by hand (not <form action>), so React doesn't empty the fields when the action answers with an error
     <form
@@ -31,8 +32,8 @@ export function ActionForm({
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       {fields.map((f) => (
         <div key={f.name}>
-          <label htmlFor={`f-${f.name}`} className={label}>{f.label}</label>
-          <input id={`f-${f.name}`} name={f.name} type={f.type || "text"} autoComplete={f.autoComplete} required={f.required ?? true} defaultValue={f.defaultValue} className={input} />
+          <label htmlFor={`${uid}-${f.name}`} className={label}>{f.label}</label>
+          <input id={`${uid}-${f.name}`} name={f.name} type={f.type || "text"} autoComplete={f.autoComplete} required={f.required ?? true} defaultValue={f.defaultValue} className={input} />
           {f.help && <p className={help}>{f.help}</p>}
         </div>
       ))}

@@ -2,6 +2,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { getDb, UPLOAD_DIR } from "./db";
+import { listOverview } from "./lists";
+import { adminName, getPage } from "./pages";
 
 /* Images uploaded in the admin panel: saved in data/uploads under a random name, listed in the media table,
    and served at /media/<file> (app/media/[file]/route.ts). Files added while the site runs can't go in public/:
@@ -46,12 +48,21 @@ export function deleteMedia(id: number) {
   if (FILE_RX.test(row.file)) fs.rmSync(path.join(UPLOAD_DIR, row.file), { force: true });
 }
 
-/** Where an image is still used (page text changes, posts), so it isn't deleted by mistake. */
+const listName = (id: string) => listOverview().find((l) => l.id === id)?.title ?? id;
+
+/** Where an image is still used (pages, header, lists, settings, posts), so it isn't deleted by mistake. */
 export function mediaUsage(url: string): string[] {
   const db = getDb();
-  const pages = (db.prepare("SELECT DISTINCT page FROM texts WHERE value = ?").all(url) as { page: string }[]).map((r) => `Page: ${r.page}`);
-  const posts = (
-    db.prepare("SELECT title FROM posts WHERE cover = ? OR author_photo = ? OR instr(body, ?) > 0").all(url, url, url) as { title: string }[]
-  ).map((r) => `Post: ${r.title}`);
-  return [...pages, ...posts];
+  const pageName = (slug: string) => {
+    const p = getPage(slug);
+    return p ? adminName(p) : slug;
+  };
+  const rows = <T>(sql: string, n = 1) => db.prepare(sql).all(...Array<string>(n).fill(url)) as T[];
+  return [
+    ...rows<{ page: string }>("SELECT DISTINCT page FROM texts WHERE instr(value, ?) > 0").map((r) => `Page: ${pageName(r.page)}`),
+    ...rows<{ part: string }>("SELECT part FROM site_parts WHERE instr(data, ?) > 0").map((r) => (r.part === "header" ? "Logo in the Header" : "Footer")),
+    ...rows<{ id: string }>("SELECT id FROM lists WHERE instr(items, ?) > 0").map((r) => `List: ${listName(r.id)}`),
+    ...rows<{ key: string }>("SELECT key FROM settings WHERE instr(value, ?) > 0").map(() => "Browser Tab Icon"),
+    ...rows<{ title: string }>("SELECT title FROM posts WHERE cover = ? OR author_photo = ? OR instr(body, ?) > 0", 3).map((r) => `Post: ${r.title}`),
+  ];
 }
