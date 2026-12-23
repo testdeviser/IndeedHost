@@ -4,8 +4,8 @@ import catalogFile from "@/content/prices.json";
 import priceMap from "@/content/price-map.json";
 import { getDb } from "./db";
 
-/* Plans & prices: one catalog (content/prices.json, with the starting prices) that the admin panel changes
-   (saved in the prices table). content/price-map.json ties every price on the pages to it (made by
+/* Plans & prices: one catalog, content/prices.json: change a price there. The admin panel has no price screen, because
+   prices will come from WHMCS; a price saved in the prices table still goes before the file. content/price-map.json ties every price on the pages to it (made by
    scripts/admin/make-price-map.mjs); applyPrices() writes the catalog into a page when it is rendered.
    All prices are in rupees; the page script still converts them when a visitor picks another currency. */
 
@@ -29,55 +29,6 @@ function saved(): Record<string, number> {
 /** The current price of every key. */
 export function getPrices(): Record<string, number> {
   return { ...DEFAULTS, ...saved() };
-}
-
-/** The catalog with current values, for the admin screen. */
-export function getCatalog(): { groups: (PriceGroup & { items: (PriceItem & { fields: (PriceField & { original: number })[] })[] })[] } {
-  const now = getPrices();
-  return {
-    groups: CATALOG.groups.map((g) => ({
-      ...g,
-      items: g.items.map((it) => ({ ...it, fields: it.fields.map((f) => ({ ...f, original: f.value, value: now[`${it.key}.${f.id}`] })) })),
-    })),
-  };
-}
-
-/** Saves the catalog; values equal to the starting price are removed. Returns problems to fix, if any. */
-export function savePrices(values: Record<string, unknown>): string[] {
-  const errors: string[] = [];
-  const clean: Record<string, number> = {};
-  for (const [k, raw] of Object.entries(values)) {
-    if (!(k in DEFAULTS)) continue;
-    const v = Number(String(raw).replace(/[₹,\s]/g, ""));
-    if (!Number.isInteger(v) || v < 0 || v > 10_000_000) errors.push(`${label(k)}: use a whole number of rupees.`);
-    else clean[k] = v;
-  }
-  // yearly (paid ahead) should not cost more than monthly
-  for (const g of CATALOG.groups) for (const it of g.items) {
-    const mo = clean[`${it.key}.mo`], yr = clean[`${it.key}.yr`];
-    if (mo !== undefined && yr !== undefined && yr > mo) errors.push(`${it.name}: the yearly price per month is higher than the monthly price.`);
-  }
-  if (errors.length) return errors;
-  const db = getDb();
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    const del = db.prepare("DELETE FROM prices WHERE key = ?");
-    const put = db.prepare("INSERT INTO prices (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value");
-    for (const [k, v] of Object.entries(clean)) {
-      if (v === DEFAULTS[k]) del.run(k);
-      else put.run(k, v);
-    }
-    db.exec("COMMIT");
-  } catch (e) {
-    db.exec("ROLLBACK");
-    throw e;
-  }
-  return [];
-}
-
-function label(key: string): string {
-  for (const g of CATALOG.groups) for (const it of g.items) for (const f of it.fields) if (`${it.key}.${f.id}` === key) return `${it.name} ${f.label}`;
-  return key;
 }
 
 /* ---------------------------------------------------------------- formulas, as in make-price-map.mjs */

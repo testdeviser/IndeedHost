@@ -47,8 +47,8 @@ export type Field = {
   label: string; // "Heading", "Button", "Image" …
   part?: string; // "part 2 of 3" when an element's own text is split by inner elements
   context: string; // the element's whole text, to show where this piece sits
-  locked: boolean; // shown, not editable: set by Plans & Prices, or by the page script
-  lockedBy?: "prices" | "script";
+  locked: boolean; // shown, not editable: set by the page script
+  lockedBy?: "script";
   path?: Step[]; // the cards (and lines inside cards) this field sits in, outermost first
   own?: Own; // on the first field of a text that can be removed (or have a new text added below it)
 };
@@ -205,13 +205,13 @@ export function pageFields(page: string, state?: RepeatState): FieldGroup[] {
       : undefined;
     const id = $(el).attr("data-e")!;
     const priced = !!(priceMap as Record<string, Record<string, string>>)[page]?.[id];
-    // prices come from one place (Plans & Prices) or are worked out by the page script: not shown here at all
+    // prices come from one place (content/prices.json) or are worked out by the page script: not shown here at all
     if (priced || el.attribs["data-price"] !== undefined) return;
     const scripted = $(el).add($(el).parents()).toArray().some((x) => Object.keys((x as Element).attribs || {}).some((a) => SCRIPT_ATTR.test(a)));
     // texts the page script changes while it runs (demos, counters, timers) and copies hidden from visitors: not page text
     if (scripted || $(el).closest('[aria-hidden="true"]').length) return;
-    const locked = priced || scripted;
-    const lockedBy = priced ? ("prices" as const) : scripted ? ("script" as const) : undefined;
+    const locked = scripted;
+    const lockedBy = scripted ? ("script" as const) : undefined;
     const context = tidy($(el).text()).slice(0, 220);
     const cards: Element[] = []; // outermost first
     for (let a: AnyNode | null = el; a && a !== root; a = a.parent) if ((a as Element).attribs?.["data-rg"]) cards.unshift(a as Element);

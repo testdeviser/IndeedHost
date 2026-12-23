@@ -104,7 +104,7 @@ export function PageEditor({
           <label htmlFor={id} className={`${label} flex flex-wrap items-center gap-2`}>
             {f.label}
             {f.part && <span className="font-normal text-muted text-[12px]">({f.part})</span>}
-            {f.locked && <Badge tone={f.lockedBy === "prices" ? "violet" : "amber"}>{f.lockedBy === "prices" ? "From Plans & Prices" : "Set by Page Script"}</Badge>}
+            {f.locked && <Badge tone="amber">Set by Page Script</Badge>}
             {f.own?.item.includes("~") && <Badge tone="violet">Added</Badge>}
           </label>
           {f.own && !q && (
@@ -125,7 +125,6 @@ export function PageEditor({
           <input id={id} value={v} disabled={f.locked} onChange={(e) => set(f.key, e.target.value)} className={`${input} disabled:bg-a-dim disabled:text-muted`} />
         )}
         {f.part && f.context && f.context !== f.value && <p className={help}>Part of: “{f.context}”</p>}
-        {f.locked && f.lockedBy === "prices" && <p className={help}>Change this price in <a href="/admin/prices" className="font-semibold text-violet">Plans &amp; Prices</a>: it updates everywhere.</p>}
         {f.locked && f.lockedBy === "script" && <p className={help}>The website&apos;s script changes this while the page runs (counters, demos), so it can&apos;t be edited here.</p>}
         {f.kind === "class" && <p className={help}>Added to the section next to the classes of its design. Separate several with a space.</p>}
         {f.kind === "text" && !v.trim() && <p className="mt-1.5 mb-0 text-[12.5px] text-a-bad">Empty text is not saved: the original stays.{f.own ? " To take it off the page, use Remove." : ""}</p>}

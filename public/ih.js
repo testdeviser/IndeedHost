@@ -31,7 +31,7 @@
    page-pricing / page-domains / page-support / page-contact / page-blog / page-post / page-faq / page-legal / page-stories / page-about / page-mini,
    page-hosting alone = Hosting, no class = Homepage.
    ========================================================= */
-/* Sends a website form to the admin panel (Messages; app/api/message). The answer is true only when it was saved.
+/* Saves a website form in the database (app/api/message). The answer is true only when it was saved.
    While it is on its way, pressing the button again does nothing (the answer is null). */
 const IHsend = async (form, data) => {
   if (form.dataset.busy === '1') return null;
@@ -4735,15 +4735,22 @@ IH_RUN.stories = (document) => {
     if (!animate || RM()) gsap.set(ind, v);
     else gsap.to(ind, { ...v, duration: 0.45, ease: 'power3.inOut', overwrite: true, autoRound: false });
   }
-  // masonry in reading order: the shown cards are dealt left to right into three columns
-  const cols = $$('.cs-col');
+  // masonry in reading order: the shown cards are dealt left to right into three columns (two on tablets)
+  const allCols = $$('.cs-col'), twoCols = matchMedia('(min-width: 768px) and (max-width: 1023px)');
+  twoCols.addEventListener('change', () => render());
   function render() {
+    const cols = twoCols.matches ? allCols.slice(0, 2) : allCols;
+    allCols.forEach((c, i) => { c.hidden = i >= cols.length; });
+    if (twoCols.matches) grid.append(...cards);
     let n = 0;
     cards.forEach((c) => {
       const show = cat === 'all' || c.dataset.cats.split(' ').includes(cat);
       c.hidden = !show;
       c.style.order = n; // phones show one row: same order as the list, not column by column
-      if (show) cols[n++ % cols.length].appendChild(c); else grid.appendChild(c);
+      if (!show) { grid.appendChild(c); return; }
+      // two columns: the next card goes under the shorter one, so both end at about the same height
+      const next = twoCols.matches ? cols.reduce((a, x) => (x.offsetHeight < a.offsetHeight ? x : a)) : cols[n % cols.length];
+      next.appendChild(c); n++;
     });
     status.innerHTML = `Showing <b>${n}</b> ${n === 1 ? 'story' : 'stories'}${label(cat)}`;
   }

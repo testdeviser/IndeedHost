@@ -10,7 +10,6 @@ const ICONS: Record<string, string> = {
   settings: "M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z",
   media: "M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15 9.5a1.5 1.5 0 100-.01",
   account: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",
-  prices: "M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01",
   lists: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
   layout: "M4 5h16v4H4zM4 15h16v4H4zM8 11v2M16 11v2",
 };
@@ -19,7 +18,6 @@ const NAV = [
   { href: "/admin", label: "Dashboard", icon: "dash" },
   { href: "/admin/pages", label: "Pages", icon: "pages" },
   { href: "/admin/header-footer", label: "Header & Footer", icon: "layout" },
-  { href: "/admin/prices", label: "Plans & Prices", icon: "prices" },
   { href: "/admin/lists", label: "FAQ, Reviews & Team", icon: "lists" },
   { href: "/admin/blog", label: "Blog", icon: "blog" },
   { href: "/admin/media", label: "Media", icon: "media" },

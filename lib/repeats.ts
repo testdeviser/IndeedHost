@@ -70,7 +70,7 @@ export const usedByScript = (cls: string) => /^[a-z][\w-]*$/i.test(cls) && scrip
 
 export type RepeatContext = {
   managed: string; // areas other editors own (blog cards, FAQ, reviews…)
-  locked: (id: string) => boolean; // a text set by Plans & Prices
+  locked: (id: string) => boolean; // a price (lib/prices.ts)
   scriptAttr: RegExp; // attributes the page script works on
 };
 
