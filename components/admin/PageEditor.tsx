@@ -83,8 +83,9 @@ export function PageEditor({
   }
   const set = (key: string, v: string) => setValues((s) => ({ ...s, [key]: v }));
 
-  /** One field: its name above, the box below, then notes and undo buttons. */
-  const fieldRow = (f: Field) => {
+  /** One field: its name above, the box below, then notes and undo buttons.
+   *  `inLine`: the only field of a line that has its own Remove button, so it does not show a second one. */
+  const fieldRow = (f: Field, inLine = false) => {
     if (f.own?.removed)
       return (
         <div key={f.key} className="flex items-center gap-3 rounded-[12px] border border-dashed border-line px-4 py-3">
@@ -107,10 +108,10 @@ export function PageEditor({
             {f.locked && <Badge tone="amber">Set by Page Script</Badge>}
             {f.own?.item.includes("~") && <Badge tone="violet">Added</Badge>}
           </label>
-          {f.own && !q && (
+          {f.own && !q && (f.own.canAdd || !inLine) && (
             <span className="flex gap-1.5 mb-1.5 flex-none">
               {f.own.canAdd && <button type="button" className={btn.small} disabled={busy} onClick={() => texts.addBelow(f.own!)}>+ Add Below</button>}
-              <button type="button" className={btn.small} disabled={busy} onClick={() => texts.remove(f.own!, f)}>Remove</button>
+              {!inLine && <button type="button" className={btn.small} disabled={busy} onClick={() => texts.remove(f.own!, f)}>Remove</button>}
             </span>
           )}
         </div>
@@ -264,13 +265,13 @@ export function PageEditor({
   );
 
   /** Small buttons on a card or line. */
-  const controls = (s: Step, noun: string) =>
+  const controls = (s: Step, noun: string, remove = true) =>
     s.editable && !q ? (
       <span className="flex flex-wrap gap-1.5 sm:flex-none">
         <button type="button" className={btn.small} disabled={busy || s.pos === 0} aria-label={`Move ${noun} up`} onClick={() => ops.move(s, -1)}>↑</button>
         <button type="button" className={btn.small} disabled={busy || s.pos === s.of - 1} aria-label={`Move ${noun} down`} onClick={() => ops.move(s, 1)}>↓</button>
         <button type="button" className={btn.small} disabled={busy || s.of >= 40} onClick={() => ops.duplicate(s)}>Duplicate</button>
-        <button type="button" className={btn.small} disabled={busy || s.of === 1} onClick={() => ops.remove(s, noun)}>Remove</button>
+        {remove && <button type="button" className={btn.small} disabled={busy || s.of === 1} onClick={() => ops.remove(s, noun)}>Remove</button>}
       </span>
     ) : null;
 
@@ -291,8 +292,10 @@ export function PageEditor({
       <div className="grid grid-cols-1 gap-4">
         {runs.map((r, i) => {
           const s = r.step;
-          if (!s) return <div key={i} className="grid grid-cols-1 gap-5">{r.fields.map(fieldRow)}</div>;
+          if (!s) return <div key={i} className="grid grid-cols-1 gap-5">{r.fields.map((f) => fieldRow(f))}</div>;
           const line = s.size === 1 && r.fields.length === 1;
+          // one Remove button per line: the line's own, or the text's when it is the last line and has to stay
+          const textRemove = line && s.of === 1 && !!r.fields[0].own;
           const noun = line ? "Line" : depth === 0 ? "Card" : "Item";
           const lastOfGroup = !q && s.pos === s.of - 1 && runs[i + 1]?.step?.gid !== s.gid;
           const changed = !!layout[s.gid];
@@ -303,8 +306,8 @@ export function PageEditor({
             <div key={i} className="grid grid-cols-1 gap-4">
               {line ? (
                 <div className="flex max-md:flex-col md:items-start gap-2 md:gap-3">
-                  <div className="flex-1 min-w-0">{fieldRow(r.fields[0])}</div>
-                  {s.editable && !q && <span className="md:pt-[26px]">{controls(s, noun)}</span>}
+                  <div className="flex-1 min-w-0">{fieldRow(r.fields[0], s.editable && !textRemove)}</div>
+                  {s.editable && !q && <span className="md:pt-[26px]">{controls(s, noun, !textRemove)}</span>}
                 </div>
               ) : (
                 <div className={`rounded-[14px] border border-solid border-line p-4 md:p-5 ${depth ? "bg-a-surface" : "bg-a-tint"}`}>
